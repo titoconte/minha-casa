@@ -20,6 +20,7 @@ tags:
 > - **Branch principal:** `main` (consolidada com `feat/bootstrap-minha-casa-arquitetura` e `feat/telegram-bot-pesquisadores-solucoes`)
 > - **Fonte de verdade estruturada:** `data/casa_estado.json`
 > - **Fotos & Simulações Antes/Depois:** `assets/fotos-antes/` e `assets/simulacoes-depois/`
+> - **Portal Estático (Vercel):** `vercel.json` publica exclusivamente `public/` (gerado via `python scripts/build_public_portal.py` a partir de `docs/plans/*.html`, com `X-Robots-Tag: noindex, nofollow`)
 > - **Sincronização automática Repo → Obsidian:** `python scripts/sync_obsidian.py`
 
 ## 1. Visão Geral, Diagnóstico & Gestão
@@ -29,6 +30,7 @@ tags:
 - [[08-Orcamento-e-Compras|08 — Orçamento Consolidado & Lista de Compras]]
 
 ## 2. Planos do PO (`04-Planos-PO/`)
+- [[04-Planos-PO/2026-12-11-plano-po-portal-vercel-estatico|Plano PO — Portal Estático na Vercel para Planos Interativos (11/12/2026)]]
 - [[04-Planos-PO/2026-12-11-plano-po-telegram-bot-e-pesquisadores-solucoes|Plano PO — Bot Telegram Dedicado, Solucionador de Problemas & Pesquisadores de Materiais Reais (11/12/2026)]]
 - [[04-Planos-PO/2026-12-11-plano-po-diagnostico-e-roadmap-casa|Plano PO — Diagnóstico da Casa, Sprints por Ambiente & Evolução (11/12/2026)]]
 

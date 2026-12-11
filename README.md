@@ -13,11 +13,13 @@ Workspace estruturado para planejar, simular visualmente, orçar e executar melh
 - `data/casa_estado.json` — Fonte estruturada (*Contract-First*) de cômodos, melhorias, orçamento e catálogo de plantas.
 - `assets/` — Fotos reais dos ambientes (`fotos-antes/`), conceitos visuais gerados (`simulacoes-depois/`) e medidas/plantas (`plantas-baixas/`).
 - `docs/` — Documentação viva (ambientes, pesquisas em 2 camadas, auditorias UX/UI e planos do PO), espelhada no Obsidian.
-- `scripts/` — Espelhamento Obsidian (`sync_obsidian.py`), runners semanais `agy.exe --print` e instaladores no Agendador de Tarefas do Windows.
+- `public/` — Portal estático publicado pela **Vercel** (`vercel.json`), gerado automaticamente a partir de `docs/plans/*.html` (sem expor fotos reais, banco SQLite ou `.env`).
+- `scripts/` — Espelhamento Obsidian (`sync_obsidian.py`), gerador do portal Vercel (`build_public_portal.py`), runners semanais `agy.exe --print` e instaladores no Agendador de Tarefas do Windows.
 - `tests/` — Suíte automatizada de validação de contratos, estrutura de subagentes e sincronia com o Obsidian.
 
 ## Conexão com o Obsidian
 - **Vault espelhado:** `C:\Users\titoc\OneDrive\Documentos\obsidian\Minha-Casa\`
 - **Índice do vault:** `C:\Users\titoc\OneDrive\Documentos\obsidian\Minha-Casa\00-INDEX.md`
 - **Sincronização manual:** `python scripts/sync_obsidian.py`
+- **Atualizar portal estático (Vercel):** `python scripts/build_public_portal.py`
 - **Validação/Testes:** `python -m unittest discover -s tests -v`

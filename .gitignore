@@ -1,0 +1,18 @@
+# Logs de execução local dos agentes agendados
+logs/
+
+# Cache Python / testes
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Ambiente e segredos locais
+.env
+.env.local
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

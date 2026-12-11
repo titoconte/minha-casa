@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "projeto": {
+    "nome": "Minha Casa",
+    "cidade_clima": "Florianópolis/SC (Subtropical úmido / influência litorânea)",
+    "obsidian_vault": "C:\\Users\\titoc\\OneDrive\\Documentos\\obsidian\\Minha-Casa",
+    "pilares": [
+      "pequenas-reformas",
+      "decoracao",
+      "jardinagem"
+    ],
+    "atualizado_em": "2026-12-11"
+  },
+  "perfil_imovel": {
+    "tipo": "A definir no diagnóstico inicial (casa ou apartamento)",
+    "regime": "A definir (próprio ou alugado — define limites de intervenção)",
+    "estilo_desejado": "A definir (ex.: natural contemporâneo, aconchegante, minimalista quente)",
+    "orcamento_mensal_alvo_brl": null,
+    "possui_pets": null,
+    "ferramentas_disponiveis": []
+  },
+  "ambientes": [
+    {
+      "id": "sala",
+      "nome": "Sala de Estar / Jantar",
+      "prioridade": "a-definir",
+      "orientacao_solar": "a-definir",
+      "area_m2": null,
+      "status": "diagnostico-pendente",
+      "fotos_antes": [],
+      "simulacoes_depois": [],
+      "nota_doc": "docs/ambientes/template-ambiente.md"
+    },
+    {
+      "id": "jardim-varanda",
+      "nome": "Jardim / Varanda / Área Externa",
+      "prioridade": "a-definir",
+      "orientacao_solar": "a-definir",
+      "area_m2": null,
+      "status": "diagnostico-pendente",
+      "fotos_antes": [],
+      "simulacoes_depois": [],
+      "nota_doc": "docs/ambientes/template-ambiente.md"
+    }
+  ],
+  "projetos_reforma_decoracao": [],
+  "catalogo_plantas": [],
+  "orcamento": {
+    "moeda": "BRL",
+    "itens": []
+  }
+}

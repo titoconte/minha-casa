@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -34,10 +35,20 @@ from minha_casa.core.cli_suggestions import (
 from minha_casa.core.config import Settings, load_settings
 from minha_casa.core.db import MinhaCasaDB
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="[%(asctime)s] %(levelname)s %(name)s: %(message)s",
-)
+def configure_bot_logging(log_file: Path) -> None:
+    """Configura logging UTF-8 em arquivo local e stdout evitando falso erro no PowerShell 5.1."""
+    log_file.parent.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="[%(asctime)s] %(levelname)s %(name)s: %(message)s",
+        handlers=[
+            logging.FileHandler(log_file, encoding="utf-8"),
+            logging.StreamHandler(sys.stdout),
+        ],
+        force=True,
+    )
+
+
 logger = logging.getLogger("minha_casa.bot")
 
 MAX_TELEGRAM_CHUNK = 3900
@@ -802,7 +813,12 @@ def build_application(settings: Settings) -> Application:
 def main() -> None:
     """Ponto de entrada CLI para rodar o Bot dedicado do Telegram em modo polling."""
     settings = load_settings()
-    logger.info("Iniciando Bot Minha Casa (db=%s)...", settings.db_path)
+    configure_bot_logging(settings.repo_root / "logs" / "bot.log")
+    logger.info(
+        "Iniciando Bot Minha Casa (@%s, db=%s)...",
+        settings.bot_username,
+        settings.db_path,
+    )
     app = build_application(settings)
     app.run_polling(drop_pending_updates=False)
 

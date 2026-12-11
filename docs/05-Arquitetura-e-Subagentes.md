@@ -31,8 +31,8 @@ tags:
 | `pesquisador-precos-fornecedores` | Botão `🔍 Cotar` / sob demanda | Cotações em 3 faixas (econômica, equilibrada, premium) em lojas/viveiros da Grande Floripa e e-commerce BR. |
 | `qa-minha-casa` | Gate de qualidade | Executa `python -m unittest discover -s tests -v`, valida SQLite, callbacks do Bot e sincronia com o Obsidian. |
 
-## 2. Bot Dedicado do Telegram (`src/minha_casa/bot/telegram_bot.py`)
-- **Totalmente isolado** dos demais bots (`anty-brain`, `cabide`, `farol`), com token próprio em `.env` (modelo em `.env.example`, **nunca** commitar `.env`).
+## 2. Bot Dedicado do Telegram (`@cuidador_casa_bot` · `src/minha_casa/bot/telegram_bot.py`)
+- **Link do Bot:** https://t.me/cuidador_casa_bot *(totalmente isolado dos demais bots `anty-brain`, `cabide` e `farol`; token salvo exclusivamente no `.env` local fora do Git/Obsidian).*
 - **Banco local SQLite (`data/minha_casa.db`, WAL):** guarda chat autorizado, ambiente ativo, histórico de conversas, problemas abertos/resolvidos e fila de sugestões reais com feedback.
 - **Padrão Global de Interatividade (`telegram_callbacks.py`):** todo clique em botão inline envia nova confirmação explícita (preservando `message_thread_id`), apaga a mensagem original com botões (fallback seguro removendo `reply_markup` se > 48h) e envia novo card limpo ao final do chat.
 - **Comandos principais:** `/start`, `/menu`, `/problema <descrição>`, `/problemas`, `/ambiente`, `/sugestoes`, `/pesquisar <tema>`, `/status` + envio direto de **fotos** e **mensagens livres**.

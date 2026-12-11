@@ -37,7 +37,7 @@ tags:
 - [[06-Ambientes/template-ambiente|Template Padrão de Ficha de Ambiente (Reforma + Decoração + Plantas)]]
 
 ## 4. Bot Telegram & Agendamentos Automáticos (Ativos no Windows Task Scheduler)
-- **Bot Dedicado Telegram (`MinhaCasa-Telegram-Bot-AutoStart`):** conversas livres, fotos, `/problema`, `/sugestoes`, `/pesquisar`, `/ambiente` com helper anti-poluição de botões (`confirm_and_delete_callback_message`).
+- **Bot Dedicado Telegram (`@cuidador_casa_bot` · https://t.me/cuidador_casa_bot · `MinhaCasa-Telegram-Bot-AutoStart`):** conversas livres, fotos, `/problema`, `/sugestoes`, `/pesquisar`, `/ambiente` com helper anti-poluição de botões (`confirm_and_delete_callback_message`).
 - **Sugestões de Ambientes com Materiais Reais (`02-Pesquisas/`):** tarefa `MinhaCasa-Sugestoes-Ambientes-Materiais` (**Segundas e Sextas `11:00`**) — grava no SQLite e envia cards interativos no Telegram.
 - **Radar Semanal (`02-Pesquisas/`):** tarefa `MinhaCasa-CasaJardim-Research-Radar` (**Quartas `13:00`**) — relatórios em 2 camadas + encadeamento PO.
 - **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** tarefa `MinhaCasa-UX-UI-Auditor` (**Quartas `13:35`**) — relatórios em 2 camadas + encadeamento PO.

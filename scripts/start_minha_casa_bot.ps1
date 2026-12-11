@@ -1,9 +1,9 @@
 ﻿<#
 .SYNOPSIS
-    Inicia o Bot dedicado do Telegram do projeto Minha Casa em modo local.
+    Inicia o Bot dedicado do Telegram do projeto Minha Casa (@cuidador_casa_bot) em modo local.
 .DESCRIPTION
-    Valida a presença do arquivo `.env` com `MINHA_CASA_BOT_TOKEN`, configura `PYTHONPATH=src`
-    e inicia `python -m minha_casa.bot.telegram_bot` gravando logs em `logs/bot.log`.
+    Garante instância única, valida o `.env` local (fora do Git), configura UTF-8 e `PYTHONPATH=src`
+    e inicia `python -m minha_casa.bot.telegram_bot` evitando `NativeCommandError` no PowerShell 5.1.
 #>
 [CmdletBinding()]
 param(
@@ -35,6 +35,22 @@ function Test-BotEnvConfigured {
     return $true
 }
 
+function Resolve-PythonExecutable {
+    <#
+    .SYNOPSIS
+        Retorna o caminho completo do interpretador Python 3.13 disponível no ambiente.
+    #>
+    $VenvPython = Join-Path $RepoRoot ".venv\Scripts\python.exe"
+    if (Test-Path $VenvPython) {
+        return $VenvPython
+    }
+    $Cmd = Get-Command python -ErrorAction SilentlyContinue
+    if ($Cmd -and $Cmd.Source) {
+        return $Cmd.Source
+    }
+    return "C:\Users\titoc\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe"
+}
+
 if (-not (Test-Path $LogDir)) {
     New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
 }
@@ -49,7 +65,20 @@ if ($CheckOnly) {
     exit 0
 }
 
+$Existing = Get-CimInstance Win32_Process | Where-Object {
+    $_.CommandLine -and $_.CommandLine -like "*minha_casa.bot.telegram_bot*"
+}
+if ($Existing) {
+    Write-Output "Bot Minha Casa já está em execução (PID: $($Existing.ProcessId -join ', '))."
+    exit 0
+}
+
 Set-Location $RepoRoot
 $env:PYTHONPATH = Join-Path $RepoRoot "src"
-Write-Output "Iniciando Bot Telegram Minha Casa..."
-python -m minha_casa.bot.telegram_bot 2>&1 | Tee-Object -FilePath (Join-Path $LogDir "bot.log") -Append
+$env:PYTHONUTF8 = "1"
+$PythonExe = Resolve-PythonExecutable
+
+# Evita que logs informativos no stderr disparem NativeCommandError no PowerShell 5.1
+$ErrorActionPreference = "Continue"
+& $PythonExe -m minha_casa.bot.telegram_bot
+exit $LASTEXITCODE

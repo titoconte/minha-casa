@@ -47,6 +47,9 @@ def configure_bot_logging(log_file: Path) -> None:
         ],
         force=True,
     )
+    # Evita que URLs com o token do Telegram apareçam nos logs locais do httpx
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 
 logger = logging.getLogger("minha_casa.bot")

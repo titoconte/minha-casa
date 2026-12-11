@@ -1,0 +1,38 @@
+---
+title: "00-INDEX — Minha Casa (Reformas, Decoração & Jardinagem)"
+vault: "Minha-Casa"
+category: "index"
+updated: "2026-12-11"
+tags:
+  - index
+  - minha-casa
+  - reformas
+  - decoracao
+  - jardinagem
+  - florianopolis
+---
+
+# 00-INDEX — Minha Casa (Pequenas Reformas, Decoração & Jardinagem)
+
+> [!tip] Workspace & Conexão com o Repositório
+> - **Repositório local:** `c:\Users\titoc\OneDrive\Documentos\minha_Casa`
+> - **Branch inicial:** `feat/bootstrap-minha-casa-arquitetura`
+> - **Fonte de verdade estruturada:** `data/casa_estado.json`
+> - **Fotos & Simulações Antes/Depois:** `assets/fotos-antes/` e `assets/simulacoes-depois/`
+> - **Sincronização automática Repo → Obsidian:** `python scripts/sync_obsidian.py`
+
+## 1. Visão Geral, Diagnóstico & Gestão
+- [[01-Perfil-da-Casa-e-Comodos|01 — Perfil da Casa, Restrições & Mapa de Cômodos]]
+- [[05-Arquitetura-e-Subagentes|05 — Arquitetura de Subagentes, Automação & Guia de Uso com o Antigravity]]
+- [[07-Catalogo-Plantas-e-Jardim|07 — Catálogo de Plantas, Zonas de Luz & Calendário de Jardim (Floripa)]]
+- [[08-Orcamento-e-Compras|08 — Orçamento Consolidado & Lista de Compras]]
+
+## 2. Planos do PO (`04-Planos-PO/`)
+- [[04-Planos-PO/2026-12-11-plano-po-diagnostico-e-roadmap-casa|Plano PO — Diagnóstico da Casa, Sprints por Ambiente & Evolução (11/12/2026 · AGUARDANDO APROVAÇÃO)]]
+
+## 3. Fichas por Ambiente (`06-Ambientes/`)
+- [[06-Ambientes/template-ambiente|Template Padrão de Ficha de Ambiente (Reforma + Decoração + Plantas)]]
+
+## 4. Pesquisas & Auditorias Automáticas
+- **Pesquisas Semanais (`02-Pesquisas/`):** relatórios em 2 camadas do `casa-jardim-research-radar` (reformas anti-umidade/maresia, decoração e jardinagem sazonal SC) + cotações sob demanda do `pesquisador-precos-fornecedores`.
+- **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** relatórios ao vivo em 2 camadas do `ux-ui-auditor`.

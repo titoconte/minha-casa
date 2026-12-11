@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.constants import ChatAction
 from telegram.ext import (
     Application,
     ApplicationBuilder,
@@ -267,6 +268,39 @@ class MinhaCasaBotApp:
                 reply_markup=reply_markup,
             )
 
+    async def _send_typing_once(
+        self,
+        bot: Any,
+        chat_id: int,
+        thread_id: Optional[int],
+    ) -> None:
+        """Envia uma ação nativa 'digitando...' ao chat do Telegram preservando o tópico."""
+        try:
+            kwargs: Dict[str, Any] = {
+                "chat_id": chat_id,
+                "action": ChatAction.TYPING,
+            }
+            if thread_id is not None:
+                kwargs["message_thread_id"] = thread_id
+            await bot.send_chat_action(**kwargs)
+        except Exception:
+            pass
+
+    async def _keep_typing_indicator(
+        self,
+        bot: Any,
+        chat_id: int,
+        thread_id: Optional[int],
+        stop_event: asyncio.Event,
+    ) -> None:
+        """Renova o indicador nativo 'digitando...' periodicamente enquanto a pesquisa roda."""
+        while not stop_event.is_set():
+            try:
+                await asyncio.wait_for(stop_event.wait(), timeout=4.5)
+                break
+            except asyncio.TimeoutError:
+                await self._send_typing_once(bot, chat_id, thread_id)
+
     async def _dispatch_research_task(
         self,
         bot: Any,
@@ -277,26 +311,31 @@ class MinhaCasaBotApp:
         environment_id: str,
         photo_path: Optional[Path] = None,
         problem_id: Optional[int] = None,
+        conversational: bool = True,
     ) -> None:
-        """Executa um agente pesquisador em background e entrega a solução real no Telegram."""
-        label = SPECIALIST_DESCRIPTIONS.get(agent_name, agent_name)
-        await self._send_text(
-            bot,
-            chat_id,
-            f"🔎 Acionei `{label}` para pesquisar soluções com materiais reais (ambiente: {environment_id})...\n"
-            "Assim que finalizar, envio o plano aqui.",
-            thread_id=thread_id,
+        """Executa o pesquisador em background com indicador 'digitando...' e responde de forma natural."""
+        await self._send_typing_once(bot, chat_id, thread_id)
+        stop_typing = asyncio.Event()
+        typing_task = asyncio.create_task(
+            self._keep_typing_indicator(bot, chat_id, thread_id, stop_typing)
         )
-
-        history = self.db.get_recent_conversations(chat_id, limit=6)
-        response = await run_agent_async(
-            settings=self.settings,
-            agent_name=agent_name,
-            user_message=user_message,
-            environment_id=environment_id,
-            photo_path=photo_path,
-            recent_history=history,
-        )
+        try:
+            history = self.db.get_recent_conversations(chat_id, limit=10)
+            response = await run_agent_async(
+                settings=self.settings,
+                agent_name=agent_name,
+                user_message=user_message,
+                environment_id=environment_id,
+                photo_path=photo_path,
+                recent_history=history,
+                conversational=conversational,
+            )
+        finally:
+            stop_typing.set()
+            try:
+                await typing_task
+            except Exception:
+                pass
 
         self.db.log_conversation(
             chat_id=chat_id,
@@ -332,7 +371,7 @@ class MinhaCasaBotApp:
         await self._send_text(
             bot,
             chat_id,
-            f"🤖 **[{label}]**\n\n{response}",
+            response,
             thread_id=thread_id,
             reply_markup=follow_markup,
         )
@@ -441,6 +480,7 @@ class MinhaCasaBotApp:
                 ),
                 environment_id=env,
                 problem_id=problem_id,
+                conversational=False,
             )
         )
 
@@ -591,7 +631,7 @@ class MinhaCasaBotApp:
         await self._reply_formatted(
             update.effective_message,
             f"📸 Foto salva em `{file_path.relative_to(self.settings.repo_root)}` (registro **#{problem_id}** · ambiente `{env}`).\n"
-            "Qual pesquisador você quer acionar sobre essa foto?",
+            "Como você quer que eu analise essa foto?",
             reply_markup=build_photo_action_markup(problem_id),
         )
 
@@ -660,8 +700,8 @@ class MinhaCasaBotApp:
                     confirmation_text="🔧 Modo Relato de Problema selecionado.",
                     follow_up_text=(
                         "Me mande agora uma **foto com legenda** ou digite `/problema <o que está acontecendo>`.\n"
-                        "Ex.: `/problema mofo voltando na parede do muro perto da torneira`\n\n"
-                        "O `solucionador-problemas-casa` vai pesquisar a causa raiz e propor soluções com materiais reais."
+                        "**Ex.:** `/problema mofo voltando na parede do muro perto da torneira`\n\n"
+                        "Vou pesquisar a causa raiz e trazer soluções práticas com materiais reais."
                     ),
                 )
             elif action == "suggestions":
@@ -771,7 +811,7 @@ class MinhaCasaBotApp:
                 )
             return
 
-        # 4. Análise de foto por especialista escolhido
+        # 4. Análise de foto por foco escolhido
         if parts[0] == "photo" and len(parts) == 3:
             agent_name, prob_id = parts[1], int(parts[2])
             problem = self.db.get_problem(prob_id)
@@ -782,10 +822,16 @@ class MinhaCasaBotApp:
                 )
                 return
 
-            label = SPECIALIST_DESCRIPTIONS.get(agent_name, agent_name)
+            focus_labels = {
+                "solucionador-problemas-casa": "soluções e reformas",
+                "paisagista-jardim-floripa": "paisagismo pet-safe",
+                "curador-decoracao-espacial": "decoração e materiais reais",
+                "pesquisador-precos-fornecedores": "pesquisa de materiais e preços",
+            }
+            focus_desc = focus_labels.get(agent_name, "análise visual")
             await confirm_and_delete_callback_message(
                 query,
-                confirmation_text=f"📸 Foto #{prob_id} enviada para `{label}` pesquisar soluções reais.",
+                confirmation_text=f"📸 Analisando sua foto com foco em **{focus_desc}**...",
             )
             photo_path = Path(problem["photo_path"]) if problem.get("photo_path") else None
             self._spawn_background(
@@ -802,6 +848,7 @@ class MinhaCasaBotApp:
                     environment_id=problem["environment_id"],
                     photo_path=photo_path,
                     problem_id=prob_id,
+                    conversational=True,
                 )
             )
             return

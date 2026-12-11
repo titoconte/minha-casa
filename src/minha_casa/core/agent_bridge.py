@@ -171,15 +171,16 @@ def build_solution_prompt(
     environment_id: str,
     photo_path: Optional[Path] = None,
     recent_history: Optional[List[Dict[str, Any]]] = None,
+    conversational: bool = True,
 ) -> str:
-    """Monta um prompt objetivo forçando pesquisa de soluções com materiais reais para resposta no Telegram."""
+    """Monta prompt natural de conversa com pesquisa de soluções e materiais reais para o Telegram."""
     skill_path = settings.repo_root / ".agents" / "skills" / agent_name / "SKILL.md"
     house_summary = load_house_state_summary(settings.repo_root)
 
     history_lines: List[str] = []
-    for entry in (recent_history or [])[-4:]:
-        role = "Tito" if entry.get("role") == "user" else "Bot"
-        snippet = str(entry.get("message_text", "")).strip().replace("\n", " ")[:240]
+    for entry in (recent_history or [])[-10:]:
+        role = "Tito" if entry.get("role") == "user" else "Você"
+        snippet = str(entry.get("message_text", "")).strip().replace("\n", " ")[:400]
         history_lines.append(f"- {role}: {snippet}")
     history_block = "\n".join(history_lines) if history_lines else "- (início de conversa)"
 
@@ -189,21 +190,33 @@ def build_solution_prompt(
         else ""
     )
 
+    style_block = (
+        "ESTILO DA RESPOSTA (FLUXO DE CONVERSA NATURAL):\n"
+        "- Converse de forma leve, direta e acolhedora no Telegram, como um especialista de confiança ajudando na casa.\n"
+        "- NÃO despeje um plano formal gigante se o Tito estiver apenas trocando ideia, tirando uma dúvida ou começando um assunto: responda direto ao ponto e, se faltar detalhe importante (ex.: foto, medida, sol), faça 1 ou 2 perguntas rápidas para continuar a conversa.\n"
+        "- Só monte passo a passo detalhado ou lista completa de compras quando ele pedir um plano/orçamento ou quando já houver contexto suficiente para resolver um problema concreto.\n"
+        "- NUNCA mencione nomes internos de subagentes, skills, prompts ou arquivos técnicos do repositório na resposta."
+        if conversational
+        else "ESTILO DA RESPOSTA (SOLUÇÃO ESTRUTURADA E CONVERSACIONAL):\n"
+        "- Responda em tom natural e objetivo, organizando a solução com opções claras e materiais reais.\n"
+        "- NUNCA mencione nomes internos de subagentes, skills ou arquivos técnicos na resposta."
+    )
+
     return (
-        f"Você está atuando como o subagente `{agent_name}` ({SPECIALIST_DESCRIPTIONS.get(agent_name, agent_name)}) "
-        f"do projeto Minha Casa, respondendo diretamente no Bot Telegram do Tito.\n"
-        f"Leia e siga a skill em `{skill_path}`.\n\n"
+        f"Você é o Cuidador da Casa do Tito no Telegram, aplicando silenciosamente a especialidade "
+        f"descrita em `{skill_path}` (sem mencionar essa skill ou o nome do subagente na resposta).\n\n"
         f"CONTEXTO DA CASA:\n{house_summary}\n"
         f"Ambiente em foco: `{environment_id}`.{photo_block}\n\n"
-        f"HISTÓRICO RECENTE:\n{history_block}\n\n"
+        f"HISTÓRICO RECENTE DA CONVERSA:\n{history_block}\n\n"
         f"MENSAGEM DO TITO:\n{user_message}\n\n"
-        "REGRAS OBRIGATÓRIAS DA RESPOSTA (MODO PESQUISADOR DE SOLUÇÕES REAIS):\n"
-        "1. Pesquise soluções práticas e cite MATERIAIS REAIS compráveis no Brasil / Grande Florianópolis "
-        "(marca/linha/especificação técnica, faixa de preço em R$ e onde encontrar).\n"
+        f"{style_block}\n\n"
+        "REGRAS OBRIGATÓRIAS (MODO PESQUISADOR DE SOLUÇÕES REAIS):\n"
+        "1. Sempre que recomendar produtos, plantas ou materiais, pesquise e cite MATERIAIS REAIS compráveis "
+        "no Brasil / Grande Florianópolis (marca/linha/especificação, faixa de preço em R$ e onde encontrar).\n"
         "2. Respeite o clima úmido/litorâneo de Florianópolis e a trava 100% PET-SAFE para cães "
         "(zero plantas tóxicas ao alcance, zero torta de mamona).\n"
         "3. Se envolver risco elétrico/estrutural/altura, sinalize claramente `⚠️ REQUER PROFISSIONAL`.\n"
-        "4. Responda em português claro, direto e bem organizado para leitura no Telegram (máximo ~2800 caracteres), "
+        "4. Responda em português do Brasil, bem formatado em Markdown limpo (sem exagerar no tamanho), "
         "sem alterar código-fonte nem executar commits."
     )
 
@@ -221,12 +234,13 @@ async def run_agent_async(
     photo_path: Optional[Path] = None,
     recent_history: Optional[List[Dict[str, Any]]] = None,
     timeout_seconds: int = 420,
+    conversational: bool = True,
 ) -> str:
     """Executa o subagente pesquisador via agy.exe --print em subprocesso assíncrono."""
     if not settings.agy_path.exists():
         return (
-            f"Não encontrei o executável `agy.exe` em `{settings.agy_path}`. "
-            "Verifique a variável MINHA_CASA_AGY_PATH no arquivo `.env`."
+            "Não encontrei o executável local do assistente configurado no `.env`. "
+            "Verifique a variável `MINHA_CASA_AGY_PATH`."
         )
 
     prompt = build_solution_prompt(
@@ -236,6 +250,7 @@ async def run_agent_async(
         environment_id=environment_id,
         photo_path=photo_path,
         recent_history=recent_history,
+        conversational=conversational,
     )
 
     cmd = [
@@ -266,13 +281,13 @@ async def run_agent_async(
         proc.kill()
         await proc.communicate()
         return (
-            f"⏱️ A pesquisa com `{agent_name}` excedeu o tempo limite ({timeout_seconds}s). "
-            "Tente enviar um recorte mais específico ou dividir em duas perguntas."
+            f"⏱️ Essa pesquisa demorou mais que o limite ({timeout_seconds}s). "
+            "Pode me mandar um recorte mais direto ou dividir em duas perguntas?"
         )
 
     output = strip_ansi(stdout_bytes.decode("utf-8", errors="replace"))
     if proc.returncode != 0 and not output:
         err_text = strip_ansi(stderr_bytes.decode("utf-8", errors="replace"))
-        return f"⚠️ Erro ao consultar `{agent_name}` (exit={proc.returncode}): {err_text[:600]}"
+        return f"⚠️ Tive um erro ao pesquisar agora (código {proc.returncode}): {err_text[:600]}"
 
-    return output or f"Pesquisa concluída por `{agent_name}`, mas sem texto retornado."
+    return output or "Concluí a consulta, mas não veio texto de resposta. Pode tentar novamente?"

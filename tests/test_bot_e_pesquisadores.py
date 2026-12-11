@@ -9,12 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from minha_casa.bot.telegram_bot import split_telegram_message  # noqa: E402
+from minha_casa.bot.telegram_bot import MinhaCasaBotApp, split_telegram_message  # noqa: E402
 from minha_casa.bot.telegram_callbacks import confirm_and_delete_callback_message  # noqa: E402
 from minha_casa.bot.telegram_format import (  # noqa: E402
     markdown_to_telegram_html,
@@ -148,6 +148,51 @@ class TestBotEPesquisadores(unittest.TestCase):
         self.assertIn("MATERIAIS REAIS", prompt)
         self.assertIn("PET-SAFE", prompt)
         self.assertIn("torta de mamona", prompt)
+        self.assertIn("FLUXO DE CONVERSA NATURAL", prompt)
+        self.assertIn("NUNCA mencione nomes internos de subagentes", prompt)
+
+    def test_dispatch_research_nao_anuncia_subagente_e_usa_typing(self) -> None:
+        """Confirma que a resposta no chat vem direta sem aviso de qual subagente foi invocado."""
+        with tempfile.TemporaryDirectory() as tmp:
+            settings = Settings(
+                repo_root=REPO_ROOT,
+                bot_token="dummy",
+                bot_username="cuidador_casa_bot",
+                allowed_chat_ids=set(),
+                db_path=Path(tmp) / "minha_casa.db",
+                obsidian_vault=REPO_ROOT / "docs",
+                agy_path=Path("agy.exe"),
+                agy_timeout="5m",
+                agy_effort="medium",
+            )
+            db = MinhaCasaDB(settings.db_path)
+            app_ctrl = MinhaCasaBotApp(settings=settings, db=db)
+            fake_bot = SimpleNamespace(
+                send_message=AsyncMock(),
+                send_chat_action=AsyncMock(),
+            )
+
+            with patch(
+                "minha_casa.bot.telegram_bot.run_agent_async",
+                new=AsyncMock(return_value="Oi! Para essa área, vale usar **húmus de minhoca**."),
+            ):
+                asyncio.run(
+                    app_ctrl._dispatch_research_task(
+                        bot=fake_bot,
+                        chat_id=1001,
+                        thread_id=None,
+                        agent_name="paisagista-jardim-floripa",
+                        user_message="Qual adubo seguro posso usar?",
+                        environment_id="jardim-quintal-varanda",
+                    )
+                )
+
+            fake_bot.send_chat_action.assert_awaited()
+            self.assertEqual(fake_bot.send_message.await_count, 1)
+            sent_text = fake_bot.send_message.await_args_list[0].kwargs["text"]
+            self.assertNotIn("Acionei", sent_text)
+            self.assertNotIn("paisagista-jardim-floripa", sent_text)
+            self.assertIn("<b>húmus de minhoca</b>", sent_text)
 
     def test_callback_helper_confirma_preserva_thread_e_apaga_card(self) -> None:
         """Garante conformidade com a Regra Global: confirmar em thread + apagar card + enviar próximo passo."""

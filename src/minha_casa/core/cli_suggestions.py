@@ -9,12 +9,13 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
+from minha_casa.bot.telegram_format import markdown_to_telegram_html, strip_markdown_plain
 from minha_casa.core.config import load_settings
 from minha_casa.core.db import MinhaCasaDB
 
 
 def format_suggestion_card_text(suggestion: Dict[str, Any]) -> str:
-    """Formata o texto limpo de um card de sugestão com materiais reais para exibição no Telegram."""
+    """Formata o texto Markdown de um card de sugestão com materiais reais para exibição no Telegram."""
     materials = suggestion.get("materials") or []
     mat_lines: List[str] = []
     for mat in materials[:6]:
@@ -25,11 +26,11 @@ def format_suggestion_card_text(suggestion: Dict[str, Any]) -> str:
             store = mat.get("onde_comprar") or ""
             parts = [p for p in (spec, f"R$ {price}" if price else "", store) if p]
             suffix = f" ({' · '.join(parts)})" if parts else ""
-            mat_lines.append(f"• {name}{suffix}")
+            mat_lines.append(f"- **{name}**{suffix}")
         else:
-            mat_lines.append(f"• {mat}")
+            mat_lines.append(f"- {mat}")
 
-    materials_block = "\n".join(mat_lines) if mat_lines else "• Ver detalhes técnicos no relatório."
+    materials_block = "\n".join(mat_lines) if mat_lines else "- Ver detalhes técnicos no relatório."
     pet_badge = "🐾 100% Pet-Safe (Cães)" if suggestion.get("pet_safe", True) else "⚠️ Atenção Pet-Safety"
     price_min = suggestion.get("estimated_min_brl")
     price_max = suggestion.get("estimated_max_brl")
@@ -40,12 +41,12 @@ def format_suggestion_card_text(suggestion: Dict[str, Any]) -> str:
     )
 
     return (
-        f"💡 Sugestão #{suggestion['id']} · [{suggestion['environment_id']}]\n"
-        f"📌 {suggestion['title']}\n"
-        f"🏷️ Categoria: {suggestion['category']} | {pet_badge}\n"
-        f"💰 Faixa estimada: {price_line}\n\n"
+        f"💡 **Sugestão #{suggestion['id']}** · `{suggestion['environment_id']}`\n"
+        f"📌 **{suggestion['title']}**\n"
+        f"🏷️ **Categoria:** {suggestion['category']} | {pet_badge}\n"
+        f"💰 **Faixa estimada:** {price_line}\n\n"
         f"{suggestion['summary']}\n\n"
-        f"🧱 Materiais reais sugeridos:\n{materials_block}"
+        f"🧱 **Materiais reais sugeridos:**\n{materials_block}"
     )
 
 
@@ -123,14 +124,21 @@ async def notify_pending_suggestions_telegram(limit: int = 5) -> int:
             ]
             for row in build_suggestion_keyboard(int(sug["id"]))
         ]
+        raw_card = format_suggestion_card_text(sug)
         send_kwargs: Dict[str, Any] = {
             "chat_id": chat_id,
-            "text": format_suggestion_card_text(sug),
+            "text": markdown_to_telegram_html(raw_card),
+            "parse_mode": "HTML",
             "reply_markup": InlineKeyboardMarkup(rows),
         }
         if thread_id is not None:
             send_kwargs["message_thread_id"] = int(thread_id)
-        await bot.send_message(**send_kwargs)
+        try:
+            await bot.send_message(**send_kwargs)
+        except Exception:
+            send_kwargs["text"] = strip_markdown_plain(raw_card)
+            send_kwargs.pop("parse_mode", None)
+            await bot.send_message(**send_kwargs)
         db.mark_suggestion_notified(int(sug["id"]))
         sent += 1
 

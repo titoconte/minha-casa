@@ -5,7 +5,51 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, Optional
 
+from minha_casa.bot.telegram_format import markdown_to_telegram_html, strip_markdown_plain
+
 logger = logging.getLogger(__name__)
+
+
+async def _send_formatted_message(
+    bot: Any,
+    chat_id: int,
+    text: str,
+    thread_id: Optional[int] = None,
+    reply_markup: Any = None,
+    parse_mode: Optional[str] = None,
+) -> None:
+    """Envia mensagem formatada em Telegram HTML a partir de Markdown, com fallback seguro em texto puro."""
+    use_html = parse_mode is None or parse_mode == "HTML"
+    rendered = markdown_to_telegram_html(text) if use_html else text
+
+    kwargs: Dict[str, Any] = {
+        "chat_id": chat_id,
+        "text": rendered,
+    }
+    if thread_id is not None:
+        kwargs["message_thread_id"] = thread_id
+    if reply_markup is not None:
+        kwargs["reply_markup"] = reply_markup
+    if use_html:
+        kwargs["parse_mode"] = "HTML"
+    elif parse_mode:
+        kwargs["parse_mode"] = parse_mode
+
+    try:
+        await bot.send_message(**kwargs)
+    except Exception as exc:
+        if not use_html:
+            raise
+        logger.warning("Fallback para texto puro após erro HTML no Telegram: %s", exc)
+        fallback_kwargs: Dict[str, Any] = {
+            "chat_id": chat_id,
+            "text": strip_markdown_plain(text),
+        }
+        if thread_id is not None:
+            fallback_kwargs["message_thread_id"] = thread_id
+        if reply_markup is not None:
+            fallback_kwargs["reply_markup"] = reply_markup
+        await bot.send_message(**fallback_kwargs)
 
 
 async def confirm_and_delete_callback_message(
@@ -36,17 +80,14 @@ async def confirm_and_delete_callback_message(
     thread_id = getattr(message, "message_thread_id", None)
     bot = query.get_bot() if hasattr(query, "get_bot") else message.get_bot()
 
-    confirm_kwargs: Dict[str, Any] = {
-        "chat_id": chat_id,
-        "text": confirmation_text,
-    }
-    if thread_id is not None:
-        confirm_kwargs["message_thread_id"] = thread_id
-    if parse_mode:
-        confirm_kwargs["parse_mode"] = parse_mode
-
     # 1. Envia nova mensagem explícita confirmando a decisão tomada
-    await bot.send_message(**confirm_kwargs)
+    await _send_formatted_message(
+        bot=bot,
+        chat_id=chat_id,
+        text=confirmation_text,
+        thread_id=thread_id,
+        parse_mode=parse_mode,
+    )
     result["confirmed"] = True
 
     # 2. Apaga a mensagem original com os botões clicados (fallback apenas se Telegram recusar >48h)
@@ -63,18 +104,14 @@ async def confirm_and_delete_callback_message(
 
     # 3. Se houver submenu ou próximo passo, envia novo card limpo ao final do chat
     if follow_up_text:
-        follow_kwargs: Dict[str, Any] = {
-            "chat_id": chat_id,
-            "text": follow_up_text,
-        }
-        if thread_id is not None:
-            follow_kwargs["message_thread_id"] = thread_id
-        if follow_up_markup is not None:
-            follow_kwargs["reply_markup"] = follow_up_markup
-        if parse_mode:
-            follow_kwargs["parse_mode"] = parse_mode
-
-        await bot.send_message(**follow_kwargs)
+        await _send_formatted_message(
+            bot=bot,
+            chat_id=chat_id,
+            text=follow_up_text,
+            thread_id=thread_id,
+            reply_markup=follow_up_markup,
+            parse_mode=parse_mode,
+        )
         result["follow_up_sent"] = True
 
     return result

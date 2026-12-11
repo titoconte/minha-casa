@@ -16,6 +16,11 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from minha_casa.bot.telegram_bot import split_telegram_message  # noqa: E402
 from minha_casa.bot.telegram_callbacks import confirm_and_delete_callback_message  # noqa: E402
+from minha_casa.bot.telegram_format import (  # noqa: E402
+    markdown_to_telegram_html,
+    split_and_format_telegram_html,
+    strip_markdown_plain,
+)
 from minha_casa.core.agent_bridge import build_solution_prompt, route_specialist_for_message  # noqa: E402
 from minha_casa.core.cli_suggestions import (  # noqa: E402
     format_suggestion_card_text,
@@ -217,6 +222,75 @@ class TestBotEPesquisadores(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         for chunk in chunks:
             self.assertLessEqual(len(chunk), 500)
+
+    def test_markdown_para_telegram_html_completo_e_seguro(self) -> None:
+        """Valida conversão de títulos, negrito, itálico, código, links, tabelas e escape HTML."""
+        sample_md = (
+            "### Solução para Umidade\n"
+            "Use **Suvinil Proteção Total** com *acabamento fosco* e `IP65`.\n"
+            "- Item com <tag> & símbolo\n"
+            "> Atenção: manter cães afastados durante a secagem.\n"
+            "[Leroy Merlin](https://www.leroymerlin.com.br)\n\n"
+            "| Material | Preço |\n"
+            "| --- | --- |\n"
+            "| Vedacit Vedatop | R$ 95 |\n"
+        )
+        rendered = markdown_to_telegram_html(sample_md)
+        self.assertIn("<b>Solução para Umidade</b>", rendered)
+        self.assertIn("<b>Suvinil Proteção Total</b>", rendered)
+        self.assertIn("<i>acabamento fosco</i>", rendered)
+        self.assertIn("<code>IP65</code>", rendered)
+        self.assertIn("• Item com &lt;tag&gt; &amp; símbolo", rendered)
+        self.assertIn("<blockquote>Atenção: manter cães afastados durante a secagem.</blockquote>", rendered)
+        self.assertIn('<a href="https://www.leroymerlin.com.br">Leroy Merlin</a>', rendered)
+        self.assertIn("• <b>Material:</b> Vedacit Vedatop · <b>Preço:</b> R$ 95", rendered)
+        self.assertNotIn("**", rendered)
+
+        plain = strip_markdown_plain(sample_md)
+        self.assertNotIn("**", plain)
+        self.assertNotIn("###", plain)
+
+        chunks = split_and_format_telegram_html(sample_md * 30, max_raw_chunk=600)
+        self.assertGreater(len(chunks), 1)
+        for html_chunk, plain_chunk in chunks:
+            self.assertTrue(html_chunk)
+            self.assertTrue(plain_chunk)
+
+    def test_callback_helper_envia_em_html_e_faz_fallback_se_parse_falhar(self) -> None:
+        """Confirma que o helper de callback envia parse_mode=HTML e cai para texto puro se falhar."""
+        calls = []
+
+        async def flaky_send(**kwargs):
+            calls.append(kwargs)
+            if kwargs.get("parse_mode") == "HTML" and len(calls) == 1:
+                raise RuntimeError("BadRequest: Can't parse entities")
+
+        fake_bot = SimpleNamespace(send_message=AsyncMock(side_effect=flaky_send))
+        fake_message = SimpleNamespace(
+            chat_id=12345,
+            message_thread_id=None,
+            delete=AsyncMock(),
+            get_bot=lambda: fake_bot,
+        )
+        fake_query = SimpleNamespace(
+            answer=AsyncMock(),
+            message=fake_message,
+            get_bot=lambda: fake_bot,
+            edit_message_reply_markup=AsyncMock(),
+        )
+
+        outcome = asyncio.run(
+            confirm_and_delete_callback_message(
+                query=fake_query,
+                confirmation_text="✅ **Aprovado** para `jardim`!",
+            )
+        )
+        self.assertTrue(outcome["confirmed"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0]["parse_mode"], "HTML")
+        self.assertIn("<b>Aprovado</b>", calls[0]["text"])
+        self.assertNotIn("parse_mode", calls[1])
+        self.assertEqual(calls[1]["text"], "✅ Aprovado para jardim!")
 
 
 if __name__ == "__main__":

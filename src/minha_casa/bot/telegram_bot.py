@@ -23,6 +23,11 @@ from telegram.ext import (
 )
 
 from minha_casa.bot.telegram_callbacks import confirm_and_delete_callback_message
+from minha_casa.bot.telegram_format import (
+    markdown_to_telegram_html,
+    split_and_format_telegram_html,
+    strip_markdown_plain,
+)
 from minha_casa.core.agent_bridge import (
     SPECIALIST_DESCRIPTIONS,
     route_specialist_for_message,
@@ -214,15 +219,53 @@ class MinhaCasaBotApp:
         thread_id: Optional[int] = None,
         reply_markup: Any = None,
     ) -> None:
-        """Envia texto longo em partes seguras, aplicando reply_markup apenas no último bloco."""
-        chunks = split_telegram_message(text)
-        for idx, chunk in enumerate(chunks):
-            kwargs: Dict[str, Any] = {"chat_id": chat_id, "text": chunk}
+        """Converte Markdown para Telegram HTML e envia em blocos seguros com fallback para texto puro."""
+        formatted_chunks = split_and_format_telegram_html(text)
+        for idx, (html_chunk, plain_chunk) in enumerate(formatted_chunks):
+            is_last = idx == len(formatted_chunks) - 1
+            kwargs: Dict[str, Any] = {
+                "chat_id": chat_id,
+                "text": html_chunk,
+                "parse_mode": "HTML",
+            }
             if thread_id is not None:
                 kwargs["message_thread_id"] = thread_id
-            if reply_markup is not None and idx == len(chunks) - 1:
+            if reply_markup is not None and is_last:
                 kwargs["reply_markup"] = reply_markup
-            await bot.send_message(**kwargs)
+            try:
+                await bot.send_message(**kwargs)
+            except Exception as exc:
+                logger.warning("Fallback para texto puro no envio ao Telegram: %s", exc)
+                fallback_kwargs: Dict[str, Any] = {
+                    "chat_id": chat_id,
+                    "text": plain_chunk,
+                }
+                if thread_id is not None:
+                    fallback_kwargs["message_thread_id"] = thread_id
+                if reply_markup is not None and is_last:
+                    fallback_kwargs["reply_markup"] = reply_markup
+                await bot.send_message(**fallback_kwargs)
+
+    async def _reply_formatted(
+        self,
+        message: Any,
+        text: str,
+        reply_markup: Any = None,
+    ) -> None:
+        """Responde diretamente a uma mensagem convertendo Markdown para Telegram HTML com fallback."""
+        html_text = markdown_to_telegram_html(text)
+        try:
+            await message.reply_text(
+                html_text,
+                parse_mode="HTML",
+                reply_markup=reply_markup,
+            )
+        except Exception as exc:
+            logger.warning("Fallback para texto puro em reply_text: %s", exc)
+            await message.reply_text(
+                strip_markdown_plain(text),
+                reply_markup=reply_markup,
+            )
 
     async def _dispatch_research_task(
         self,
@@ -289,7 +332,7 @@ class MinhaCasaBotApp:
         await self._send_text(
             bot,
             chat_id,
-            f"🤖 [{label}]\n\n{response}",
+            f"🤖 **[{label}]**\n\n{response}",
             thread_id=thread_id,
             reply_markup=follow_markup,
         )
@@ -302,24 +345,28 @@ class MinhaCasaBotApp:
 
         env = self.db.get_active_environment(chat_id)
         text = (
-            "🏡 Bem-vindo ao Bot *Minha Casa*!\n"
-            f"📍 Ambiente em foco: `{env}`\n"
-            "🐾 Regra ativa: 100% Pet-Safe (Cães) · Clima Florianópolis/SC\n\n"
+            "🏡 Bem-vindo ao Bot **Minha Casa**!\n"
+            f"📍 **Ambiente em foco:** `{env}`\n"
+            "🐾 **Regra ativa:** 100% Pet-Safe (Cães) · Clima Florianópolis/SC\n\n"
             "Você pode:\n"
-            "• Mandar **qualquer mensagem ou foto** de um cômodo ou problema;\n"
-            "• Usar `/problema <descrição>` para pesquisar reformas e soluções reais;\n"
-            "• Usar `/pesquisar <tema>` para buscar materiais reais e preços;\n"
-            "• Usar `/sugestoes` para revisar cards agendados com materiais reais."
+            "- Mandar **qualquer mensagem ou foto** de um cômodo ou problema;\n"
+            "- Usar `/problema <descrição>` para pesquisar reformas e soluções reais;\n"
+            "- Usar `/pesquisar <tema>` para buscar materiais reais e preços;\n"
+            "- Usar `/sugestoes` para revisar cards agendados com materiais reais."
         )
-        await update.effective_message.reply_text(text, reply_markup=build_main_menu_markup())
+        await self._reply_formatted(
+            update.effective_message, text, reply_markup=build_main_menu_markup()
+        )
 
     async def cmd_status(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Exibe resumo de problemas abertos, sugestões pendentes/aprovadas e ambiente ativo."""
         chat_id = await self._guard_chat(update)
         if chat_id is None or update.effective_message is None:
             return
-        await update.effective_message.reply_text(
-            self._build_status_text(chat_id), reply_markup=build_main_menu_markup()
+        await self._reply_formatted(
+            update.effective_message,
+            self._build_status_text(chat_id),
+            reply_markup=build_main_menu_markup(),
         )
 
     def _build_status_text(self, chat_id: int) -> str:
@@ -330,12 +377,12 @@ class MinhaCasaBotApp:
         pending_sugs = len(self.db.list_suggestions(status="pending"))
         approved_sugs = len(self.db.list_suggestions(status="approved"))
         return (
-            "📊 Status — Minha Casa\n"
-            f"• Ambiente ativo: {env}\n"
-            f"• Problemas abertos: {open_probs} | Em resolução: {solving_probs}\n"
-            f"• Sugestões reais pendentes: {pending_sugs} | Aprovadas: {approved_sugs}\n"
-            "• Trava Pet-Safe (Cães): ATIVA\n"
-            "• Pesquisas agendadas: Seg/Sex 11:00 (Materiais Reais) · Qua 13:00 (Radar) · Qua 13:35 (UX/UI)"
+            "📊 **Status — Minha Casa**\n"
+            f"- **Ambiente ativo:** `{env}`\n"
+            f"- **Problemas:** {open_probs} aberto(s) | {solving_probs} em resolução\n"
+            f"- **Sugestões reais:** {pending_sugs} pendente(s) | {approved_sugs} aprovada(s)\n"
+            "- **Trava Pet-Safe (Cães):** ATIVA\n"
+            "- **Agendamentos:** Seg/Sex `11:00` (Materiais Reais) · Qua `13:00` (Radar) · Qua `13:35` (UX/UI)"
         )
 
     async def cmd_ambiente(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -344,8 +391,9 @@ class MinhaCasaBotApp:
         if chat_id is None or update.effective_message is None:
             return
         current = self.db.get_active_environment(chat_id)
-        await update.effective_message.reply_text(
-            f"🏠 Ambiente atual: `{current}`\nEscolha qual ambiente ficará em foco para suas próximas fotos e pesquisas:",
+        await self._reply_formatted(
+            update.effective_message,
+            f"🏠 **Ambiente atual:** `{current}`\nEscolha qual ambiente ficará em foco para suas próximas fotos e pesquisas:",
             reply_markup=build_environments_markup(self.settings.repo_root),
         )
 
@@ -357,9 +405,10 @@ class MinhaCasaBotApp:
 
         description = " ".join(context.args or []).strip()
         if not description:
-            await update.effective_message.reply_text(
+            await self._reply_formatted(
+                update.effective_message,
                 "🔧 Descreva o problema após o comando, ou envie uma foto com legenda.\n"
-                "Exemplo: `/problema parede externa do quintal está descascando com umidade perto do chão`"
+                "**Exemplo:** `/problema parede externa do quintal está descascando com umidade perto do chão`",
             )
             return
 
@@ -403,15 +452,20 @@ class MinhaCasaBotApp:
 
         items = [p for p in self.db.list_problems(limit=15) if p["status"] != "resolved"]
         if not items:
-            await update.effective_message.reply_text(
-                "✅ Nenhum problema pendente no momento! Use `/problema <descrição>` ou mande uma foto se surgir algo."
+            await self._reply_formatted(
+                update.effective_message,
+                "✅ Nenhum problema pendente no momento! Use `/problema <descrição>` ou mande uma foto se surgir algo.",
             )
             return
 
-        lines = ["🔧 Problemas abertos / em andamento:"]
+        lines = ["🔧 **Problemas abertos / em andamento:**"]
         for p in items[:10]:
-            lines.append(f"• #{p['id']} [{p['environment_id']}] ({p['status']}): {p['title']}")
-        await update.effective_message.reply_text("\n".join(lines), reply_markup=build_main_menu_markup())
+            lines.append(f"- **#{p['id']}** `{p['environment_id']}` ({p['status']}): {p['title']}")
+        await self._reply_formatted(
+            update.effective_message,
+            "\n".join(lines),
+            reply_markup=build_main_menu_markup(),
+        )
 
     async def cmd_sugestoes(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Envia até 3 cards pendentes de sugestões pesquisadas com materiais reais."""
@@ -435,7 +489,7 @@ class MinhaCasaBotApp:
                 bot,
                 chat_id,
                 "💡 Nenhuma sugestão pendente na fila agora.\n"
-                "Use `/pesquisar <ambiente ou ideia>` ou clique em *Pesquisar Materiais* para gerar novas sugestões agora.",
+                "Use `/pesquisar <ambiente ou ideia>` ou clique em **Pesquisar Materiais** para gerar novas sugestões agora.",
                 thread_id=thread_id,
                 reply_markup=build_main_menu_markup(),
             )
@@ -534,8 +588,9 @@ class MinhaCasaBotApp:
             photo_path=str(file_path),
         )
 
-        await update.effective_message.reply_text(
-            f"📸 Foto salva em `{file_path.relative_to(self.settings.repo_root)}` (registro #{problem_id} · ambiente `{env}`).\n"
+        await self._reply_formatted(
+            update.effective_message,
+            f"📸 Foto salva em `{file_path.relative_to(self.settings.repo_root)}` (registro **#{problem_id}** · ambiente `{env}`).\n"
             "Qual pesquisador você quer acionar sobre essa foto?",
             reply_markup=build_photo_action_markup(problem_id),
         )

@@ -22,8 +22,10 @@ Planejar jardins, varandas, canteiros e vasos internos bonitos, resilientes e de
 3. **Controle Ecológico de Pragas & Fungos:** protocolos seguros (óleo de neem, calda de sabão neutro, canela em pó em cortes, poda sanitária e melhora de aeração contra fungos de umidade).
 4. **Calendário Mensal & Manutenção Realista:** registrar cada espécie aprovada em `data/casa_estado.json` (`catalogo_plantas`) e em `docs/07-Catalogo-Plantas-e-Jardim.md` (espelhado no Obsidian) com frequência de rega verão/inverno, adubação (NPK/orgânico) e sinais de alerta.
 
-## Entregável Padrão por Área Verde
+## Entregável Padrão por Área Verde (Modo Pesquisador de Soluções Reais)
+- **Trava absoluta Pet-Safe (Cães):** validar cada espécie e cada adubo antes de indicar (**proibido torta de mamona**; usar húmus de minhoca, bokashi ou adubo orgânico certificado pet-safe).
+- **Pesquisa obrigatória de insumos reais:** especificar tipos reais de vasos (polietileno rotomoldado, cerâmica, cimento leve), substratos compráveis em viveiros de Florianópolis/SC (ex.: *Carolina Soil*, *Forth Condicionador*, casca de pinus média, perlita, argila expandida) e faixas de preço reais.
 - Mapa de luz, vento e umidade da área (a partir de fotos + orientação solar).
 - Lista de espécies recomendadas (Nome Popular | Nome Científico | Luz | Rega | Pet-Safe | Altura/Vaso | Motivo da escolha).
-- Lista de compras de viveiro (mudas, vasos, substrato, argila expandida, adubo).
+- Lista de compras de viveiro (mudas, vasos, substrato, argila expandida, adubo pet-safe).
 - Rotina semanal/mensal de cuidado em menos de 30 minutos por semana.

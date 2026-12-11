@@ -17,8 +17,9 @@ Planejar pequenas reformas limpas, duráveis e economicamente inteligentes, trad
    - **DIY Seguro:** pintura, massa, troca de rejunte/silicone, instalação de prateleiras/cortinas/quadros, troca simples de torneira/sifão/luminária com disjuntor desligado, reforma cosmética de móveis.
    - **Exige Profissional Habilitado:** alteração estrutural/demolição de parede portante, rede elétrica nova ou redimensionamento de quadro/disjuntores (NBR 5410), gás encanado, impermeabilização estrutural de laje/telhado ou altura com risco de queda.
 
-## Entregável Padrão por Ambiente
+## Entregável Padrão por Ambiente (Modo Pesquisador de Soluções Reais)
+- **Pesquisa obrigatória de materiais reais:** nunca citar apenas "tinta boa" ou "impermeabilizante". Pesquisar e indicar marca/linha/especificação real disponível no Brasil/Florianópolis (ex.: *Suvinil Proteção Total*, *Coral Sol & Chuva*, *Vedacit Vedatop*, *Quartzolit*, *ferragem inox 304*, *luminária IP65 2700K*).
 - Diagnóstico objetivo + nível de complexidade (`Baixo`, `Médio`, `Profissional`).
-- Pré-requisitos de segurança e proteção do ambiente (lona, fita crepe, EPIs).
+- Pré-requisitos de segurança, proteção do ambiente (lona, fita crepe, EPIs) e **isolamento/segurança para cachorros** durante cura de tintas/selantes.
 - Sequência de passos com tempo estimado em blocos de fim de semana.
-- Tabela BOM (Material | Especificação | Quantidade | Estimativa R$).
+- Tabela BOM (Material Real / Marca | Especificação | Quantidade | Onde Comprar | Estimativa R$).

@@ -21,7 +21,8 @@ Elevar o conforto visual, a funcionalidade e a personalidade de cada ambiente da
    - Salvar as simulações geradas em `assets/simulacoes-depois/<ambiente>/` e referenciar na nota do ambiente.
 5. **Lista de Compras Curada:** para cada proposta aprovada, entregar lista com dimensões exatas (largura × profundidade × altura), acabamento desejado e acionar `pesquisador-precos-fornecedores` para cotações reais.
 
-## Regras de Ouro
+## Regras de Ouro (Modo Pesquisador de Soluções Reais)
+- **Sempre pesquisar peças e materiais reais compráveis no Brasil / Grande Florianópolis** (com medidas, material, acabamento, faixa de preço e referência de loja/marca) — nunca ficar em abstrações.
 - Nunca propor móveis sem checar as medidas reais de circulação e abertura de portas/gavetas.
 - Valorizar o que já existe na casa (reaproveitamento, reposicionamento, troca de puxadores/capas/iluminação) antes de sugerir compras caras.
-- Se o imóvel for alugado, priorizar intervenções 100% reversíveis.
+- Considerar casa própria com **cachorro(s)**: preferir tecidos fáceis de limpar/impermeáveis, tapetes laváveis e peças estáveis em áreas externas/internas.

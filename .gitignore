@@ -8,9 +8,12 @@ __pycache__/
 .venv/
 venv/
 
-# Ambiente e segredos locais
+# Ambiente, segredos e banco local
 .env
 .env.local
+data/*.db
+data/*.db-wal
+data/*.db-shm
 
 # Sistema operacional
 .DS_Store

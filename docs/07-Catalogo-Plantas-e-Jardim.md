@@ -7,28 +7,33 @@ tags:
   - jardinagem
   - paisagismo
   - plantas
+  - pet-safe
   - florianopolis
 ---
 
 # 07 — Catálogo de Plantas, Zonas de Luz & Calendário de Jardim (Floripa)
 
+> [!warning] Regra Obrigatória — Casa com Cachorro(s) (100% Pet-Safe)
+> - **Nunca plantar em áreas acessíveis aos cães:** Cica (*Cycas revoluta*), Comigo-ninguém-pode, Jiboia, Costela-de-adão, Espada-de-são-jorge, Lírio-da-paz, Azaleia, Espirradeira, Copo-de-leite, Alamanda e Mamona.
+> - **Nunca usar torta de mamona na adubação** (altamente tóxica se ingerida por cães). Usar apenas **húmus de minhoca, bokashi ou adubo orgânico pet-safe**.
+
 > [!tip] Microclima de Referência
-> Florianópolis/SC — Subtropical úmido (`Cfa`). Priorizar drenagem bem feita (evitar raiz encharcada em semanas chuvosas), proteção contra vento sul e verificação de toxicidade para pets quando aplicável.
+> Florianópolis/SC — Subtropical úmido (`Cfa`). Priorizar drenagem bem feita (evitar raiz encharcada em semanas chuvosas) e resistência ao vento sul.
 
 ## 1. Mapeamento de Zonas de Luz da Casa
 
 | Zona / Local | Tipo de Luz | Horas de Sol Direto | Vento / Maresia | Observações |
 | --- | --- | --- | --- | --- |
-| *Ex.: Varanda Leste* | *Meia-sombra* | *3h (manhã)* | *Moderado* | *Preencher no diagnóstico* |
+| Jardim / Quintal / Varanda (Sprint 01) | *A confirmar com fotos* | *A confirmar* | *A confirmar* | Área prioritária do Sprint 01 |
 
 ## 2. Inventário de Plantas (Atuais & Planejadas)
 
 | Planta (Popular / Científica) | Local | Luz | Rega (Verão / Inverno) | Pet-Safe? | Status | Notas de Substrato & Adubação |
 | --- | --- | --- | --- | --- | --- | --- |
-| *A preencher após fotos do espaço* | — | — | — | — | — | — |
+| *A preencher após fotos do Sprint 01* | — | — | — | Sim (obrigatório) | — | — |
 
 ## 3. Rotina Base de Manutenção (Checklist Semanal)
 - [ ] Teste do dedo no substrato antes de regar (em Floripa, umidade alta reduz necessidade de rega no inverno).
 - [ ] Inspeção rápida do verso das folhas (sinais iniciais de cochonilha, pulgão ou fungos).
-- [ ] Retirada de folhas secas/amareladas e limpeza de poeira nas folhas de plantas internas.
-- [ ] Giro semanal de 90° em vasos próximos a janelas para crescimento simétrico.
+- [ ] Retirada de folhas secas/amareladas e limpeza de folhas em áreas cobertas.
+- [ ] Adubação orgânica segura (húmus de minhoca / bokashi) a cada 30–45 dias na primavera/verão.

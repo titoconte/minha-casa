@@ -9,41 +9,62 @@
       "decoracao",
       "jardinagem"
     ],
+    "agendamentos_ativos": [
+      "MinhaCasa-CasaJardim-Research-Radar (Quarta 13:00)",
+      "MinhaCasa-UX-UI-Auditor (Quarta 13:35)"
+    ],
     "atualizado_em": "2026-12-11"
   },
   "perfil_imovel": {
-    "tipo": "A definir no diagnóstico inicial (casa ou apartamento)",
-    "regime": "A definir (próprio ou alugado — define limites de intervenção)",
-    "estilo_desejado": "A definir (ex.: natural contemporâneo, aconchegante, minimalista quente)",
-    "orcamento_mensal_alvo_brl": null,
-    "possui_pets": null,
+    "tipo": "Casa própria",
+    "regime": "Próprio (liberdade para reformas e intervenções permanentes)",
+    "estilo_desejado": "A refinar com fotos do Sprint 01",
+    "orcamento_sprint_min_brl": 1500,
+    "orcamento_sprint_max_brl": 5000,
+    "possui_pets": true,
+    "pets": [
+      "cachorro"
+    ],
+    "restricoes_criticas": [
+      "100% plantas pet-safe (não tóxicas para cães) em áreas acessíveis",
+      "Proibido usar torta de mamona como adubo (altamente tóxica para cães); usar húmus de minhoca ou bokashi pet-safe",
+      "Priorizar ferragens inox 304, tintas antimofo e materiais resistentes à umidade/maresia de Florianópolis"
+    ],
     "ferramentas_disponiveis": []
   },
   "ambientes": [
     {
-      "id": "sala",
-      "nome": "Sala de Estar / Jantar",
-      "prioridade": "a-definir",
-      "orientacao_solar": "a-definir",
+      "id": "jardim-quintal-varanda",
+      "nome": "Jardim / Quintal / Varanda",
+      "prioridade": "alta-sprint-01",
+      "orientacao_solar": "a-levantar-com-fotos",
       "area_m2": null,
-      "status": "diagnostico-pendente",
+      "status": "aguardando-fotos-e-medidas",
       "fotos_antes": [],
       "simulacoes_depois": [],
-      "nota_doc": "docs/ambientes/template-ambiente.md"
+      "nota_doc": "docs/ambientes/jardim-quintal-varanda.md"
     },
     {
-      "id": "jardim-varanda",
-      "nome": "Jardim / Varanda / Área Externa",
-      "prioridade": "a-definir",
+      "id": "sala",
+      "nome": "Sala de Estar / Jantar",
+      "prioridade": "backlog",
       "orientacao_solar": "a-definir",
       "area_m2": null,
-      "status": "diagnostico-pendente",
+      "status": "backlog",
       "fotos_antes": [],
       "simulacoes_depois": [],
       "nota_doc": "docs/ambientes/template-ambiente.md"
     }
   ],
-  "projetos_reforma_decoracao": [],
+  "projetos_reforma_decoracao": [
+    {
+      "id": "sprint-01-jardim-quintal-varanda",
+      "ambiente_id": "jardim-quintal-varanda",
+      "titulo": "Sprint 01 — Revitalização do Jardim / Quintal / Varanda (Pet-Safe Floripa)",
+      "orcamento_faixa_brl": "1500-5000",
+      "status": "diagnostico-fotos-pendente"
+    }
+  ],
   "catalogo_plantas": [],
   "orcamento": {
     "moeda": "BRL",

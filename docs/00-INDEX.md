@@ -31,8 +31,9 @@ tags:
 - [[04-Planos-PO/2026-12-11-plano-po-diagnostico-e-roadmap-casa|Plano PO — Diagnóstico da Casa, Sprints por Ambiente & Evolução (11/12/2026 · AGUARDANDO APROVAÇÃO)]]
 
 ## 3. Fichas por Ambiente (`06-Ambientes/`)
+- [[06-Ambientes/jardim-quintal-varanda|Jardim / Quintal / Varanda (Sprint 01 — Ativo · Pet-Safe · R$ 1.500–5.000)]]
 - [[06-Ambientes/template-ambiente|Template Padrão de Ficha de Ambiente (Reforma + Decoração + Plantas)]]
 
-## 4. Pesquisas & Auditorias Automáticas
-- **Pesquisas Semanais (`02-Pesquisas/`):** relatórios em 2 camadas do `casa-jardim-research-radar` (reformas anti-umidade/maresia, decoração e jardinagem sazonal SC) + cotações sob demanda do `pesquisador-precos-fornecedores`.
-- **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** relatórios ao vivo em 2 camadas do `ux-ui-auditor`.
+## 4. Pesquisas & Auditorias Automáticas (Ativas no Windows Task Scheduler)
+- **Pesquisas Semanais (`02-Pesquisas/`):** tarefa `MinhaCasa-CasaJardim-Research-Radar` (Quartas `13:00`) — relatórios em 2 camadas do `casa-jardim-research-radar` + cotações sob demanda do `pesquisador-precos-fornecedores`.
+- **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** tarefa `MinhaCasa-UX-UI-Auditor` (Quartas `13:35`) — relatórios ao vivo em 2 camadas do `ux-ui-auditor`.

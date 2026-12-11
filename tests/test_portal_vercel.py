@@ -1,0 +1,133 @@
+"""Testes automatizados para configuração da Vercel, gerador de portal estático e privacidade de public/."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import build_public_portal  # noqa: E402
+
+
+class TestPortalVercel(unittest.TestCase):
+    """Valida deploy estático da Vercel, sincronia de planos HTML e isolamento de arquivos privados."""
+
+    def test_vercel_json_configura_output_estatico_e_headers(self) -> None:
+        """Confirma que vercel.json publica somente public/ sem build Python e com noindex."""
+        vercel_file = REPO_ROOT / "vercel.json"
+        self.assertTrue(vercel_file.exists(), "Arquivo vercel.json ausente na raiz.")
+
+        config = json.loads(vercel_file.read_text(encoding="utf-8"))
+        self.assertIsNone(config.get("framework"))
+        self.assertEqual(config.get("buildCommand"), "")
+        self.assertEqual(config.get("outputDirectory"), "public")
+        self.assertTrue(config.get("cleanUrls"))
+
+        headers_entries = config.get("headers", [])
+        self.assertTrue(headers_entries, "Bloco headers ausente no vercel.json.")
+        header_map = {
+            item["key"]: item["value"]
+            for block in headers_entries
+            for item in block.get("headers", [])
+        }
+        self.assertEqual(header_map.get("X-Robots-Tag"), "noindex, nofollow")
+        self.assertEqual(header_map.get("X-Content-Type-Options"), "nosniff")
+
+    def test_build_public_portal_gera_indice_e_detecta_drift(self) -> None:
+        """Testa geração de public/index.html, cópia de planos, limpeza de órfãos e modo --check."""
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_path = Path(tmp_dir)
+            plans_dir = tmp_path / "docs" / "plans"
+            public_dir = tmp_path / "public"
+            plans_dir.mkdir(parents=True)
+
+            sample_html = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head><title>Plano Teste</title></head>
+<body>
+  <header class="hero">
+    <span class="hero-badge">📍 Floripa</span>
+    <h1>Reforma da Varanda</h1>
+    <p>Resumo prático da reforma da varanda.</p>
+  </header>
+</body>
+</html>
+"""
+            (plans_dir / "plano-varanda.html").write_text(sample_html, encoding="utf-8")
+
+            report = build_public_portal.build_public_portal(plans_dir, public_dir, check_only=False)
+            self.assertEqual(len(report["blocked_sensitive"]), 0)
+            self.assertEqual(len(report["copied"]), 2)
+            self.assertTrue((public_dir / "index.html").exists())
+            self.assertTrue((public_dir / "planos" / "plano-varanda.html").exists())
+
+            index_html = (public_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Reforma da Varanda", index_html)
+            self.assertIn("planos/plano-varanda.html", index_html)
+            self.assertIn("📍 Floripa", index_html)
+
+            check_ok = build_public_portal.build_public_portal(plans_dir, public_dir, check_only=True)
+            self.assertEqual(check_ok["out_of_sync"], [])
+
+            # Simula arquivo órfão deixado em public/planos/
+            orphan = public_dir / "planos" / "antigo.html"
+            orphan.write_text("<html></html>", encoding="utf-8")
+            check_drift = build_public_portal.build_public_portal(plans_dir, public_dir, check_only=True)
+            self.assertIn(str(orphan), check_drift["out_of_sync"])
+
+            clean_report = build_public_portal.build_public_portal(plans_dir, public_dir, check_only=False)
+            self.assertIn(str(orphan), clean_report["removed"])
+            self.assertFalse(orphan.exists())
+
+    def test_build_public_portal_bloqueia_conteudo_sensivel(self) -> None:
+        """Garante que um HTML com token ou CPF seja bloqueado antes de copiar para public/."""
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_path = Path(tmp_dir)
+            plans_dir = tmp_path / "docs" / "plans"
+            public_dir = tmp_path / "public"
+            plans_dir.mkdir(parents=True)
+            (plans_dir / "vazamento.html").write_text(
+                "<html><body>Bearer secret_token_123 CPF 123.456.789-00</body></html>",
+                encoding="utf-8",
+            )
+
+            exit_code = build_public_portal.main(
+                ["--plans-dir", str(plans_dir), "--public-dir", str(public_dir)]
+            )
+            self.assertEqual(exit_code, 2)
+            self.assertFalse((public_dir / "planos" / "vazamento.html").exists())
+
+    def test_portal_real_sincronizado_e_sem_arquivos_privados(self) -> None:
+        """Valida que public/ real está em dia com docs/plans/ e não expõe dados privados."""
+        public_dir = REPO_ROOT / "public"
+        self.assertTrue((public_dir / "index.html").exists())
+        self.assertTrue((public_dir / "planos" / "plano-horta-temperos-floripa.html").exists())
+
+        exit_code = build_public_portal.main(
+            [
+                "--check",
+                "--plans-dir",
+                str(REPO_ROOT / "docs" / "plans"),
+                "--public-dir",
+                str(public_dir),
+            ]
+        )
+        self.assertEqual(exit_code, 0, "Pasta public/ fora de sincronia com docs/plans/*.html.")
+
+        forbidden_suffixes = {".env", ".db", ".sqlite", ".jpg", ".jpeg", ".png", ".json"}
+        for published_file in public_dir.rglob("*"):
+            if published_file.is_file():
+                self.assertNotIn(
+                    published_file.suffix.lower(),
+                    forbidden_suffixes,
+                    f"Arquivo privado/inesperado encontrado em public/: {published_file}",
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()

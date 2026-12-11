@@ -60,10 +60,12 @@ def build_sync_plan(docs_dir: Path, vault_dir: Path) -> List[Tuple[Path, Path]]:
 
 
 def files_differ(source: Path, destination: Path) -> bool:
-    """Retorna True se o arquivo de destino não existir ou possuir conteúdo diferente da origem."""
+    """Retorna True se o arquivo de destino não existir ou possuir conteúdo diferente da origem (ignorando CRLF/LF)."""
     if not destination.exists():
         return True
-    return source.read_bytes() != destination.read_bytes()
+    src_text = source.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    dst_text = destination.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return src_text != dst_text
 
 
 def sync_docs_to_obsidian(

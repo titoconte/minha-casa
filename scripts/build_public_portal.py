@@ -353,6 +353,19 @@ def render_index_html(plans: List[PlanMetadata]) -> str:
 """
 
 
+def normalize_newlines(text: str) -> str:
+    """Normaliza finais de linha CRLF/CR para LF para comparações determinísticas entre Windows e Linux."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def files_differ_normalized(source_text: str, destination: Path) -> bool:
+    """Retorna True se o destino não existir ou tiver conteúdo diferente após normalizar finais de linha."""
+    if not destination.exists():
+        return True
+    dest_text = destination.read_text(encoding="utf-8")
+    return normalize_newlines(source_text) != normalize_newlines(dest_text)
+
+
 def build_public_portal(
     plans_dir: Path,
     public_dir: Path,
@@ -385,7 +398,7 @@ def build_public_portal(
         expected_filenames.add(source.name)
         valid_plans.append(extract_plan_metadata(source, content))
         destination = planos_dir / source.name
-        needs_update = (not destination.exists()) or (destination.read_bytes() != source.read_bytes())
+        needs_update = files_differ_normalized(content, destination)
 
         if needs_update:
             if check_only:
@@ -409,14 +422,13 @@ def build_public_portal(
     # Gera ou valida o index.html da raiz pública
     rendered_index = render_index_html(valid_plans)
     index_path = public_dir / "index.html"
-    index_bytes = rendered_index.encode("utf-8")
-    index_differs = (not index_path.exists()) or (index_path.read_bytes() != index_bytes)
+    index_differs = files_differ_normalized(rendered_index, index_path)
     if index_differs:
         if check_only:
             result["out_of_sync"].append(str(index_path))
         else:
             public_dir.mkdir(parents=True, exist_ok=True)
-            index_path.write_bytes(index_bytes)
+            index_path.write_text(rendered_index, encoding="utf-8", newline="\n")
             result["copied"].append(str(index_path))
     else:
         result["in_sync"].append(str(index_path))

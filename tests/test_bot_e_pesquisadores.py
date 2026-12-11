@@ -1,0 +1,223 @@
+"""Testes automatizados do Bot Telegram, helper de callbacks anti-poluição, SQLite e roteador de agentes."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from minha_casa.bot.telegram_bot import split_telegram_message  # noqa: E402
+from minha_casa.bot.telegram_callbacks import confirm_and_delete_callback_message  # noqa: E402
+from minha_casa.core.agent_bridge import build_solution_prompt, route_specialist_for_message  # noqa: E402
+from minha_casa.core.cli_suggestions import (  # noqa: E402
+    format_suggestion_card_text,
+    import_suggestions_from_file,
+)
+from minha_casa.core.config import Settings  # noqa: E402
+from minha_casa.core.db import MinhaCasaDB  # noqa: E402
+
+
+class TestBotEPesquisadores(unittest.TestCase):
+    """Valida persistência SQLite, roteamento de pesquisadores e regra global de callbacks Telegram."""
+
+    def test_sqlite_chats_problemas_e_sugestoes_materiais_reais(self) -> None:
+        """Garante cadastro de chat principal, ciclo de vida de problemas e deduplicação de sugestões."""
+        with tempfile.TemporaryDirectory() as tmp:
+            db = MinhaCasaDB(Path(tmp) / "minha_casa.db")
+
+            first = db.register_chat(chat_id=1001, username="tito", thread_id=55)
+            self.assertEqual(first["is_primary"], 1)
+            self.assertTrue(db.is_chat_authorized(1001, set()))
+            self.assertFalse(db.is_chat_authorized(9999, set()))
+
+            db.set_active_environment(1001, "banheiro")
+            self.assertEqual(db.get_active_environment(1001), "banheiro")
+
+            prob_id = db.create_problem(
+                chat_id=1001,
+                environment_id="banheiro",
+                title="Mofo no teto acima do box",
+                description="Teto acumulando mofo após banhos quentes.",
+            )
+            db.update_problem_solution(
+                problem_id=prob_id,
+                solution_summary="Limpeza com água sanitária diluída + Suvinil Anti-Mofo.",
+                materials=[{"nome": "Suvinil Anti-Mofo", "preco_estimado_brl": 180}],
+                status="solving",
+            )
+            problem = db.get_problem(prob_id)
+            self.assertIsNotNone(problem)
+            self.assertEqual(problem["status"], "solving")
+            self.assertEqual(len(problem["materials"]), 1)
+
+            sample_json = Path(tmp) / "sugestoes.json"
+            sample_json.write_text(
+                json.dumps(
+                    [
+                        {
+                            "environment_id": "jardim-quintal-varanda",
+                            "category": "jardinagem",
+                            "title": "Horta vertical pet-safe com alecrim e manjericão",
+                            "summary": "Painel de madeira tratada + vasos autoirrigáveis seguros para cães.",
+                            "materials": [
+                                {
+                                    "nome": "Vaso autoirrigável Raiz N03",
+                                    "especificacao": "Polipropileno UV",
+                                    "preco_estimado_brl": 35,
+                                    "onde_comprar": "Viveiro / Leroy Merlin",
+                                }
+                            ],
+                            "estimated_min_brl": 250,
+                            "estimated_max_brl": 450,
+                            "pet_safe": True,
+                        }
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            first_import = import_suggestions_from_file(db, sample_json)
+            second_import = import_suggestions_from_file(db, sample_json)
+            self.assertEqual(first_import, {"inserted": 1, "skipped": 0})
+            self.assertEqual(second_import, {"inserted": 0, "skipped": 1})
+
+            pending = db.list_suggestions(status="pending", only_unnotified=True)
+            self.assertEqual(len(pending), 1)
+            card = format_suggestion_card_text(pending[0])
+            self.assertIn("100% Pet-Safe", card)
+            self.assertIn("Vaso autoirrigável Raiz N03", card)
+
+            db.update_suggestion_status(pending[0]["id"], "approved", "Aprovada!")
+            ctx = db.export_agent_context()
+            self.assertEqual(len(ctx["approved_suggestions"]), 1)
+            self.assertEqual(len(ctx["solving_problems"]), 1)
+
+    def test_roteador_de_pesquisadores_e_prompt_materiais_reais(self) -> None:
+        """Verifica se cada tipo de mensagem aciona o subagente pesquisador correto com trava pet-safe."""
+        self.assertEqual(
+            route_specialist_for_message("A parede do muro está com infiltração e mofo"),
+            "solucionador-problemas-casa",
+        )
+        self.assertEqual(
+            route_specialist_for_message("Quais plantas resistentes ao vento posso colocar no vaso?"),
+            "paisagista-jardim-floripa",
+        )
+        self.assertEqual(
+            route_specialist_for_message("Onde comprar luminária externa e quanto custa?"),
+            "pesquisador-precos-fornecedores",
+        )
+        self.assertEqual(
+            route_specialist_for_message("Qual paleta de cor e iluminação combina com a sala?"),
+            "curador-decoracao-espacial",
+        )
+        self.assertEqual(
+            route_specialist_for_message("Quero fazer uma pintura no muro externo"),
+            "arquiteto-reformas-diy",
+        )
+
+        settings = Settings(
+            repo_root=REPO_ROOT,
+            bot_token="dummy",
+            bot_username="test_bot",
+            allowed_chat_ids=set(),
+            db_path=REPO_ROOT / "data" / "test.db",
+            obsidian_vault=REPO_ROOT / "docs",
+            agy_path=Path("agy.exe"),
+            agy_timeout="5m",
+            agy_effort="medium",
+        )
+        prompt = build_solution_prompt(
+            settings=settings,
+            agent_name="solucionador-problemas-casa",
+            user_message="Mofo perto do rodapé do quintal",
+            environment_id="jardim-quintal-varanda",
+        )
+        self.assertIn("MATERIAIS REAIS", prompt)
+        self.assertIn("PET-SAFE", prompt)
+        self.assertIn("torta de mamona", prompt)
+
+    def test_callback_helper_confirma_preserva_thread_e_apaga_card(self) -> None:
+        """Garante conformidade com a Regra Global: confirmar em thread + apagar card + enviar próximo passo."""
+        fake_bot = SimpleNamespace(send_message=AsyncMock())
+        fake_message = SimpleNamespace(
+            chat_id=12345,
+            message_thread_id=77,
+            delete=AsyncMock(),
+            get_bot=lambda: fake_bot,
+        )
+        fake_query = SimpleNamespace(
+            answer=AsyncMock(),
+            message=fake_message,
+            get_bot=lambda: fake_bot,
+            edit_message_reply_markup=AsyncMock(),
+        )
+
+        outcome = asyncio.run(
+            confirm_and_delete_callback_message(
+                query=fake_query,
+                confirmation_text="✅ Sugestão aprovada!",
+                follow_up_text="Escolha o próximo passo:",
+                follow_up_markup="FAKE_MARKUP",
+            )
+        )
+
+        self.assertTrue(outcome["confirmed"])
+        self.assertTrue(outcome["deleted"])
+        self.assertFalse(outcome["fallback_markup_cleared"])
+        self.assertTrue(outcome["follow_up_sent"])
+
+        self.assertEqual(fake_bot.send_message.await_count, 2)
+        first_call_kwargs = fake_bot.send_message.await_args_list[0].kwargs
+        self.assertEqual(first_call_kwargs["chat_id"], 12345)
+        self.assertEqual(first_call_kwargs["message_thread_id"], 77)
+        self.assertEqual(first_call_kwargs["text"], "✅ Sugestão aprovada!")
+        fake_message.delete.assert_awaited_once()
+        fake_query.edit_message_reply_markup.assert_not_awaited()
+
+    def test_callback_helper_fallback_remove_reply_markup_quando_delecao_falha(self) -> None:
+        """Valida fallback seguro removendo reply_markup se o Telegram recusar deleção (>48h)."""
+        fake_bot = SimpleNamespace(send_message=AsyncMock())
+        fake_message = SimpleNamespace(
+            chat_id=12345,
+            message_thread_id=None,
+            delete=AsyncMock(side_effect=RuntimeError("Message can't be deleted")),
+            get_bot=lambda: fake_bot,
+        )
+        fake_query = SimpleNamespace(
+            answer=AsyncMock(),
+            message=fake_message,
+            get_bot=lambda: fake_bot,
+            edit_message_reply_markup=AsyncMock(),
+        )
+
+        outcome = asyncio.run(
+            confirm_and_delete_callback_message(
+                query=fake_query,
+                confirmation_text="❌ Sugestão descartada.",
+            )
+        )
+
+        self.assertTrue(outcome["confirmed"])
+        self.assertFalse(outcome["deleted"])
+        self.assertTrue(outcome["fallback_markup_cleared"])
+        fake_query.edit_message_reply_markup.assert_awaited_once_with(reply_markup=None)
+
+    def test_split_telegram_message_respeita_limite(self) -> None:
+        """Verifica se respostas longas são divididas em blocos abaixo do limite do Telegram."""
+        long_text = "\n".join(f"Linha {i} com especificação de material real." for i in range(200))
+        chunks = split_telegram_message(long_text, limit=500)
+        self.assertGreater(len(chunks), 1)
+        for chunk in chunks:
+            self.assertLessEqual(len(chunk), 500)
+
+
+if __name__ == "__main__":
+    unittest.main()

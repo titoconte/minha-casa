@@ -1,46 +1,49 @@
 ---
-title: "Arquitetura de Subagentes & Como Trabalhar com o Antigravity"
+title: "Arquitetura de Subagentes, Bot Telegram & Pesquisadores de Soluções"
 vault: "Minha-Casa"
 category: "arquitetura"
 updated: "2026-12-11"
 tags:
   - arquitetura
   - subagentes
-  - workflow
+  - telegram-bot
+  - materiais-reais
   - minha-casa
 ---
 
-# 05 — Arquitetura de Subagentes & Fluxo de Trabalho
+# 05 — Arquitetura de Subagentes, Bot Telegram & Pesquisadores de Soluções Reais
 
-## 1. Catálogo Completo de Subagentes (`.agents/skills/`)
+> [!important] Princípio Central
+> **Todos os subagentes operam como pesquisadores de soluções com materiais reais** compráveis no Brasil / Grande Florianópolis (marca, linha, especificação técnica, faixa de preço e onde encontrar), respeitando o clima úmido/litorâneo de SC e a trava **100% Pet-Safe para cães** (zero plantas tóxicas ao alcance, zero torta de mamona).
 
-| Subagente | Tipo | Responsabilidade Principal |
+## 1. Catálogo Completo de Subagentes (10 agentes em `.agents/skills/`)
+
+| Subagente | Gatilho | Responsabilidade Principal |
 | --- | --- | --- |
-| `po-orchestrator` | Obrigatório | Define escopo, contratos (*Contract-First*), prioridades, sprints, planos em `docs/plans/` (`AGUARDANDO APROVAÇÃO` em rodadas automáticas) e coordena todos os especialistas. |
-| `casa-jardim-research-radar` | Obrigatório (Semanal) | Pesquisa semanal via `agy.exe --print` sobre pequenas reformas (anti-umidade/maresia SC), decoração durável e jardinagem sazonal de Florianópolis. Gera relatório em 2 camadas e encadeia no `po-orchestrator`. |
-| `ux-ui-auditor` | Obrigatório (Semanal) | Auditoria exclusiva de UX/UI (Heurísticas de Nielsen, mobile na loja/obra/jardim, acessibilidade) para o hub visual/artefatos do projeto. Gera relatório em 2 camadas e encadeia no `po-orchestrator`. |
-| `arquiteto-reformas-diy` | Especialista | Diagnóstico técnico por foto, ordem segura de obra, lista de materiais/ferramentas (BOM), proteção contra umidade/maresia e fronteira DIY × profissional habilitado. |
-| `curador-decoracao-espacial` | Especialista | Análise de fotos/circulação, paleta 60-30-10, iluminação em camadas e **simulações visuais Antes/Depois** via `image-generator` preservando a estrutura real do cômodo. |
-| `paisagista-jardim-floripa` | Especialista | Escolha de plantas para insolação/vento/umidade de Floripa, pet-safety, substrato/drenagem, horta de temperos e calendário de rega/adubação. |
-| `pesquisador-precos-fornecedores` | Pesquisador sob demanda | Compara preços em 3 faixas (econômica, equilibrada, premium) em lojas/viveiros da Grande Florianópolis e e-commerce BR. |
-| `qa-minha-casa` | Gate de Qualidade | Roda testes automatizados (`unittest`), valida `data/casa_estado.json`, relatórios em 2 camadas e espelhamento no Obsidian (`sync_obsidian.py --check`). |
+| `po-orchestrator` | Obrigatório | Contratos (*Contract-First*), priorização de sprints, planos em `docs/plans/` (`AGUARDANDO APROVAÇÃO` em rodadas automáticas) e coordenação geral. |
+| `solucionador-problemas-casa` | Telegram `/problema` ou foto / sob demanda | Diagnostica problemas reais da casa (umidade, mofo, infiltração, rachadura, piso escorregadio, pragas) e propõe 2–3 soluções/reformas com **materiais reais** e fronteira DIY × profissional. |
+| `sugestor-ambientes-materiais` | Agendado (Seg/Sex `11:00`) + `/pesquisar` | Cruza ambientes reais (`casa_estado.json` + fotos + problemas abertos) com pesquisa web de **materiais reais**, grava relatório em 2 camadas + fila no SQLite e envia cards no Bot Telegram. |
+| `casa-jardim-research-radar` | Agendado (Quarta `13:00`) | Pesquisa semanal de novidades em reformas anti-umidade/maresia, decoração durável e jardinagem sazonal SC (2 camadas + encadeamento PO). |
+| `ux-ui-auditor` | Agendado (Quarta `13:35`) | Auditoria exclusiva de UX/UI do bot/painel/artefatos em 2 camadas + encadeamento PO. |
+| `arquiteto-reformas-diy` | Sob demanda / Sprint | Ordem segura de execução, lista BOM com materiais reais e alertas de segurança (NBR 5410 / estrutural). |
+| `curador-decoracao-espacial` | Sob demanda / Sprint | Análise multimodal de fotos, paleta 60-30-10, iluminação em camadas, pesquisa de peças reais e simulações **Antes/Depois**. |
+| `paisagista-jardim-floripa` | Sob demanda / Sprint | Paisagismo e jardinagem *pet-safe* para Floripa, pesquisa de vasos/substratos/espécies reais e calendário de manutenção. |
+| `pesquisador-precos-fornecedores` | Botão `🔍 Cotar` / sob demanda | Cotações em 3 faixas (econômica, equilibrada, premium) em lojas/viveiros da Grande Floripa e e-commerce BR. |
+| `qa-minha-casa` | Gate de qualidade | Executa `python -m unittest discover -s tests -v`, valida SQLite, callbacks do Bot e sincronia com o Obsidian. |
 
-## 2. Automação Semanal (Agendador de Tarefas do Windows)
-- **Pesquisa Semanal (`MinhaCasa-CasaJardim-Research-Radar`):**
-  - Runner: `scripts/run_casa_jardim_research_agent.ps1`
-  - Instalador: `scripts/install_casa_jardim_research_schedule.ps1` (padrão: **Quarta-feira às 13:00**)
-- **Auditoria UX/UI (`MinhaCasa-UX-UI-Auditor`):**
-  - Runner: `scripts/run_ux_ui_auditor.ps1`
-  - Instalador: `scripts/install_ux_ui_auditor_schedule.ps1` (padrão: **Quarta-feira às 13:35**)
-- **Regra de segurança das rodadas agendadas:** ambos os agentes encadeiam automaticamente no `po-orchestrator`, que inspeciona `git branch -a` e `git log --all --oneline -n 30` e gera planos com status `AGUARDANDO APROVAÇÃO`, sem jamais alterar código ou commitar sozinho.
+## 2. Bot Dedicado do Telegram (`src/minha_casa/bot/telegram_bot.py`)
+- **Totalmente isolado** dos demais bots (`anty-brain`, `cabide`, `farol`), com token próprio em `.env` (modelo em `.env.example`, **nunca** commitar `.env`).
+- **Banco local SQLite (`data/minha_casa.db`, WAL):** guarda chat autorizado, ambiente ativo, histórico de conversas, problemas abertos/resolvidos e fila de sugestões reais com feedback.
+- **Padrão Global de Interatividade (`telegram_callbacks.py`):** todo clique em botão inline envia nova confirmação explícita (preservando `message_thread_id`), apaga a mensagem original com botões (fallback seguro removendo `reply_markup` se > 48h) e envia novo card limpo ao final do chat.
+- **Comandos principais:** `/start`, `/menu`, `/problema <descrição>`, `/problemas`, `/ambiente`, `/sugestoes`, `/pesquisar <tema>`, `/status` + envio direto de **fotos** e **mensagens livres**.
 
-## 3. Como Trabalhar Melhor com o Antigravity Neste Projeto
-1. **Fluxo Multimodal (Foto → Diagnóstico → Simulação → Orçamento → Execução):**
-   - Solte fotos reais do cômodo/jardim em `assets/fotos-antes/<ambiente>/` (ou cole direto no chat) + medidas aproximadas (largura × comprimento × pé-direito) e horas de sol.
-   - Eu leio as fotos diretamente, aciono em paralelo os especialistas (`arquiteto-reformas-diy`, `curador-decoracao-espacial`, `paisagista-jardim-floripa`) e gero **imagens de simulação Antes/Depois** com o `image-generator` mantendo a geometria do seu espaço.
-2. **Estado Vivo no Repositório + Leitura no Celular via Obsidian:**
-   - Tudo que decidimos vira dado estruturado em `data/casa_estado.json` e nota limpa em `docs/` espelhada no Obsidian (para você consultar lista de compras na loja de construção ou calendário de rega no celular!).
-3. **Execução em Sprints de 1 Ambiente / 1 Fim de Semana:**
-   - Em vez de tentar reformar a casa toda de uma vez, atacamos 1 ambiente por sprint com orçamento fechado e checklist passo a passo.
-4. **Evolução Opcional para Hub Visual Web (Estilo Mesa da Ilha):**
-   - Quando tivermos 2 ou 3 ambientes mapeados, podemos construir um **painel leve local/web** (comparador interativo Antes/Depois, checklist mobile de obra/compras, calculadora de tinta/orçamento e lembretes `.ics` de rega/adubação).
+## 3. Como Ativar o Bot em 2 Minutos
+1. No Telegram, fale com `@BotFather` → `/newbot` → crie o bot (ex.: `Minha Casa Tito`) e copie o token.
+2. Copie `.env.example` para `.env` na raiz `c:\Users\titoc\OneDrive\Documentos\minha_Casa\.env` e preencha `MINHA_CASA_BOT_TOKEN=<seu_token>`.
+3. Rode `powershell -ExecutionPolicy Bypass -File scripts/start_minha_casa_bot.ps1` (ou deixe subir automaticamente no logon via `MinhaCasa-Telegram-Bot-AutoStart`) e mande `/start` no bot para registrar seu chat como principal.
+
+## 4. Agendamentos Ativos no Windows Task Scheduler
+1. `MinhaCasa-Sugestoes-Ambientes-Materiais` — **Segundas e Sextas às 11:00**
+2. `MinhaCasa-CasaJardim-Research-Radar` — **Quartas às 13:00**
+3. `MinhaCasa-UX-UI-Auditor` — **Quartas às 13:35**
+4. `MinhaCasa-Telegram-Bot-AutoStart` — **No logon do Windows**

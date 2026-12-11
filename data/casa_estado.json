@@ -10,8 +10,10 @@
       "jardinagem"
     ],
     "agendamentos_ativos": [
+      "MinhaCasa-Sugestoes-Ambientes-Materiais (Segunda e Sexta 11:00)",
       "MinhaCasa-CasaJardim-Research-Radar (Quarta 13:00)",
-      "MinhaCasa-UX-UI-Auditor (Quarta 13:35)"
+      "MinhaCasa-UX-UI-Auditor (Quarta 13:35)",
+      "MinhaCasa-Telegram-Bot-AutoStart (AtLogOn)"
     ],
     "atualizado_em": "2026-12-11"
   },

@@ -51,7 +51,9 @@ class TestProjetoMinhaCasa(unittest.TestCase):
         expected_skills = [
             "po-orchestrator",
             "casa-jardim-research-radar",
+            "sugestor-ambientes-materiais",
             "ux-ui-auditor",
+            "solucionador-problemas-casa",
             "arquiteto-reformas-diy",
             "curador-decoracao-espacial",
             "paisagista-jardim-floripa",
@@ -67,6 +69,9 @@ class TestProjetoMinhaCasa(unittest.TestCase):
 
         self.assertTrue(
             (REPO_ROOT / ".agents" / "skills" / "casa-jardim-research-radar" / "weekly_prompt.md").exists()
+        )
+        self.assertTrue(
+            (REPO_ROOT / ".agents" / "skills" / "sugestor-ambientes-materiais" / "scheduled_prompt.md").exists()
         )
         self.assertTrue(
             (REPO_ROOT / ".agents" / "skills" / "ux-ui-auditor" / "weekly_prompt.md").exists()

@@ -28,12 +28,15 @@ tags:
 - [[08-Orcamento-e-Compras|08 — Orçamento Consolidado & Lista de Compras]]
 
 ## 2. Planos do PO (`04-Planos-PO/`)
-- [[04-Planos-PO/2026-12-11-plano-po-diagnostico-e-roadmap-casa|Plano PO — Diagnóstico da Casa, Sprints por Ambiente & Evolução (11/12/2026 · AGUARDANDO APROVAÇÃO)]]
+- [[04-Planos-PO/2026-12-11-plano-po-telegram-bot-e-pesquisadores-solucoes|Plano PO — Bot Telegram Dedicado, Solucionador de Problemas & Pesquisadores de Materiais Reais (11/12/2026)]]
+- [[04-Planos-PO/2026-12-11-plano-po-diagnostico-e-roadmap-casa|Plano PO — Diagnóstico da Casa, Sprints por Ambiente & Evolução (11/12/2026)]]
 
 ## 3. Fichas por Ambiente (`06-Ambientes/`)
 - [[06-Ambientes/jardim-quintal-varanda|Jardim / Quintal / Varanda (Sprint 01 — Ativo · Pet-Safe · R$ 1.500–5.000)]]
 - [[06-Ambientes/template-ambiente|Template Padrão de Ficha de Ambiente (Reforma + Decoração + Plantas)]]
 
-## 4. Pesquisas & Auditorias Automáticas (Ativas no Windows Task Scheduler)
-- **Pesquisas Semanais (`02-Pesquisas/`):** tarefa `MinhaCasa-CasaJardim-Research-Radar` (Quartas `13:00`) — relatórios em 2 camadas do `casa-jardim-research-radar` + cotações sob demanda do `pesquisador-precos-fornecedores`.
-- **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** tarefa `MinhaCasa-UX-UI-Auditor` (Quartas `13:35`) — relatórios ao vivo em 2 camadas do `ux-ui-auditor`.
+## 4. Bot Telegram & Agendamentos Automáticos (Ativos no Windows Task Scheduler)
+- **Bot Dedicado Telegram (`MinhaCasa-Telegram-Bot-AutoStart`):** conversas livres, fotos, `/problema`, `/sugestoes`, `/pesquisar`, `/ambiente` com helper anti-poluição de botões (`confirm_and_delete_callback_message`).
+- **Sugestões de Ambientes com Materiais Reais (`02-Pesquisas/`):** tarefa `MinhaCasa-Sugestoes-Ambientes-Materiais` (**Segundas e Sextas `11:00`**) — grava no SQLite e envia cards interativos no Telegram.
+- **Radar Semanal (`02-Pesquisas/`):** tarefa `MinhaCasa-CasaJardim-Research-Radar` (**Quartas `13:00`**) — relatórios em 2 camadas + encadeamento PO.
+- **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** tarefa `MinhaCasa-UX-UI-Auditor` (**Quartas `13:35`**) — relatórios em 2 camadas + encadeamento PO.

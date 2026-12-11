@@ -16,7 +16,8 @@ tags:
 
 > [!tip] Workspace & Conexão com o Repositório
 > - **Repositório local:** `c:\Users\titoc\OneDrive\Documentos\minha_Casa`
-> - **Branch inicial:** `feat/bootstrap-minha-casa-arquitetura`
+> - **GitHub (`origin`):** https://github.com/titoconte/minha-casa
+> - **Branches publicadas:** `feat/bootstrap-minha-casa-arquitetura` e `feat/telegram-bot-pesquisadores-solucoes` (ativa)
 > - **Fonte de verdade estruturada:** `data/casa_estado.json`
 > - **Fotos & Simulações Antes/Depois:** `assets/fotos-antes/` e `assets/simulacoes-depois/`
 > - **Sincronização automática Repo → Obsidian:** `python scripts/sync_obsidian.py`

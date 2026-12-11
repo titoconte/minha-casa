@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Plano da Horta Completa — Floripa &amp; Pet-Safe</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-soft: #eef3ee;
+      --primary: #1f4b38;
+      --primary-light: #2e6b50;
+      --accent: #c86d45;
+      --accent-soft: #fdf1eb;
+      --text: #1f2924;
+      --muted: #5a6b62;
+      --border: #dfe5df;
+      --safe-bg: #e7f6ec;
+      --safe-fg: #186439;
+      --warn-bg: #fff5e0;
+      --warn-fg: #8c5600;
+      --danger-bg: #fdecec;
+      --danger-fg: #a32121;
+      --shadow: 0 4px 16px rgba(25, 50, 38, 0.07);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1a4030 0%, #2b6249 100%);
+      color: #fff;
+      padding: 24px 18px 20px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(26, 64, 48, 0.18);
+    }
+
+    .hero-top {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .kpi span {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 4px 0 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: -6px 0 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .card p {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-safe { background: var(--safe-bg); color: var(--safe-fg); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-fg); }
+    .tag-neutral { background: var(--surface-soft); color: var(--primary); }
+    .tag-accent { background: var(--accent-soft); color: #9c4722; }
+
+    /* Zone Diagram */
+    .zone-card {
+      border-left: 5px solid var(--primary);
+    }
+
+    .zone-card.sun { border-left-color: #d98a1c; }
+    .zone-card.shade { border-left-color: #2e7d56; }
+    .zone-card.wall { border-left-color: #3a6b9f; }
+    .zone-card.protected { border-left-color: #b83b3b; }
+
+    /* Sub-tabs inside Mapa */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(25, 50, 38, 0.08);
+    }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .combo-card {
+      border-left: 5px solid var(--safe-fg);
+    }
+
+    .combo-card.avoid {
+      border-left-color: var(--danger-fg);
+    }
+
+    .combo-pair {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .companion-row {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f5f7f5;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .herb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .herb-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .herb-chip:active {
+      transform: scale(0.97);
+    }
+
+    /* Visual Wall Sketch */
+    .wall-sketch {
+      background: #f0f5f2;
+      border: 1px dashed #a8bfb2;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .wall-layers {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .wall-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    .wall-row .height {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12px;
+      min-width: 72px;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Herb Accordion Cards */
+    .herb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .herb-head {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .herb-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .herb-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .herb-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chevron {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .herb-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .herb-body {
+      display: none;
+      padding: 0 16px 15px;
+      border-top: 1px solid #eff3ef;
+      font-size: 13.5px;
+    }
+
+    .herb-card.open .herb-body {
+      display: block;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .spec-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .spec-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .spec-box strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .tip-box {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .tip-box.danger {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+    }
+
+    .tip-box.warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+
+    /* Alert Banners */
+    .alert {
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border: 1px solid #f4c7c7;
+      color: var(--danger-fg);
+    }
+
+    .alert-safe {
+      background: var(--safe-bg);
+      border: 1px solid #bfe6cb;
+      color: var(--safe-fg);
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid #f3d79b;
+      color: var(--warn-fg);
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    /* Checklist & Budget */
+    .budget-bar {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .budget-bar small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .budget-bar strong {
+      font-size: 18px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #7ee2a8;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .check-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 16px 0 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .check-item.checked {
+      opacity: 0.62;
+      background: #f9faf9;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-content {
+      flex: 1;
+    }
+
+    .check-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      display: block;
+    }
+
+    .check-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .check-price {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Steps */
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2924;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Bottom Mobile Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-width: 60px;
+    }
+
+    .nav-btn .ico {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    ul.clean {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    ul.clean li {
+      margin-bottom: 5px;
+    }
+
+    @media (min-width: 680px) {
+      .hero h1 { font-size: 28px; }
+      .spec-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="badge-row">
+        <span class="hero-badge">📍 Florianópolis / SC</span>
+        <span class="hero-badge">🐾 100% Pet-Safe (Cães)</span>
+        <span class="hero-badge">🌊 Anti-umidade &amp; Inox 304</span>
+      </div>
+      <h1>Plano da Nossa Horta Completa</h1>
+      <p>Guia prático e interativo dos 10 temperos + 4 hortaliças (com tomate-cereja suspenso): o que plantar junto, segurança para os cães e lista de compras.</p>
+
+      <div class="kpi-strip">
+        <div class="kpi">
+          <strong>14</strong>
+          <span>10 Temperos + 4 Hort.</span>
+        </div>
+        <div class="kpi">
+          <strong>4 Zonas</strong>
+          <span>Parede + Suspenso + Sol</span>
+        </div>
+        <div class="kpi">
+          <strong>R$ 905–1.535</strong>
+          <span>Estimativa total</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: MAPA DAS ZONAS + CONSÓRCIOS -->
+    <section id="tab-mapa" class="tab-panel active">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" data-sub="sub-zonas" onclick="switchSubTab('sub-zonas')">🗺️ Mapa das 4 Zonas</button>
+        <button class="sub-tab-btn" data-sub="sub-juntas" onclick="switchSubTab('sub-juntas')">🤝 O que Plantar Junto</button>
+      </div>
+
+      <!-- SUB 1: ZONAS -->
+      <div id="sub-zonas" class="sub-panel active">
+        <h2 class="section-title">🗺️ Como dividir as 14 plantas</h2>
+        <p class="section-sub">Toque em qualquer planta para abrir a ficha completa de cuidados e consórcios.</p>
+
+        <div class="card zone-card wall">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>1. Parede Alta à Sombra (Limoeiro / Bananeira)</h3>
+            <span class="tag tag-neutral">Meia-sombra • Vasos 3,75L–15L</span>
+          </div>
+          <p>Protege do sol escaldante de verão de Floripa e mantém os temperos tóxicos <strong>acima de 1,50m</strong>, fora do alcance dos cães. A <strong>Alface</strong> ama esse ponto!</p>
+          <div class="herb-chips">
+            <button class="herb-chip" onclick="openHerb('salsinha')">🌿 Salsinha</button>
+            <button class="herb-chip" onclick="openHerb('alface')">🥬 Alface</button>
+            <button class="herb-chip" onclick="openHerb('hortela')">🍃 Hortelã (solo)</button>
+            <button class="herb-chip" onclick="openHerb('cebolinha')">🚫 Cebolinha (alto)</button>
+            <button class="herb-chip" onclick="openHerb('alho-poro')">🚫 Alho-poró (alto)</button>
+          </div>
+
+          <div class="wall-sketch">
+            <strong>📐 Esquema da parede (evita mofo + protege os cães):</strong>
+            <div class="wall-layers">
+              <div class="wall-row">
+                <span class="height">1,75 m</span>
+                <span><strong>Cebolinha + Alho-poró</strong> juntos em jardineira funda (parte mais clara)</span>
+                <span class="tag tag-danger">Fora alcance</span>
+              </div>
+              <div class="wall-row">
+                <span class="height">1,45 m</span>
+                <span><strong>Salsinha + Alface</strong> juntas em jardineira • <strong>Hortelã</strong> em vaso exclusivo</span>
+                <span class="tag tag-safe">Meia-sombra</span>
+              </div>
+              <div class="wall-row">
+                <span class="height">Afastamento</span>
+                <span><strong>Gancho Inox 304 + espaçador 1,5 cm</strong> para o vaso não encostar úmido no reboco</span>
+                <span class="tag tag-neutral">Anti-mofo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card zone-card shade">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>2. Chão à Meia-Sombra (Sob o Limoeiro)</h3>
+            <span class="tag tag-safe">🟢 100% Pet-Safe • Vaso largo 25–35L</span>
+          </div>
+          <p>Solo fresco, claridade filtrada e umidade natural de Floripa — cenário de luxo para rizomas.</p>
+          <div class="herb-chips">
+            <button class="herb-chip" onclick="openHerb('gengibre')">🫚 Gengibre (solo)</button>
+          </div>
+        </div>
+
+        <div class="card zone-card sun">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>3. Sol Pleno — Acesso Livre (100% Pet-Safe)</h3>
+            <span class="tag tag-safe">🟢 Seguro p/ Cães • 5h–6h+ sol</span>
+          </div>
+          <p>Espécies que amam sol forte e não oferecem risco se os cães cheirarem por perto.</p>
+          <div class="herb-chips">
+            <button class="herb-chip" onclick="openHerb('alecrim')">🌲 Alecrim</button>
+            <button class="herb-chip" onclick="openHerb('tomilho')">🌱 Tomilho</button>
+            <button class="herb-chip" onclick="openHerb('erva-doce')">🌾 Erva-doce (solo)</button>
+            <button class="herb-chip" onclick="openHerb('quiabo')">🫛 Quiabo</button>
+            <button class="herb-chip" onclick="openHerb('alface')">🥬 Alface (base do quiabo)</button>
+          </div>
+        </div>
+
+        <div class="card zone-card protected">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>4. Sol Pleno — Suspenso &amp; Protegido dos Cães</h3>
+            <span class="tag tag-danger">🪴 Suspenso 1,70m+ / Cercadinho • 6h+ sol</span>
+          </div>
+          <p>O <strong>Tomate-cereja pendente</strong> vai <strong>pendurado em vaso suspenso (1,70m+)</strong> — fora do alcance dos cães, mais leve contra o vento e sem ocupar chão! Já os <strong>pimentões</strong>, <strong>louro</strong> e <strong>capim-cidreira</strong> ficam no sol pleno protegido com cercadinho ou mureta.</p>
+          <div class="herb-chips">
+            <button class="herb-chip" onclick="openHerb('tomate-cereja')">🍒 Tomate-cereja (Suspenso)</button>
+            <button class="herb-chip" onclick="openHerb('pimentao')">🫑 Pimentão Verm./Amar.</button>
+            <button class="herb-chip" onclick="openHerb('louro')">🍃 Louro</button>
+            <button class="herb-chip" onclick="openHerb('capim-cidreira')">🌾 Capim-cidreira</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copySummary()">📋 Copiar resumo para WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- SUB 2: O QUE PLANTAR JUNTO -->
+      <div id="sub-juntas" class="sub-panel">
+        <h2 class="section-title">🤝 O que pode plantar junto?</h2>
+        <p class="section-sub">Regra de ouro: só dividem o mesmo vaso plantas com <strong>mesma luz</strong>, <strong>mesma rega</strong> e <strong>mesma segurança pet</strong>.</p>
+
+        <div class="check-group-title">✅ Combinações que dão super certo</div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🌲 Alecrim + 🌱 Tomilho</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-safe">🟢 100% Pet-Safe</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Vaso 15–20L</span>
+          </div>
+          <p><strong>Dupla perfeita!</strong> Os dois são mediterrâneos, gostam de pouca água, solo com areia grossa e bastante sol. Economiza 1 vaso e fica lindo.</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🌿 Salsinha + 🥬 Alface</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-safe">🟢 100% Pet-Safe</span>
+            <span class="tag tag-neutral">🌥️ Parede Meia-Sombra • Jardineira 10–15L</span>
+          </div>
+          <p>Ambas amam a sombra filtrada do limoeiro e solo sempre fresquinho. Dá para colher salada e tempero no mesmo canteirinho suspenso.</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🌱 Cebolinha + 🧅 Alho-poró</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-danger">🔴 Isolar no alto (1,70m+)</span>
+            <span class="tag tag-neutral">🌥️ Meia-Sombra Clara • Jardineira funda 15–20L</span>
+          </div>
+          <p>Mesma família botânica (<em>Allium</em>), mesma rega úmida e mesma trava pet-safe. Colocar os dois juntos na jardineira funda alta resolve a segurança dos cães de uma vez só.</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🍒 Tomate-cereja Pendente (Vaso Suspenso)</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-danger">🪴 Suspenso 1,70m+ (Fora dos cães)</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Cuia 10–15L</span>
+          </div>
+          <p><strong>Melhor ir sozinho no vaso suspenso!</strong> Assim o vaso fica mais leve para o gancho/corrente Inox 304, aguenta melhor o vento de Floripa e os ramos pendem cheios de cachos sem competir por água.</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🫑 Pimentão + 🥬 Alface (ou 🌿 Salsinha) na base</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-warn">🚧 Zona Protegida p/ Cães</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Vaso 30–35L</span>
+          </div>
+          <p>O pimentão sobe em copa média e a alface/salsinha aproveitam a borda sombreada com a mesma frequência de rega. Use 1 pé de pimentão por vaso de 30L.</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🫛 Quiabo + 🥬 Alface na base</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-safe">🟢 100% Pet-Safe</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Vaso 35–40L</span>
+          </div>
+          <p>O quiabo cresce vertical (1,2m a 1,8m) e protege a alface do sol forte da tarde. Ótima combinação pet-safe para o verão da ilha!</p>
+        </div>
+
+        <div class="check-group-title">🚫 Melhor NÃO juntar (vaso exclusivo)</div>
+
+        <div class="card combo-card avoid">
+          <div class="combo-pair">🍃 Hortelã — SEMPRE sozinha</div>
+          <p>Raízes invasoras (estolões) sufocam qualquer vizinha em poucos meses. Deixe em vaso exclusivo na parede.</p>
+        </div>
+
+        <div class="card combo-card avoid">
+          <div class="combo-pair">🌾 Erva-doce (Funcho) — SEMPRE sozinha e longe dos tomates</div>
+          <p>É <strong>alelopática</strong>: libera substâncias no solo que atrasam o crescimento de tomates, pimentões e quase todas as ervas.</p>
+        </div>
+
+        <div class="card combo-card avoid">
+          <div class="combo-pair">🫚 Gengibre, 🍃 Louro e 🌾 Capim-cidreira — Vasos próprios</div>
+          <p>O gengibre espalha rizomas e revira a terra na colheita; louro e capim-cidreira formam raízes fortes de arbusto/touceira que dominam o vaso inteiro.</p>
+        </div>
+
+        <div class="card combo-card avoid">
+          <div class="combo-pair">⚠️ Nunca misturar "secas" com "úmidas"</div>
+          <p><strong>Alecrim/Tomilho</strong> (gostam de secar) × <strong>Salsinha/Alface/Hortelã</strong> (gostam de umidade): se regar para um, o outro apodrece ou murcha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AS 14 PLANTAS -->
+    <section id="tab-temperos" class="tab-panel">
+      <h2 class="section-title">🌿 Guia das 14 Plantas</h2>
+      <p class="section-sub">10 temperos + 4 hortaliças com vaso, sol, consórcio e segurança pet.</p>
+
+      <div class="filters" id="herb-filters">
+        <button class="filter-btn active" data-filter="all">Todas (14)</button>
+        <button class="filter-btn" data-filter="tempero">🌿 Temperos (10)</button>
+        <button class="filter-btn" data-filter="hortalica">🍒 Hortaliças (4)</button>
+        <button class="filter-btn" data-filter="parede">🧱 Parede/Suspenso (6)</button>
+        <button class="filter-btn" data-filter="sol">☀️ Sol Pleno (8)</button>
+        <button class="filter-btn" data-filter="meia-sombra">🌥️ Meia-Sombra (6)</button>
+        <button class="filter-btn" data-filter="alerta-pet">⚠️ Atenção Pet (7)</button>
+      </div>
+
+      <div id="herb-list"></div>
+    </section>
+
+    <!-- TAB 3: PET-SAFE & FLORIPA -->
+    <section id="tab-pet" class="tab-panel">
+      <h2 class="section-title">🐾 Segurança Pet &amp; Clima de Floripa</h2>
+
+      <div class="alert alert-danger">
+        <strong>🚫 Proibido na horta: Torta de Mamona</strong>
+        É extremamente tóxica para cães (mesmo em pouca quantidade, tem cheiro atrativo). <strong>Nunca use</strong> adubos mistos com torta de mamona. Prefira sempre <strong>Húmus de Minhoca</strong> ou <strong>Bokashi sem mamona</strong> (ex.: Forth Bokashi).
+      </div>
+
+      <div class="card">
+        <h3>🐾 Semáforo Pet-Safe das 14 Plantas</h3>
+        <ul class="clean">
+          <li><strong>🟢 Seguros (acesso tranquilo):</strong> Alecrim, Tomilho, Gengibre, Erva-doce, Salsinha comum, <strong>Alface</strong> e <strong>Quiabo</strong>.</li>
+          <li><strong>🟡 Atenção moderada (melhor elevado ou protegido):</strong> <strong>Hortelã</strong> (evitar excesso; nunca comprar poejo), <strong>Louro</strong> (folhas rígidas irritam o estômago) e <strong>Pimentão</strong> (fruto doce maduro é ok, mas folhas/caules irritam se mastigados).</li>
+          <li><strong>🔴 Tóxicos (obrigatório fora de alcance):</strong> <strong>Cebolinha</strong> e <strong>Alho-poró</strong> (família <em>Allium</em> — risco de anemia), <strong>Capim-cidreira</strong> (atrai mordida e causa mal-estar) e <strong>Tomate-cereja</strong> (<strong>folhas, caules e frutos verdes</strong> têm solanina/tomatina — no vaso suspenso fica seguro, só recolha se cair algum tomatinho verde no chão).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🍒 4 Segredos para Tomate-cereja Suspenso, Pimentão e Quiabo em Floripa</h3>
+        <ul class="clean">
+          <li><strong>Tomate-cereja pendente no alto (anti-vento):</strong> escolha variedade pendente (ex.: <em>Tumbling Tom</em>) em cuia de 10–15L com <strong>substrato bem leve</strong> (Carolina Soil + perlita) e <strong>corrente/gancho Inox 304</strong> em bucha Fischer. Como o vaso suspenso seca mais rápido no vento de Floripa, cheque a terra todo dia de manhã e regue <strong>só no pé</strong> (nunca nas folhas).</li>
+          <li><strong>Tutoramento contra Vento Sul (Pimentão):</strong> fixe estacas de bambu ou fibra (1,0m–1,2m) já no plantio dos pimentões, amarrando em "8" com fitilho macio para os frutos pesados não quebrarem o galho.</li>
+          <li><strong>Cálcio Pet-Safe contra "fundo preto":</strong> seque cascas de ovo, triture no liquidificador até virar farinha e misture 1 colher de sopa por vaso a cada 30 dias. Previne podridão apical no tomate-cereja e pimentão sem usar farinha de ossos (que atrai cães para cavar).</li>
+          <li><strong>Pimentão Vermelho e Amarelo:</strong> compre mudas/sementes específicas de cada cor e tenha paciência — eles nascem verdes e só mudam para vermelho/amarelo quando amadurecem no pé (90 a 120 dias).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🌊 4 Regras de Ouro para Floripa (Umidade + Maresia)</h3>
+        <ul class="clean">
+          <li><strong>Ferragens sempre em Inox 304:</strong> gancho/parafuso galvanizado comum enferruja em poucos meses perto do mar e mancha a parede. Use <strong>Inox 304 (A2)</strong> da Ciser ou Belenus com bucha <strong>Fischer DuoPower/UX</strong>.</li>
+          <li><strong>Drenagem turbinada:</strong> aqui chove bastante e a umidade do ar é alta. Todo vaso precisa de <strong>2–3 cm de argila expandida + manta bidim</strong> no fundo e substrato bem leve (Carolina Soil + húmus + perlita/casca de arroz carbonizada).</li>
+          <li><strong>Parede seca sem mofo:</strong> coloque uma arruela de borracha/espaçador (1 a 2 cm) atrás do vaso de parede ou monte sobre um ripado/tela afastada do muro. Nunca encoste vaso molhado direto na tinta.</li>
+          <li><strong>Rega inteligente:</strong> regue <strong>de manhã cedo</strong> e evite molhar as folhas à noite (molhar folha à noite em Floripa = fungo/oídio na certa).</li>
+        </ul>
+      </div>
+
+      <div class="alert alert-safe">
+        <strong>🧪 Receita do Substrato Universal Leve (anti-encharcamento)</strong>
+        Misture: <strong>60% Substrato pronto leve</strong> (Carolina Soil) + <strong>25% Húmus de Minhoca</strong> + <strong>15% Perlita ou Casca de Arroz Carbonizada</strong>.<br>
+        <em>Para Alecrim e Tomilho:</em> adicione mais 15% de areia grossa lavada para secar ainda mais rápido.
+      </div>
+    </section>
+
+    <!-- TAB 4: LISTA DE COMPRAS -->
+    <section id="tab-compras" class="tab-panel">
+      <h2 class="section-title">🛒 Lista de Compras Interativa</h2>
+      <p class="section-sub">Marque os itens conforme forem comprando — fica salvo no navegador do celular.</p>
+
+      <div class="budget-bar">
+        <div style="flex:1;">
+          <small>Progresso da lista (<span id="checked-count">0</span>/<span id="total-count">0</span> itens)</small>
+          <strong id="budget-range">R$ 0 – R$ 0 restantes</strong>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline" style="padding:8px 10px;font-size:12px;" onclick="resetChecklist()">Limpar</button>
+      </div>
+
+      <div id="shopping-list"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>📍 Onde comprar na Grande Florianópolis</h3>
+        <ul class="clean">
+          <li><strong>Primavera Garden Center &amp; Verde e Cia (SC-401, Saco Grande):</strong> ótima variedade de mudas de temperos/hortaliças, vasos e substratos.</li>
+          <li><strong>Junkes Garden Center (São José / Biguaçu) e Viveiros do Campeche</strong> (ex.: Vandresa Horto Florestal): excelentes preços em mudas de tomate, pimentão, alface, quiabo e húmus.</li>
+          <li><strong>Leroy Merlin (São José) e Cassol Centerlar (Campeche / SC-401):</strong> vasos meia-lua Nutriplan, vasos de cultivo 35–40L, argila expandida, manta bidim e buchas Fischer.</li>
+          <li><strong>Parafusos/ganchos Inox 304 (Ciser/Belenus) e Carolina Soil 45L:</strong> lojas de parafusos/agropecuárias locais ou Mercado Livre com entrega rápida em Floripa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 5: PASSO A PASSO & ROTINA -->
+    <section id="tab-passos" class="tab-panel">
+      <h2 class="section-title">📅 Montagem em 1 Fim de Semana</h2>
+      <p class="section-sub">Ordem segura para não fazer sujeira dupla e já deixar tudo funcionando.</p>
+
+      <div class="card">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Definir e testar o sol (15 min)</h3>
+            <p>Observe por 1 dia onde bate sol direto (manhã vs. tarde) e confirme a altura de <strong>1,50m+</strong> na parede sob o limoeiro/bananeira.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Furar e instalar ganchos e suporte suspenso Inox 304 (45 min)</h3>
+            <p>Use furadeira com broca de vídea (6mm ou 8mm conforme bucha Fischer), gancho/escápula Inox 304 e espaçador para afastar os vasos da parede. Para o <strong>Alho-poró</strong> e para pendurar o <strong>Tomate-cereja suspenso</strong> (10–15L úmido pesa ~12–15 kg), use <strong>mão francesa ou gancho reforçado Inox 304</strong> com bucha 8mm/10mm em alvenaria firme ou viga de madeira.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Montar drenagem + substrato (30 min)</h3>
+            <p>No fundo de cada vaso: <strong>argila expandida (2–3 cm)</strong> → <strong>manta bidim</strong> → <strong>mistura leve (Carolina Soil + húmus + perlita)</strong>. Deixe 2 cm livres na borda para a água não escorrer suja.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <h3>Plantar em consórcio e fincar tutores (45 min)</h3>
+            <p>Plante no fim da tarde (menos estresse térmico). Coloque o <strong>Tomate-cereja pendente</strong> sozinho no vaso suspenso com substrato bem leve. Finque as <strong>estacas de bambu</strong> nos vasos de pimentão antes de plantar para não machucar raízes depois, e aproveite as bordas dos vasos grandes (pimentão/quiabo) para as mudinhas de <strong>alface</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div>
+            <h3>Rotina leve de cuidados em Floripa</h3>
+            <ul class="clean">
+              <li><strong>Rega (teste do dedo):</strong> regue sempre de manhã cedo e <strong>só na terra</strong> (nunca molhe folhas de tomate-cereja/pimentão). O <em>tomate-cereja suspenso</em> seca mais rápido com o vento — confira todo dia no verão. <em>Alface, pimentão, quiabo, hortelã e salsinha</em> gostam de solo sempre úmido; <em>alecrim e tomilho</em> só quando secar.</li>
+              <li><strong>Adubação (a cada 15–30 dias):</strong> <strong>Forth Bokashi</strong> ou <strong>Húmus de Minhoca</strong> (100% pet-safe) + 1 colher de <strong>farinha de casca de ovo</strong> nos tomates e pimentões para evitar fundo preto.</li>
+              <li><strong>Colheita inteligente:</strong> colha <em>quiabo</em> jovem (7–10 cm) a cada 2 dias; colha folhas externas da <em>alface</em> aos poucos e replante 2 mudinhas a cada 3 semanas para ter salada o ano todo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" data-tab="tab-mapa">
+      <span class="ico">🗺️</span>
+      <span>Mapa</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-temperos">
+      <span class="ico">🌿</span>
+      <span>Plantas</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-pet">
+      <span class="ico">🐾</span>
+      <span>Pet &amp; Ilha</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-compras">
+      <span class="ico">🛒</span>
+      <span>Compras</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-passos">
+      <span class="ico">📅</span>
+      <span>Montagem</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    const HERBS = [
+      {
+        id: 'salsinha',
+        category: 'tempero',
+        emoji: '🌿',
+        name: 'Salsinha',
+        zone: 'parede',
+        zoneLabel: 'Parede alta (sob limoeiro)',
+        light: 'meia-sombra',
+        lightLabel: 'Meia-sombra clara (3–4h)',
+        pot: 'Jardineira 10–15L (c/ Alface) ou Meia-lua 4–5L',
+        water: 'Moderada (solo fresco)',
+        pet: 'safe',
+        petLabel: '🟢 Pet-Safe',
+        companions: '✅ Vai super bem com Alface (parede) ou na borda do Pimentão/Tomate.',
+        avoid: '🚫 Não juntar com Hortelã, Alecrim ou Tomilho.',
+        tip: 'No verão de Floripa ela agradece muito a sombra filtrada do limoeiro — sol forte o dia todo amarela as folhas. Colha sempre os talos de fora para dentro.'
+      },
+      {
+        id: 'hortela',
+        category: 'tempero',
+        emoji: '🍃',
+        name: 'Hortelã',
+        zone: 'parede',
+        zoneLabel: 'Parede alta (vaso EXCLUSIVO)',
+        light: 'meia-sombra',
+        lightLabel: 'Meia-sombra (sob bananeira/limoeiro)',
+        pot: 'Meia-lua 3,75L a 5L (SOZINHA!)',
+        water: 'Alta (adora solo úmido)',
+        pet: 'warn',
+        petLabel: '🟡 Elevada (óleo forte)',
+        companions: '🚫 Nenhuma — precisa de vaso 100% exclusivo.',
+        avoid: '🚫 Raízes invasoras dominam qualquer vizinha.',
+        tip: 'Nunca divida vaso: as raízes dela dominam tudo. Na parede alta fica linda pendente e longe dos cães. Evite comprar "poejo" (variedade tóxica para cães).'
+      },
+      {
+        id: 'cebolinha',
+        category: 'tempero',
+        emoji: '🌱',
+        name: 'Cebolinha',
+        zone: 'parede',
+        zoneLabel: 'Parede alta (1,70m+, parte mais clara)',
+        light: 'meia-sombra',
+        lightLabel: 'Meia-sombra bem clara / Sol manhã',
+        pot: 'Jardineira funda 15–20L (junto c/ Alho-poró)',
+        water: 'Moderada (sem encharcar)',
+        pet: 'danger',
+        petLabel: '🔴 Tóxica p/ cães (Allium)',
+        companions: '✅ Ótima dupla com Alho-poró (mesma família e mesma altura fora dos cães).',
+        avoid: '🚫 Evitar perto de Alecrim/Tomilho (rega diferente).',
+        tip: 'Obrigatório ficar no alto fora do alcance dos cães e sem deixar folhas cortadas caírem no chão. Corte a 3 cm da base para rebrotar forte.'
+      },
+      {
+        id: 'alho-poro',
+        category: 'tempero',
+        emoji: '🧅',
+        name: 'Alho-poró',
+        zone: 'parede',
+        zoneLabel: 'Jardineira funda alta (1,70m+)',
+        light: 'meia-sombra',
+        lightLabel: 'Sol suave / Meia-sombra clara (4h)',
+        pot: 'Jardineira funda 15–20L (mín. 25–30cm prof.)',
+        water: 'Regular (solo sempre úmido)',
+        pet: 'danger',
+        petLabel: '🔴 Tóxico p/ cães (Allium)',
+        companions: '✅ Divide muito bem a jardineira funda alta com a Cebolinha.',
+        avoid: '🚫 Nunca deixar no chão acessível aos cães.',
+        tip: 'Não cabe bem em vasinho raso de parede: precisa de profundidade para ir chegando terra no caule (branquear a parte macia). Use jardineira funda em mão francesa Inox 304 alta.'
+      },
+      {
+        id: 'gengibre',
+        category: 'tempero',
+        emoji: '🫚',
+        name: 'Gengibre',
+        zone: 'chao',
+        zoneLabel: 'Chão sob o limoeiro/bananeira',
+        light: 'meia-sombra',
+        lightLabel: 'Meia-sombra clara',
+        pot: 'Vaso largo 25–35L (boca larga, SOZINHO)',
+        water: 'Regular (úmido, nunca encharcado)',
+        pet: 'safe',
+        petLabel: '🟢 Pet-Safe',
+        companions: '🚫 Melhor sozinho — rizomas se espalham e reviram a terra na colheita.',
+        avoid: '🚫 Evitar vizinhos permanentes no mesmo vaso.',
+        tip: 'Ama o calor úmido de Floripa! Dá para plantar pedaços de gengibre orgânico com "olhinhos" brotando, deitados a 3 cm de profundidade. Colheita em 7–9 meses.'
+      },
+      {
+        id: 'alecrim',
+        category: 'tempero',
+        emoji: '🌲',
+        name: 'Alecrim',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno (acesso livre)',
+        light: 'sol',
+        lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso 15–20L (pode dividir c/ Tomilho)',
+        water: 'Baixa (deixar secar entre regas)',
+        pet: 'safe',
+        petLabel: '🟢 Pet-Safe',
+        companions: '✅ Dupla perfeita com Tomilho no mesmo vaso (mesmo sol e pouca água).',
+        avoid: '🚫 Nunca juntar com Salsinha, Alface ou Hortelã (muita água).',
+        tip: 'O maior inimigo do alecrim em Floripa é excesso de água. Misture 15% de areia grossa no substrato e nunca deixe pratinho com água parada.'
+      },
+      {
+        id: 'tomilho',
+        category: 'tempero',
+        emoji: '🌿',
+        name: 'Tomilho',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno (acesso livre)',
+        light: 'sol',
+        lightLabel: 'Sol pleno (4–6h+)',
+        pot: 'Vaso 15–20L (junto c/ Alecrim) ou 5–8L solo',
+        water: 'Baixa (como o alecrim)',
+        pet: 'safe',
+        petLabel: '🟢 Pet-Safe',
+        companions: '✅ Perfeito na borda do vaso do Alecrim.',
+        avoid: '🚫 Nunca juntar com plantas de rega pesada (Alface/Hortelã).',
+        tip: 'Compacto, perfumado e super resistente ao vento de Floripa. Vai muito bem dividindo o vaso bem drenado com o Alecrim.'
+      },
+      {
+        id: 'erva-doce',
+        category: 'tempero',
+        emoji: '🌾',
+        name: 'Erva-doce (Funcho)',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno (vaso EXCLUSIVO)',
+        light: 'sol',
+        lightLabel: 'Sol pleno (5h+)',
+        pot: 'Vaso fundo 20–30L (mín. 35cm prof.)',
+        water: 'Moderada',
+        pet: 'safe',
+        petLabel: '🟢 Pet-Safe',
+        companions: '🚫 Nenhuma — vaso 100% exclusivo.',
+        avoid: '🚫 LONGE de Tomates e Pimentões (é alelopática e atrasa o crescimento deles!).',
+        tip: 'Cresce até ~1m de altura e tem raiz longa. Deixe em vaso próprio, afastada dos vasos de tomate e pimentão.'
+      },
+      {
+        id: 'louro',
+        category: 'tempero',
+        emoji: '🍃',
+        name: 'Louro',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno (zona protegida dos cães)',
+        light: 'sol',
+        lightLabel: 'Sol pleno / Meia-sombra clara',
+        pot: 'Vaso grande 30–40L (SOZINHO)',
+        water: 'Moderada (esparsada após pegar)',
+        pet: 'warn',
+        petLabel: '🟡 Atenção (folha irrita cães)',
+        companions: '🚫 Melhor sozinho — vira arvoreta com raiz densa.',
+        avoid: '🚫 Evitar alcance direto dos cães.',
+        tip: 'É uma arvoreta de crescimento lento: em vaso de 35–40L com poda anual fica linda e dá folhas frescas o ano todo.'
+      },
+      {
+        id: 'capim-cidreira',
+        category: 'tempero',
+        emoji: '🌾',
+        name: 'Capim-cidreira',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno (zona protegida / elevado)',
+        light: 'sol',
+        lightLabel: 'Sol pleno (6h+)',
+        pot: 'Vaso grande 30–40L (SOZINHO)',
+        water: 'Regular (gosta de calor + água)',
+        pet: 'danger',
+        petLabel: '🔴 Tóxico p/ cães (atrai mordida)',
+        companions: '🚫 Melhor sozinho — forma touceira densa que toma o vaso.',
+        avoid: '🚫 Nunca deixar ao alcance dos cães.',
+        tip: 'Cães costumam mastigar folhas de capim para "limpar o estômago", mas o capim-cidreira causa vômito/mal-estar. Deixe na área cercada ou mureta alta.'
+      },
+      {
+        id: 'tomate-cereja',
+        category: 'hortalica',
+        emoji: '🍒',
+        name: 'Tomate-cereja Pendente (Suspenso)',
+        zone: 'parede',
+        zoneLabel: 'Vaso Suspenso 1,70m+ (Sol Pleno)',
+        light: 'sol',
+        lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Cuia/Vaso Suspenso 10–15L + Corrente Inox 304',
+        water: 'Alta (seca rápido no alto; só na terra)',
+        pet: 'danger',
+        petLabel: '🔴 Suspenso (folhas/verdes tóxicos)',
+        companions: '🚫 Melhor sozinho no vaso suspenso (menos peso e mais frutos).',
+        avoid: '🚫 Longe de Erva-doce (funcho) e recolher tomatinhos verdes que caírem no chão.',
+        tip: 'Escolha variedade pendente (ex.: Tumbling Tom ou Cereja Pendente). Em Floripa aguenta super bem o vento e a umidade, fica 100% fora do alcance dos cães e dispensa estaca! Use substrato bem leve + adubação a cada 15 dias com Forth Bokashi e farinha de casca de ovo.'
+      },
+      {
+        id: 'pimentao',
+        category: 'hortalica',
+        emoji: '🫑',
+        name: 'Pimentão (Vermelho & Amarelo)',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno — Zona Protegida dos Cães',
+        light: 'sol',
+        lightLabel: 'Sol pleno (6h+) e calor',
+        pot: 'Vaso 25–30L por pé (1 verm. + 1 amar.) + Estaca',
+        water: 'Regular (solo sempre úmido, sem encharcar)',
+        pet: 'warn',
+        petLabel: '🟡 Folhas/caules irritam cães',
+        companions: '✅ Combina muito bem com Alface ou Salsinha na base do vaso.',
+        avoid: '🚫 Longe de Erva-doce (funcho).',
+        tip: 'Dica legal: compre mudas específicas de pimentão vermelho e de amarelo. Eles nascem verdes e levam 90–120 dias para amadurecer na cor final — coloque uma estaca curta para os frutos pesados não quebrarem o galho.'
+      },
+      {
+        id: 'quiabo',
+        category: 'hortalica',
+        emoji: '🫛',
+        name: 'Quiabo',
+        zone: 'chao',
+        zoneLabel: 'Sol pleno (acesso livre — Pet-Safe!)',
+        light: 'sol',
+        lightLabel: 'Sol pleno forte (6h+) e calor',
+        pot: 'Vaso fundo 30–40L (mín. 35cm prof.)',
+        water: 'Regular (gosta de calor + umidade)',
+        pet: 'safe',
+        petLabel: '🟢 Pet-Safe',
+        companions: '✅ Excelente com Alface na base (o quiabo sobe alto e faz sombra leve).',
+        avoid: '🚫 Não apertar 2 pés em vaso pequeno (precisa de espaço para raiz pivotante).',
+        tip: 'Explode de produzir na primavera/verão de Floripa (setembro a março)! Colha a cada 2 dias com 7–10 cm (quando a pontinha quebra fácil) usando luva fina por causa dos pelinhos.'
+      },
+      {
+        id: 'alface',
+        category: 'hortalica',
+        emoji: '🥬',
+        name: 'Alface (Crespa / Lisa)',
+        zone: 'parede',
+        zoneLabel: 'Parede meia-sombra OU base dos vasos grandes',
+        light: 'meia-sombra',
+        lightLabel: 'Meia-sombra clara (3–4h sol suave)',
+        pot: 'Jardineira 10–15L (c/ Salsinha) ou borda dos vasos',
+        water: 'Alta (solo sempre fresquinho)',
+        pet: 'safe',
+        petLabel: '🟢 100% Pet-Safe',
+        companions: '✅ Super coringa! Vai com Salsinha na parede OU na base de Pimentão e Quiabo.',
+        avoid: '🚫 Nunca juntar com Alecrim/Tomilho (secos) nem Hortelã (invasora).',
+        tip: 'No verão de Floripa, sol forte o dia todo deixa a alface amarga — na parede sob o limoeiro ou na sombra do tomateiro ela fica crocante! Colha folhas de fora e replante 2 mudinhas a cada 3 semanas.'
+      }
+    ];
+
+    const SHOPPING = [
+      {
+        group: '🪴 Vasos & Suportes (Aproveitando Consórcios)',
+        items: [
+          { id: 'v-parede', title: '1x Vaso Meia-Lua 4–5L (Hortelã) + 1x Jardineira 10–15L (Salsinha + Alface)', desc: 'Economiza espaço na parede sob o limoeiro — Leroy Merlin / Cassol', min: 45, max: 75 },
+          { id: 'v-alhoporo', title: '1x Jardineira Funda (~15–20L, 25–30cm alt.) + Mão Francesa Inox 304', desc: 'Cebolinha + Alho-poró juntos e altos (1,70m+) fora do alcance dos cães', min: 70, max: 115 },
+          { id: 'v-suspenso-tomate', title: '2x Vasos Cuia / Suspensos 10–15L + Correntes e Suporte Inox 304 (Tomate-cereja)', desc: 'Cuia Nutriplan ou polietileno leve + corrente/mão francesa Inox 304 (aguenta 20–30 kg) — Leroy / Cassol / ML', min: 75, max: 130 },
+          { id: 'v-medios', title: '1x Vaso Médio 15–20L (Alecrim + Tomilho juntos!)', desc: 'Polietileno ou barro com drenagem extra — Leroy Merlin / Garden Centers', min: 25, max: 50 },
+          { id: 'v-grandes', title: '4x Vasos Cultivo 35L–40L (Gengibre, Erva-doce, Louro, Capim-cidreira)', desc: 'Linha cultivo/pote preto ou terracota (R$ 30–50/un) — Agropecuárias / Leroy', min: 120, max: 200 },
+          { id: 'v-hortalicas', title: '3x Vasos Cultivo 30L–40L (Pimentão Verm., Pimentão Amar., Quiabo)', desc: 'Cada um leva Alface na borda! Se quiser linha decorativa Nutriplan, sobe ~R$ 80/un', min: 90, max: 150 }
+        ]
+      },
+      {
+        group: '🎋 Tutoramento, Fixação Inox 304 & Proteção Pet',
+        items: [
+          { id: 'f-inox', title: 'Kit Ganchos/Escápulas Inox 304 (Ciser ou Belenus) + Buchas Fischer DuoPower', desc: 'Anti-maresia + espaçadores de borracha p/ afastar vasos da parede', min: 45, max: 75 },
+          { id: 'f-tutores', title: 'Estacas de Bambu / Fibra (4 un. de 1,2m) + Fitilho macio', desc: 'Contra o vento sul para os Pimentões e apoio do Quiabo — Primavera Garden / Agropecuária', min: 20, max: 35 },
+          { id: 'f-cercado', title: 'Tela plástica ou Cercadinho Modular Pet (opcional p/ Pimentão/Louro/Capim)', desc: 'O Tomate-cereja já vai suspenso! Isola os vasos do chão que irritam cães — Cobasi / Leroy / ML', min: 70, max: 140 }
+        ]
+      },
+      {
+        group: '🌱 Substrato, Drenagem & Adubo Pet-Safe',
+        items: [
+          { id: 's-carolina', title: '2x Sacos Substrato Carolina Soil (45L cada = 90L)', desc: 'Base leve e aerada para todos os vasos grandes — Agropecuárias / ML (~R$ 60–80/un)', min: 120, max: 165 },
+          { id: 's-humus', title: '2x Sacos Húmus de Minhoca (15–20kg cada)', desc: 'Adubação 100% segura para cães — Primavera Garden / Viveiros Campeche', min: 50, max: 90 },
+          { id: 's-bokashi', title: '1x Forth Bokashi (500g ou 1kg) — SEM torta de mamona', desc: 'Manutenção quinzenal/mensal pet-safe para frutíferas e ervas — Cobasi / Leroy', min: 35, max: 55 },
+          { id: 's-drenagem', title: 'Argila Expandida (3–4 pacotes) + Manta Bidim (4 m²) + Perlita/Areia grossa', desc: 'Drenagem obrigatória para chuva/umidade de Floripa', min: 65, max: 115 }
+        ]
+      },
+      {
+        group: '🌿 Mudas (10 Temperos + 4 Hortaliças)',
+        items: [
+          { id: 'm-mudas', title: '10 Mudas de Temperos (Alecrim, Tomilho, Louro, Gengibre*, Erva-doce, Hortelã, Capim-cidreira, Salsinha, Cebolinha, Alho-poró)', desc: 'Primavera Garden / Verde e Cia (SC-401) ou Viveiros do Campeche', min: 55, max: 95 },
+          { id: 'm-hortalicas', title: 'Mudas de Tomate-cereja Pendente (ex.: Tumbling Tom), Pimentão Vermelho, Pimentão Amarelo, Quiabo e 6–8 mudas de Alface', desc: 'Junkes Garden Center (São José) / Viveiros Campeche (~R$ 1–4 por muda)', min: 20, max: 45 }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'horta_floripa_checked_v1';
+    let checkedState = {};
+    try {
+      checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {
+      checkedState = {};
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {}
+    }
+
+    // Navigation
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(tabId) {
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+      panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchSubTab(subId) {
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === subId));
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === subId));
+    }
+
+    // Render Herbs
+    let currentFilter = 'all';
+
+    function renderHerbs(filter = 'all', openId = null) {
+      currentFilter = filter;
+      const list = document.getElementById('herb-list');
+      const filtered = HERBS.filter(h => {
+        if (filter === 'all') return true;
+        if (filter === 'tempero') return h.category === 'tempero';
+        if (filter === 'hortalica') return h.category === 'hortalica';
+        if (filter === 'parede') return h.zone === 'parede';
+        if (filter === 'sol') return h.light === 'sol';
+        if (filter === 'meia-sombra') return h.light === 'meia-sombra';
+        if (filter === 'alerta-pet') return h.pet !== 'safe';
+        return true;
+      });
+
+      list.innerHTML = filtered.map(h => {
+        const petClass = h.pet === 'safe' ? 'tag-safe' : (h.pet === 'warn' ? 'tag-warn' : 'tag-danger');
+        const tipClass = h.pet === 'danger' ? 'danger' : (h.pet === 'warn' ? 'warn' : '');
+        const catBadge = h.category === 'hortalica' ? '🍅 Hortaliça' : '🌿 Tempero';
+        const isOpen = openId === h.id ? 'open' : '';
+        return `
+          <article class="herb-card ${isOpen}" id="herb-${h.id}">
+            <button class="herb-head" onclick="toggleHerb('${h.id}')" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div class="herb-title-wrap">
+                <span class="herb-name">${h.emoji} ${h.name}</span>
+                <div class="herb-meta">
+                  <span class="tag ${petClass}">${h.petLabel}</span>
+                  <span class="tag tag-neutral">${catBadge}</span>
+                </div>
+              </div>
+              <span class="chevron">▾</span>
+            </button>
+            <div class="herb-body">
+              <div class="spec-grid">
+                <div class="spec-box"><small>Onde vai</small><strong>${h.zoneLabel}</strong></div>
+                <div class="spec-box"><small>Luz</small><strong>${h.lightLabel}</strong></div>
+                <div class="spec-box"><small>Vaso ideal</small><strong>${h.pot}</strong></div>
+                <div class="spec-box"><small>Rega</small><strong>${h.water}</strong></div>
+              </div>
+              <div class="companion-row">
+                <strong>🤝 Consórcio:</strong> ${h.companions}<br>
+                <span style="color:var(--muted);">${h.avoid}</span>
+              </div>
+              <div class="tip-box ${tipClass}">
+                <strong>💡 Dica Floripa &amp; Pet:</strong> ${h.tip}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleHerb(id) {
+      const card = document.getElementById('herb-' + id);
+      if (!card) return;
+      const open = card.classList.toggle('open');
+      card.querySelector('.herb-head').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function openHerb(id) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      renderHerbs('all', id);
+      switchTab('tab-temperos');
+      setTimeout(() => {
+        const el = document.getElementById('herb-' + id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+
+    document.getElementById('herb-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHerbs(btn.dataset.filter);
+    });
+
+    // Render Shopping List
+    function renderShopping() {
+      const container = document.getElementById('shopping-list');
+      let html = '';
+      SHOPPING.forEach(group => {
+        html += `<div class="check-group-title">${group.group}</div>`;
+        group.items.forEach(item => {
+          const isChecked = !!checkedState[item.id];
+          html += `
+            <label class="check-item ${isChecked ? 'checked' : ''}">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)" />
+              <span class="check-content">
+                <span class="check-title">${item.title}</span>
+                <span class="check-desc">${item.desc}</span>
+              </span>
+              <span class="check-price">R$ ${item.min}–${item.max}</span>
+            </label>
+          `;
+        });
+      });
+      container.innerHTML = html;
+      updateBudget();
+    }
+
+    function toggleCheck(id, val) {
+      checkedState[id] = val;
+      saveState();
+      renderShopping();
+    }
+
+    function resetChecklist() {
+      checkedState = {};
+      saveState();
+      renderShopping();
+      showToast('Lista zerada!');
+    }
+
+    function updateBudget() {
+      let total = 0, done = 0, remMin = 0, remMax = 0;
+      SHOPPING.forEach(g => g.items.forEach(i => {
+        total++;
+        if (checkedState[i.id]) {
+          done++;
+        } else {
+          remMin += i.min;
+          remMax += i.max;
+        }
+      }));
+      document.getElementById('checked-count').textContent = done;
+      document.getElementById('total-count').textContent = total;
+      document.getElementById('budget-range').textContent =
+        done === total ? '🎉 Tudo comprado!' : `R$ ${remMin} – R$ ${remMax} restantes`;
+      document.getElementById('progress-fill').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function copySummary() {
+      const text = [
+        '🌿 *Plano da Nossa Horta Completa (14 Plantas — Floripa & Pet-Safe)*',
+        '',
+        '🤝 *O que plantar junto (economiza vasos!):*',
+        '• Alecrim + Tomilho (sol pleno, pouca água)',
+        '• Salsinha + Alface (parede meia-sombra)',
+        '• Cebolinha + Alho-poró (jardineira funda alta 1,70m+)',
+        '• Pimentão / Quiabo + Alface na base do vaso',
+        '• 🍒 Tomate-cereja Pendente: sozinho em vaso suspenso (10–15L, 1,70m+)',
+        '🚫 *Sempre sozinhas:* Hortelã (invasora) e Erva-doce (atrasa tomates/ervas)',
+        '',
+        '🗺️ *4 Zonas:*',
+        '1. Parede sombra (limoeiro/bananeira): Salsinha+Alface, Hortelã (solo), Cebolinha+Alho-poró (alto)',
+        '2. Chão sombra (limoeiro): Gengibre',
+        '3. Sol pleno (100% Pet-Safe): Alecrim+Tomilho, Erva-doce, Quiabo+Alface',
+        '4. Sol pleno suspenso/protegido: Tomate-cereja Pendente (suspenso 1,70m+), Pimentão (vermelho e amarelo), Louro e Capim-cidreira',
+        '',
+        '🐾 *Pet-Safe:* ZERO torta de mamona (usar Húmus + Forth Bokashi + casca de ovo p/ cálcio). Tomate-cereja no alto protege os cães das folhas!',
+        '💰 *Estimativa total:* R$ 905 a R$ 1.535 (ou ~R$ 835 sem cercadinho).'
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Resumo copiado para colar no WhatsApp!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Resumo copiado para colar no WhatsApp!');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    renderHerbs();
+    renderShopping();
+  </script>
+</body>
+</html>

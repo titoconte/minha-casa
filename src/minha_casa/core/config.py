@@ -23,6 +23,7 @@ class Settings:
     agy_path: Path
     agy_timeout: str
     agy_effort: str
+    health_port: int = 3812
 
 
 def resolve_repo_root() -> Path:
@@ -79,4 +80,5 @@ def load_settings(env_file: Path | None = None) -> Settings:
         agy_path=agy_path,
         agy_timeout=os.getenv("MINHA_CASA_AGY_TIMEOUT", "10m").strip() or "10m",
         agy_effort=os.getenv("MINHA_CASA_AGY_EFFORT", "medium").strip() or "medium",
+        health_port=int(os.getenv("MINHA_CASA_HEALTH_PORT", "3812").strip() or "3812"),
     )

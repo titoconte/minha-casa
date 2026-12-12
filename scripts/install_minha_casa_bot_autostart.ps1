@@ -1,13 +1,14 @@
 ﻿<#
 .SYNOPSIS
-    Registra o auto-start do Bot Telegram Minha Casa no logon do Windows.
+    Registra o auto-start + watchdog periódico do Bot Telegram Minha Casa no Windows Task Scheduler.
 .DESCRIPTION
-    Cria a tarefa `MinhaCasa-Telegram-Bot-AutoStart` no Windows Task Scheduler executando
-    `scripts/start_minha_casa_bot.ps1` em background ao fazer logon.
+    Cria/atualiza a tarefa `MinhaCasa-Telegram-Bot-AutoStart` com gatilho ao logon e verificação
+    a cada 10 minutos (watchdog leve que só sobe o bot se ele tiver caído), sem limite de 72h.
 #>
 [CmdletBinding()]
 param(
-    [string]$TaskName = "MinhaCasa-Telegram-Bot-AutoStart"
+    [string]$TaskName = "MinhaCasa-Telegram-Bot-AutoStart",
+    [int]$WatchdogMinutes = 10
 )
 
 $ErrorActionPreference = "Stop"
@@ -15,33 +16,45 @@ $ErrorActionPreference = "Stop"
 function Register-BotAutoStartTask {
     <#
     .SYNOPSIS
-        Registra ou atualiza a tarefa de inicialização automática do Bot Telegram no logon do usuário.
+        Registra a tarefa de auto-start e watchdog do Bot Minha Casa sem ExecutionTimeLimit de 72h.
     #>
     param(
         [string]$Name,
-        [string]$ScriptPath
+        [string]$ScriptPath,
+        [int]$IntervalMinutes
     )
 
     $Action = New-ScheduledTaskAction `
         -Execute "powershell.exe" `
         -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$ScriptPath`""
 
-    $Trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+    $LogonTrigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+    $WatchdogTrigger = New-ScheduledTaskTrigger `
+        -Once `
+        -At ((Get-Date).AddMinutes(1)) `
+        -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) `
+        -RepetitionDuration (New-TimeSpan -Days 3650)
+
     $Settings = New-ScheduledTaskSettingsSet `
         -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries `
+        -StartWhenAvailable `
+        -MultipleInstances IgnoreNew `
+        -ExecutionTimeLimit (New-TimeSpan -Days 0) `
         -RestartCount 3 `
         -RestartInterval (New-TimeSpan -Minutes 2)
 
     Register-ScheduledTask `
         -TaskName $Name `
         -Action $Action `
-        -Trigger $Trigger `
+        -Trigger @($LogonTrigger, $WatchdogTrigger) `
         -Settings $Settings `
-        -Description "Inicia automaticamente o Bot dedicado do Telegram do projeto Minha Casa no logon." `
+        -Description "Mantém o Bot dedicado do Telegram do projeto Minha Casa (@cuidador_casa_bot) ativo no logon e via watchdog a cada $IntervalMinutes min." `
         -Force | Out-Null
 }
 
 $StartScript = (Resolve-Path (Join-Path $PSScriptRoot "start_minha_casa_bot.ps1")).Path
-Register-BotAutoStartTask -Name $TaskName -ScriptPath $StartScript
-Write-Output "Tarefa de auto-start '$TaskName' registrada com sucesso (AtLogOn para $env:USERNAME)."
+Register-BotAutoStartTask -Name $TaskName -ScriptPath $StartScript -IntervalMinutes $WatchdogMinutes
+Start-ScheduledTask -TaskName $TaskName
+Start-Sleep -Seconds 3
+Write-Output "Tarefa de auto-start + watchdog '$TaskName' registrada e iniciada (AtLogOn + a cada $WatchdogMinutes min)."

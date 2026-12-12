@@ -14,6 +14,7 @@ from unittest.mock import AsyncMock, patch
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from minha_casa.bot.health_server import BotHealthServer  # noqa: E402
 from minha_casa.bot.telegram_bot import MinhaCasaBotApp, split_telegram_message  # noqa: E402
 from minha_casa.bot.telegram_callbacks import confirm_and_delete_callback_message  # noqa: E402
 from minha_casa.bot.telegram_format import (  # noqa: E402
@@ -336,6 +337,27 @@ class TestBotEPesquisadores(unittest.TestCase):
         self.assertIn("<b>Aprovado</b>", calls[0]["text"])
         self.assertNotIn("parse_mode", calls[1])
         self.assertEqual(calls[1]["text"], "✅ Aprovado para jardim!")
+
+    def test_health_server_responde_ok_e_404(self) -> None:
+        """Valida que o servidor loopback /health responde 200 OK para o Farol e 404 em rotas desconhecidas."""
+        import urllib.error
+        import urllib.request
+
+        server = BotHealthServer(bot_username="cuidador_casa_bot", port=0)
+        port = server.start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=3) as resp:
+                self.assertEqual(resp.status, 200)
+                payload = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(payload["status"], "ok")
+                self.assertEqual(payload["service"], "minha-casa-bot")
+                self.assertEqual(payload["bot_username"], "cuidador_casa_bot")
+
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/nao-existe", timeout=3)
+            self.assertEqual(ctx.exception.code, 404)
+        finally:
+            server.stop()
 
 
 if __name__ == "__main__":

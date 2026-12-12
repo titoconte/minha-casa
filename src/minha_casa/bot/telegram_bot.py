@@ -23,6 +23,7 @@ from telegram.ext import (
     filters,
 )
 
+from minha_casa.bot.health_server import BotHealthServer
 from minha_casa.bot.telegram_callbacks import confirm_and_delete_callback_message
 from minha_casa.bot.telegram_format import (
     markdown_to_telegram_html,
@@ -1152,16 +1153,29 @@ def build_application(settings: Settings) -> Application:
 
 
 def main() -> None:
-    """Ponto de entrada CLI para rodar o Bot dedicado do Telegram em modo polling."""
+    """Ponto de entrada CLI para rodar o Bot dedicado do Telegram em modo polling com /health loopback."""
     settings = load_settings()
     configure_bot_logging(settings.repo_root / "logs" / "bot.log")
     logger.info(
-        "Iniciando Bot Minha Casa (@%s, db=%s)...",
+        "Iniciando Bot Minha Casa (@%s, db=%s, health_port=%s)...",
         settings.bot_username,
         settings.db_path,
+        settings.health_port,
     )
+    health_server = BotHealthServer(
+        bot_username=settings.bot_username,
+        port=settings.health_port,
+    )
+    try:
+        health_server.start()
+    except OSError as exc:
+        logger.warning("Não foi possível iniciar /health na porta %s: %s", settings.health_port, exc)
+
     app = build_application(settings)
-    app.run_polling(drop_pending_updates=False)
+    try:
+        app.run_polling(drop_pending_updates=False)
+    finally:
+        health_server.stop()
 
 
 if __name__ == "__main__":

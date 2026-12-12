@@ -1,9 +1,9 @@
 ﻿<#
 .SYNOPSIS
-    Inicia o Bot dedicado do Telegram do projeto Minha Casa (@cuidador_casa_bot) em modo local.
+    Inicia o Bot dedicado do Telegram do projeto Minha Casa (@cuidador_casa_bot) em background sem duplicar instâncias.
 .DESCRIPTION
     Garante instância única, valida o `.env` local (fora do Git), configura UTF-8 e `PYTHONPATH=src`
-    e inicia `python -m minha_casa.bot.telegram_bot` evitando `NativeCommandError` no PowerShell 5.1.
+    e inicia `python -m minha_casa.bot.telegram_bot` desacoplado do shell (fora do Job Object) com logs em `logs/`.
 #>
 [CmdletBinding()]
 param(
@@ -65,7 +65,7 @@ if ($CheckOnly) {
     exit 0
 }
 
-$Existing = Get-CimInstance Win32_Process | Where-Object {
+$Existing = Get-CimInstance Win32_Process -Filter "Name like '%python%'" -ErrorAction SilentlyContinue | Where-Object {
     $_.CommandLine -and $_.CommandLine -like "*minha_casa.bot.telegram_bot*"
 }
 if ($Existing) {
@@ -73,12 +73,20 @@ if ($Existing) {
     exit 0
 }
 
-Set-Location $RepoRoot
 $env:PYTHONPATH = Join-Path $RepoRoot "src"
 $env:PYTHONUTF8 = "1"
 $PythonExe = Resolve-PythonExecutable
+$StdoutLog = Join-Path $LogDir "bot_stdout.log"
+$StderrLog = Join-Path $LogDir "bot_stderr.log"
 
-# Evita que logs informativos no stderr disparem NativeCommandError no PowerShell 5.1
-$ErrorActionPreference = "Continue"
-& $PythonExe -m minha_casa.bot.telegram_bot
-exit $LASTEXITCODE
+$Proc = Start-Process `
+    -FilePath $PythonExe `
+    -ArgumentList "-m", "minha_casa.bot.telegram_bot" `
+    -WorkingDirectory $RepoRoot `
+    -WindowStyle Hidden `
+    -RedirectStandardOutput $StdoutLog `
+    -RedirectStandardError $StderrLog `
+    -PassThru
+
+Write-Output "Bot Minha Casa iniciado em background (PID: $($Proc.Id))."
+exit 0

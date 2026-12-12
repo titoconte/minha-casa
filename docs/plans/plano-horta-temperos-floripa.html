@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Plano da Horta Completa — Floripa &amp; Pet-Safe</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Minha Casa — Horta, Frutíferas &amp; Jardim Indoor (Floripa Pet-Safe)</title>
   <style>
     :root {
       --bg: #f6f4ee;
@@ -22,6 +23,8 @@
       --warn-fg: #8c5600;
       --danger-bg: #fdecec;
       --danger-fg: #a32121;
+      --indoor-bg: #f3eefc;
+      --indoor-fg: #58359b;
       --shadow: 0 4px 16px rgba(25, 50, 38, 0.07);
       --radius: 16px;
     }
@@ -37,7 +40,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     /* Header */
@@ -51,7 +54,7 @@
     }
 
     .hero-top {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -63,36 +66,37 @@
     }
 
     .hero-badge {
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.16);
       padding: 4px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .hero h1 {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 23px;
       line-height: 1.2;
-      letter-spacing: -0.02em;
     }
 
     .hero p {
-      margin: 0;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.88);
+      margin: 0 0 14px;
+      font-size: 13.8px;
+      opacity: 0.92;
     }
 
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 16px;
     }
 
     .kpi {
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 12px;
       padding: 10px 8px;
       text-align: center;
@@ -100,20 +104,20 @@
 
     .kpi strong {
       display: block;
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.2;
     }
 
     .kpi span {
       font-size: 11px;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     /* Main Container */
     main {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 16px 14px 24px;
+      padding: 16px 14px 28px;
     }
 
     .tab-panel {
@@ -132,7 +136,7 @@
 
     .section-title {
       font-size: 18px;
-      margin: 4px 0 12px;
+      margin: 4px 0 10px;
       color: var(--primary);
       display: flex;
       align-items: center;
@@ -142,7 +146,7 @@
     .section-sub {
       font-size: 13.5px;
       color: var(--muted);
-      margin: -6px 0 14px;
+      margin: -4px 0 14px;
     }
 
     /* Cards */
@@ -187,18 +191,17 @@
     .tag-danger { background: var(--danger-bg); color: var(--danger-fg); }
     .tag-neutral { background: var(--surface-soft); color: var(--primary); }
     .tag-accent { background: var(--accent-soft); color: #9c4722; }
+    .tag-indoor { background: var(--indoor-bg); color: var(--indoor-fg); }
 
     /* Zone Diagram */
-    .zone-card {
-      border-left: 5px solid var(--primary);
-    }
-
+    .zone-card { border-left: 5px solid var(--primary); }
     .zone-card.sun { border-left-color: #d98a1c; }
     .zone-card.shade { border-left-color: #2e7d56; }
     .zone-card.wall { border-left-color: #3a6b9f; }
     .zone-card.protected { border-left-color: #b83b3b; }
+    .zone-card.indoor { border-left-color: #6b46c1; }
 
-    /* Sub-tabs inside Mapa */
+    /* Sub-tabs */
     .sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -210,13 +213,17 @@
       border: 1px solid var(--border);
     }
 
+    .sub-tabs.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     .sub-tab-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 9px 10px;
+      padding: 9px 8px;
       border-radius: 9px;
       cursor: pointer;
       transition: 0.15s;
@@ -231,13 +238,8 @@
     .sub-panel { display: none; }
     .sub-panel.active { display: block; animation: fadeIn 0.2s ease; }
 
-    .combo-card {
-      border-left: 5px solid var(--safe-fg);
-    }
-
-    .combo-card.avoid {
-      border-left-color: var(--danger-fg);
-    }
+    .combo-card { border-left: 5px solid var(--safe-fg); }
+    .combo-card.avoid { border-left-color: var(--danger-fg); }
 
     .combo-pair {
       font-size: 15px;
@@ -266,16 +268,26 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
     }
 
-    .herb-chip:active {
-      transform: scale(0.97);
+    .herb-chip.danger-chip {
+      background: var(--danger-bg);
+      border-color: #f1b9b9;
+      color: var(--danger-fg);
     }
+
+    .herb-chip.indoor-chip {
+      background: var(--indoor-bg);
+      border-color: #dcd0f7;
+      color: var(--indoor-fg);
+    }
+
+    .herb-chip:active { transform: scale(0.97); }
 
     /* Visual Wall Sketch */
     .wall-sketch {
@@ -311,7 +323,18 @@
       min-width: 72px;
     }
 
-    /* Filter Pills */
+    /* Search + Filter Pills */
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
     .filters {
       display: flex;
       gap: 6px;
@@ -326,9 +349,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
@@ -368,11 +391,11 @@
     .herb-title-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .herb-name {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
       display: flex;
@@ -393,9 +416,7 @@
       flex-shrink: 0;
     }
 
-    .herb-card.open .chevron {
-      transform: rotate(180deg);
-    }
+    .herb-card.open .chevron { transform: rotate(180deg); }
 
     .herb-body {
       display: none;
@@ -404,9 +425,7 @@
       font-size: 13.5px;
     }
 
-    .herb-card.open .herb-body {
-      display: block;
-    }
+    .herb-card.open .herb-body { display: block; }
 
     .spec-grid {
       display: grid;
@@ -435,106 +454,134 @@
     }
 
     .tip-box {
-      background: var(--surface-soft);
-      border-radius: 10px;
+      margin-top: 10px;
       padding: 10px 12px;
+      border-radius: 10px;
       font-size: 13px;
-      margin-top: 8px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
     }
 
-    .tip-box.danger {
-      background: var(--danger-bg);
-      color: var(--danger-fg);
+    .tip-box.warn { background: var(--warn-bg); border-left-color: #d98a1c; }
+    .tip-box.danger { background: var(--danger-bg); border-left-color: var(--danger-fg); }
+
+    /* Quick care actions inside each plant card */
+    .care-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
     }
 
-    .tip-box.warn {
-      background: var(--warn-bg);
-      color: var(--warn-fg);
+    .care-mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
-    /* Alert Banners */
+    .care-mini-btn:active { transform: scale(0.97); }
+
+    .care-history-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Alerts */
     .alert {
       border-radius: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       margin-bottom: 12px;
       font-size: 13.5px;
     }
 
-    .alert-danger {
-      background: var(--danger-bg);
-      border: 1px solid #f4c7c7;
-      color: var(--danger-fg);
-    }
+    .alert strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
+    .alert-danger { background: var(--danger-bg); color: var(--danger-fg); border: 1px solid #f4caca; }
+    .alert-safe { background: var(--safe-bg); color: var(--safe-fg); border: 1px solid #c6e7d1; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #f2dfb3; }
 
-    .alert-safe {
-      background: var(--safe-bg);
-      border: 1px solid #bfe6cb;
-      color: var(--safe-fg);
-    }
-
-    .alert-warn {
-      background: var(--warn-bg);
-      border: 1px solid #f3d79b;
-      color: var(--warn-fg);
-    }
-
-    .alert strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 14.5px;
-    }
-
-    /* Checklist & Budget */
-    .budget-bar {
-      background: var(--primary);
+    /* Weather / Season Banner */
+    .season-banner {
+      background: linear-gradient(135deg, #214e3b 0%, #346f55 100%);
       color: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .season-banner h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: #fff;
+    }
+
+    .season-banner p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      opacity: 0.94;
+    }
+
+    .weather-live-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.8px;
+      margin-top: 8px;
+    }
+
+    /* Shopping & Supplies Checklist */
+    .budget-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: var(--shadow);
     }
 
-    .budget-bar small {
-      display: block;
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    .budget-bar strong {
-      font-size: 18px;
-    }
+    .budget-bar small { display: block; font-size: 12px; color: var(--muted); }
+    .budget-bar strong { display: block; font-size: 16px; color: var(--primary); }
 
     .progress-track {
       height: 7px;
-      background: rgba(255, 255, 255, 0.22);
+      background: var(--surface-soft);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .progress-fill {
       height: 100%;
-      background: #7ee2a8;
       width: 0%;
-      transition: width 0.25s ease;
+      background: var(--primary);
+      transition: width 0.2s;
     }
 
     .check-group-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0 8px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 16px 0 8px;
+      letter-spacing: 0.03em;
     }
 
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -561,30 +608,68 @@
       flex-shrink: 0;
     }
 
-    .check-content {
-      flex: 1;
+    .check-content { flex: 1; }
+    .check-title { font-weight: 700; font-size: 14px; color: var(--text); display: block; }
+    .check-desc { font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .check-price { font-size: 12.5px; font-weight: 700; color: var(--primary); white-space: nowrap; margin-top: 2px; }
+
+    /* Supply pills */
+    .supply-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
     }
 
-    .check-title {
+    .supply-status-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
-      display: block;
-    }
-
-    .check-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .check-price {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
+      cursor: pointer;
       white-space: nowrap;
-      margin-top: 2px;
+    }
+
+    .supply-status-btn.ok { background: var(--safe-bg); color: var(--safe-fg); }
+    .supply-status-btn.low { background: var(--warn-bg); color: var(--warn-fg); }
+
+    /* Diary form */
+    .diary-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .diary-form select,
+    .diary-form input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .diary-entry {
+      border-left: 4px solid var(--primary-light);
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .diary-entry small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
     }
 
     /* Steps */
@@ -620,33 +705,25 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      flex: 1;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
 
     .toast {
       position: fixed;
       bottom: 84px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(12px);
       background: #1f2924;
       color: #fff;
       padding: 10px 16px;
@@ -660,10 +737,7 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Bottom Mobile Navigation */
     .bottom-nav {
@@ -671,7 +745,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: flex;
@@ -688,23 +762,16 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 8px;
+      padding: 4px 6px;
       border-radius: 10px;
       cursor: pointer;
-      min-width: 60px;
+      min-width: 58px;
     }
 
-    .nav-btn .ico {
-      font-size: 19px;
-      line-height: 1.1;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background: var(--surface-soft);
-    }
+    .nav-btn .ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); background: var(--surface-soft); }
 
     ul.clean {
       margin: 6px 0 0;
@@ -712,78 +779,71 @@
       font-size: 13.5px;
     }
 
-    ul.clean li {
-      margin-bottom: 5px;
-    }
-
-    @media (min-width: 680px) {
-      .hero h1 { font-size: 28px; }
-      .spec-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    ul.clean li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
-
   <header class="hero">
     <div class="hero-top">
       <div class="badge-row">
         <span class="hero-badge">📍 Florianópolis / SC</span>
-        <span class="hero-badge">🐾 100% Pet-Safe (Cães)</span>
-        <span class="hero-badge">🌊 Anti-umidade &amp; Inox 304</span>
+        <span class="hero-badge">🐾 Pet-Safe (Cães)</span>
+        <span class="hero-badge">🏡 5 Zonas (Externa + Indoor)</span>
+        <span class="hero-badge">🕙 Avisos Sábado 10h</span>
       </div>
-      <h1>Plano da Nossa Horta Completa</h1>
-      <p>Guia prático e interativo dos 10 temperos + 4 hortaliças (com tomate-cereja suspenso): o que plantar junto, segurança para os cães e lista de compras.</p>
+      <h1>Plano Completo da Horta, Frutíferas &amp; Jardim Indoor</h1>
+      <p>Guia interativo calibrado para Florianópolis: 20 espécies externas (incluindo Mirtilo, Amora, 7 Ervas, Pimenteira, Citronela e Calêndula), 15 flores fáceis + 6 pendentes indoor, poda/sazonalidade, diário de transplante e lojas físicas da Ilha.</p>
 
       <div class="kpi-strip">
         <div class="kpi">
-          <strong>14</strong>
-          <span>10 Temperos + 4 Hort.</span>
+          <strong>42</strong>
+          <span>Horta + Frutas + Indoor</span>
         </div>
         <div class="kpi">
-          <strong>4 Zonas</strong>
-          <span>Parede + Suspenso + Sol</span>
+          <strong>5 Zonas</strong>
+          <span>4 Externas + 1 Indoor</span>
         </div>
         <div class="kpi">
-          <strong>R$ 905–1.535</strong>
-          <span>Estimativa total</span>
+          <strong>Sáb 10h</strong>
+          <span>Avisos no Telegram</span>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- TAB 1: MAPA DAS ZONAS + CONSÓRCIOS -->
+    <!-- TAB 1: MAPA DAS 5 ZONAS + CONSÓRCIOS -->
     <section id="tab-mapa" class="tab-panel active">
       <div class="sub-tabs" role="tablist">
-        <button class="sub-tab-btn active" data-sub="sub-zonas" onclick="switchSubTab('sub-zonas')">🗺️ Mapa das 4 Zonas</button>
-        <button class="sub-tab-btn" data-sub="sub-juntas" onclick="switchSubTab('sub-juntas')">🤝 O que Plantar Junto</button>
+        <button class="sub-tab-btn active" data-group="mapa" data-sub="sub-zonas" onclick="switchSubTab('mapa', 'sub-zonas')">🗺️ Mapa das 5 Zonas</button>
+        <button class="sub-tab-btn" data-group="mapa" data-sub="sub-juntas" onclick="switchSubTab('mapa', 'sub-juntas')">🤝 O que Plantar Junto</button>
       </div>
 
       <!-- SUB 1: ZONAS -->
-      <div id="sub-zonas" class="sub-panel active">
-        <h2 class="section-title">🗺️ Como dividir as 14 plantas</h2>
-        <p class="section-sub">Toque em qualquer planta para abrir a ficha completa de cuidados e consórcios.</p>
+      <div id="sub-zonas" class="sub-panel active" data-group="mapa">
+        <h2 class="section-title">🗺️ Distribuição Completa (Externa + Dentro de Casa)</h2>
+        <p class="section-sub">Toque em qualquer planta para abrir a ficha completa com poda do mês, cuidados e ações rápidas.</p>
 
         <div class="card zone-card wall">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>1. Parede Alta à Sombra (Limoeiro / Bananeira)</h3>
-            <span class="tag tag-neutral">Meia-sombra • Vasos 3,75L–15L</span>
+            <h3>1. Parede Alta à Meia-Sombra (Limoeiro / Bananeira)</h3>
+            <span class="tag tag-neutral">Meia-sombra • 1,45m a 1,75m</span>
           </div>
-          <p>Protege do sol escaldante de verão de Floripa e mantém os temperos tóxicos <strong>acima de 1,50m</strong>, fora do alcance dos cães. A <strong>Alface</strong> ama esse ponto!</p>
+          <p>Protege do sol escaldante de verão de Floripa e mantém <strong>Cebolinha, Alho-poró e Vaso de 7 Ervas</strong> acima de <strong>1,60m–1,75m</strong> (fora do alcance dos cães; recolher folhas secas caídas).</p>
           <div class="herb-chips">
             <button class="herb-chip" onclick="openHerb('salsinha')">🌿 Salsinha</button>
             <button class="herb-chip" onclick="openHerb('alface')">🥬 Alface</button>
             <button class="herb-chip" onclick="openHerb('hortela')">🍃 Hortelã (solo)</button>
-            <button class="herb-chip" onclick="openHerb('cebolinha')">🚫 Cebolinha (alto)</button>
-            <button class="herb-chip" onclick="openHerb('alho-poro')">🚫 Alho-poró (alto)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('cebolinha')">🚫 Cebolinha (1,75m)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('alho-poro')">🚫 Alho-poró (1,75m)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('sete-ervas')">🌿 7 Ervas (1,60m+)</button>
           </div>
-
           <div class="wall-sketch">
             <strong>📐 Esquema da parede (evita mofo + protege os cães):</strong>
             <div class="wall-layers">
               <div class="wall-row">
                 <span class="height">1,75 m</span>
-                <span><strong>Cebolinha + Alho-poró</strong> juntos em jardineira funda (parte mais clara)</span>
+                <span><strong>Cebolinha + Alho-poró</strong> em jardineira funda • <strong>Vaso de 7 Ervas</strong> (ou suporte alto na entrada)</span>
                 <span class="tag tag-danger">Fora alcance</span>
               </div>
               <div class="wall-row">
@@ -805,7 +865,7 @@
             <h3>2. Chão à Meia-Sombra (Sob o Limoeiro)</h3>
             <span class="tag tag-safe">🟢 100% Pet-Safe • Vaso largo 25–35L</span>
           </div>
-          <p>Solo fresco, claridade filtrada e umidade natural de Floripa — cenário de luxo para rizomas.</p>
+          <p>Solo fresco, claridade filtrada e umidade natural de Floripa — cenário ideal para rizomas.</p>
           <div class="herb-chips">
             <button class="herb-chip" onclick="openHerb('gengibre')">🫚 Gengibre (solo)</button>
           </div>
@@ -813,52 +873,99 @@
 
         <div class="card zone-card sun">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>3. Sol Pleno — Acesso Livre (100% Pet-Safe)</h3>
+            <h3>3. Sol Pleno — Acesso Livre &amp; Frutíferas (100% Pet-Safe)</h3>
             <span class="tag tag-safe">🟢 Seguro p/ Cães • 5h–6h+ sol</span>
           </div>
-          <p>Espécies que amam sol forte e não oferecem risco se os cães cheirarem por perto.</p>
+          <p>Espécies de sol forte 100% seguras para os cães — incluindo o <strong>Mirtilo (~1m, solo ácido)</strong> e o <strong>Pé de Amora (~1m)</strong> que já estão em casa aguardando transplante, além da <strong>Calêndula</strong> em consórcio com Alecrim e Tomilho.</p>
           <div class="herb-chips">
             <button class="herb-chip" onclick="openHerb('alecrim')">🌲 Alecrim</button>
-            <button class="herb-chip" onclick="openHerb('tomilho')">🌱 Tomilho</button>
+            <button class="herb-chip" onclick="openHerb('tomilho')">🌱 Tomilho (repelente suave)</button>
+            <button class="herb-chip" onclick="openHerb('calendula')">🌼 Calêndula</button>
             <button class="herb-chip" onclick="openHerb('erva-doce')">🌾 Erva-doce (solo)</button>
             <button class="herb-chip" onclick="openHerb('quiabo')">🫛 Quiabo</button>
             <button class="herb-chip" onclick="openHerb('alface')">🥬 Alface (base do quiabo)</button>
+            <button class="herb-chip" onclick="openHerb('mirtilo')">🫐 Mirtilo (~1m · Transplante)</button>
+            <button class="herb-chip" onclick="openHerb('amora')">🍇 Pé de Amora (~1m · Transplante)</button>
           </div>
         </div>
 
         <div class="card zone-card protected">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>4. Sol Pleno — Suspenso &amp; Protegido dos Cães</h3>
-            <span class="tag tag-danger">🪴 Suspenso 1,70m+ / Cercadinho • 6h+ sol</span>
+            <h3>4. Sol Pleno — Suspenso, Elevado &amp; Protegido</h3>
+            <span class="tag tag-danger">🪴 Elevado / Pratinho largo • 6h+ sol</span>
           </div>
-          <p>O <strong>Tomate-cereja pendente</strong> vai <strong>pendurado em vaso suspenso (1,70m+)</strong> — fora do alcance dos cães, mais leve contra o vento e sem ocupar chão! Já os <strong>pimentões</strong>, <strong>louro</strong> e <strong>capim-cidreira</strong> ficam no sol pleno protegido com cercadinho ou mureta.</p>
+          <p>Os cães não mexem nos vasos, apenas no chão: por isso <strong>Tomate-cereja</strong> vai suspenso (1,70m+), <strong>Pimenteira</strong> fica elevada com <strong>pratinho largo embaixo</strong> (segura frutos que caírem), e a <strong>Citronela</strong> vai em vaso grande exclusivo elevado perto da varanda para espantar mosquitos.</p>
           <div class="herb-chips">
-            <button class="herb-chip" onclick="openHerb('tomate-cereja')">🍒 Tomate-cereja (Suspenso)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('tomate-cereja')">🍒 Tomate-cereja (Suspenso)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('pimenteira')">🌶️ Pimenteira (c/ pratinho)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('citronela')">🌾 Citronela (Vaso 25–30L)</button>
             <button class="herb-chip" onclick="openHerb('pimentao')">🫑 Pimentão Verm./Amar.</button>
             <button class="herb-chip" onclick="openHerb('louro')">🍃 Louro</button>
-            <button class="herb-chip" onclick="openHerb('capim-cidreira')">🌾 Capim-cidreira</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('capim-cidreira')">🌾 Capim-cidreira</button>
+          </div>
+        </div>
+
+        <div class="card zone-card indoor">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>5. Cultivos Dentro de Casa (Indoor · Casa Muito Iluminada)</h3>
+            <span class="tag tag-indoor">🏡 15 Flores + 6 Pendentes Pet-Safe</span>
+          </div>
+          <p>Casa muito iluminada + umidade de Floripa = combinação perfeita para <strong>flores fáceis em vasos</strong> (cachepôs neutros de cerâmica ou cimento queimado para destacar as cores), <strong>pendentes seguras</strong> e bancada de temperos/microverdes.</p>
+
+          <div class="check-group-title" style="margin-top:10px;">🌸 11 Flores de Mesa, Aparador &amp; Janela (100% Pet-Safe)</div>
+          <div class="herb-chips">
+            <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-phalaenopsis')">🌸 Orquídea Phalaenopsis</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-oncidium')">🌼 Orquídea Oncidium</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-dendrobium')">🌺 Orquídea Dendrobium</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('violeta-africana')">💜 Violeta-Africana</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('gloxinia')">🌷 Gloxínia</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('primula-do-cabo')">🪻 Prímula-do-Cabo</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('bromelia-guzmania')">🔥 Bromélia Guzmania</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('bromelia-vriesea')">🧡 Bromélia Vriesea</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('calathea-acafrao')">🧡 Calathea-Açafrão</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('gerbera')">🌻 Gérbera de Vaso</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('beijo-turco')">🌸 Beijo-Turco</button>
+          </div>
+
+          <div class="check-group-title" style="margin-top:12px;">🪴 4 Flores Pendentes + 6 Pendentes Folhosas (Pet-Safe) + Alerta Jiboia</div>
+          <div class="herb-chips">
+            <button class="herb-chip indoor-chip" onclick="openHerb('flor-de-maio')">🌺 Flor-de-Maio</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('flor-de-cera')">⭐ Flor-de-Cera (Hoya)</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('planta-batom')">💄 Planta-Batom</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('planta-peixinho')">🐠 Planta-Peixinho</button>
+            <button class="herb-chip" onclick="openHerb('peperomia-scandens')">🌿 Peperômia-Scandens (gêmea segura)</button>
+            <button class="herb-chip" onclick="openHerb('clorofito')">🌱 Clorofito / Gravatinha</button>
+            <button class="herb-chip" onclick="openHerb('samambaia-americana')">🌿 Samambaia-Americana</button>
+            <button class="herb-chip" onclick="openHerb('ripsalis')">🌵 Ripsális (Cacto-Macarrão)</button>
+            <button class="herb-chip" onclick="openHerb('colar-de-coracoes')">💚 Colar-de-Corações</button>
+            <button class="herb-chip" onclick="openHerb('brilhantina')">🍀 Brilhantina</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('jiboia')">⚠️ Jiboia (Alerta &gt;1,80m)</button>
+          </div>
+
+          <div class="companion-row" style="margin-top:12px;">
+            <strong>☀️ Bancada Iluminada (Cozinha):</strong> Salsinha, Manjericão, Tomilho, Hortelã (solo), Erva-cidreira e <strong>microverdes (rúcula, rabanete, girassol — colheita em 7–10 dias)</strong> em vaso autoirrigável.
           </div>
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="copySummary()">📋 Copiar resumo para WhatsApp</button>
+          <button class="btn btn-primary" onclick="copySummary()">📋 Copiar resumo completo p/ WhatsApp</button>
         </div>
       </div>
 
       <!-- SUB 2: O QUE PLANTAR JUNTO -->
-      <div id="sub-juntas" class="sub-panel">
+      <div id="sub-juntas" class="sub-panel" data-group="mapa">
         <h2 class="section-title">🤝 O que pode plantar junto?</h2>
         <p class="section-sub">Regra de ouro: só dividem o mesmo vaso plantas com <strong>mesma luz</strong>, <strong>mesma rega</strong> e <strong>mesma segurança pet</strong>.</p>
 
         <div class="check-group-title">✅ Combinações que dão super certo</div>
 
         <div class="card combo-card">
-          <div class="combo-pair">🌲 Alecrim + 🌱 Tomilho</div>
+          <div class="combo-pair">🌲 Alecrim + 🌱 Tomilho + 🌼 Calêndula</div>
           <div class="herb-meta" style="margin-bottom:8px;">
             <span class="tag tag-safe">🟢 100% Pet-Safe</span>
-            <span class="tag tag-accent">☀️ Sol Pleno • Vaso 15–20L</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Vaso/Jardineira 20–25L</span>
           </div>
-          <p><strong>Dupla perfeita!</strong> Os dois são mediterrâneos, gostam de pouca água, solo com areia grossa e bastante sol. Economiza 1 vaso e fica lindo.</p>
+          <p><strong>Trio vencedor!</strong> Alecrim e Tomilho amam solo drenado e pouca água (com ação repelente suave contra mosquitos/formigas), e a <strong>Calêndula</strong> na borda atrai polinizadores e segura pulgões.</p>
         </div>
 
         <div class="card combo-card">
@@ -873,19 +980,19 @@
         <div class="card combo-card">
           <div class="combo-pair">🌱 Cebolinha + 🧅 Alho-poró</div>
           <div class="herb-meta" style="margin-bottom:8px;">
-            <span class="tag tag-danger">🔴 Isolar no alto (1,70m+)</span>
+            <span class="tag tag-danger">🔴 Isolar no alto (1,75m)</span>
             <span class="tag tag-neutral">🌥️ Meia-Sombra Clara • Jardineira funda 15–20L</span>
           </div>
-          <p>Mesma família botânica (<em>Allium</em>), mesma rega úmida e mesma trava pet-safe. Colocar os dois juntos na jardineira funda alta resolve a segurança dos cães de uma vez só.</p>
+          <p>Mesma família botânica (<em>Allium</em>), mesma rega úmida e mesma trava pet-safe no alto da parede.</p>
         </div>
 
         <div class="card combo-card">
-          <div class="combo-pair">🍒 Tomate-cereja Pendente (Vaso Suspenso)</div>
+          <div class="combo-pair">🫛 Quiabo + 🥬 Alface + 🌼 Calêndula na base</div>
           <div class="herb-meta" style="margin-bottom:8px;">
-            <span class="tag tag-danger">🪴 Suspenso 1,70m+ (Fora dos cães)</span>
-            <span class="tag tag-accent">☀️ Sol Pleno • Cuia 10–15L</span>
+            <span class="tag tag-safe">🟢 100% Pet-Safe</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Vaso 35–40L</span>
           </div>
-          <p><strong>Melhor ir sozinho no vaso suspenso!</strong> Assim o vaso fica mais leve para o gancho/corrente Inox 304, aguenta melhor o vento de Floripa e os ramos pendem cheios de cachos sem competir por água.</p>
+          <p>O quiabo cresce vertical e faz sombra leve para a alface, enquanto a calêndula ajuda no controle natural de pulgões.</p>
         </div>
 
         <div class="card combo-card">
@@ -894,109 +1001,155 @@
             <span class="tag tag-warn">🚧 Zona Protegida p/ Cães</span>
             <span class="tag tag-accent">☀️ Sol Pleno • Vaso 30–35L</span>
           </div>
-          <p>O pimentão sobe em copa média e a alface/salsinha aproveitam a borda sombreada com a mesma frequência de rega. Use 1 pé de pimentão por vaso de 30L.</p>
+          <p>Use 1 pé de pimentão por vaso de 30L e aproveite a borda sombreada para salada/tempero.</p>
         </div>
 
-        <div class="card combo-card">
-          <div class="combo-pair">🫛 Quiabo + 🥬 Alface na base</div>
-          <div class="herb-meta" style="margin-bottom:8px;">
-            <span class="tag tag-safe">🟢 100% Pet-Safe</span>
-            <span class="tag tag-accent">☀️ Sol Pleno • Vaso 35–40L</span>
-          </div>
-          <p>O quiabo cresce vertical (1,2m a 1,8m) e protege a alface do sol forte da tarde. Ótima combinação pet-safe para o verão da ilha!</p>
-        </div>
-
-        <div class="check-group-title">🚫 Melhor NÃO juntar (vaso exclusivo)</div>
+        <div class="check-group-title">🚫 Melhor NÃO juntar (vaso exclusivo obrigatório)</div>
 
         <div class="card combo-card avoid">
-          <div class="combo-pair">🍃 Hortelã — SEMPRE sozinha</div>
-          <p>Raízes invasoras (estolões) sufocam qualquer vizinha em poucos meses. Deixe em vaso exclusivo na parede.</p>
+          <div class="combo-pair">🫐 Mirtilo — SEMPRE sozinho em solo ácido (pH 4,5–5,2)</div>
+          <p>Exige turfa de Sphagnum/Carolina Soil + casca de pinus moída + perlita. Nunca misturar com plantas de terra comum ou calcário.</p>
         </div>
 
         <div class="card combo-card avoid">
-          <div class="combo-pair">🌾 Erva-doce (Funcho) — SEMPRE sozinha e longe dos tomates</div>
-          <p>É <strong>alelopática</strong>: libera substâncias no solo que atrasam o crescimento de tomates, pimentões e quase todas as ervas.</p>
+          <div class="combo-pair">🍇 Pé de Amora &amp; 🌾 Citronela — Vasos exclusivos grandes</div>
+          <p>A Amora (50–70L ou chão) tem raiz vigorosa de arvoreta; a Citronela (25–30L elevado) forma touceira densa que sufoca qualquer vizinha.</p>
         </div>
 
         <div class="card combo-card avoid">
-          <div class="combo-pair">🫚 Gengibre, 🍃 Louro e 🌾 Capim-cidreira — Vasos próprios</div>
-          <p>O gengibre espalha rizomas e revira a terra na colheita; louro e capim-cidreira formam raízes fortes de arbusto/touceira que dominam o vaso inteiro.</p>
+          <div class="combo-pair">🍃 Hortelã &amp; 🌾 Erva-doce (Funcho) — SEMPRE sozinhas</div>
+          <p>A hortelã invade tudo por estolões; a erva-doce é alelopática e atrasa tomates, pimentões e ervas vizinhas.</p>
         </div>
 
         <div class="card combo-card avoid">
-          <div class="combo-pair">⚠️ Nunca misturar "secas" com "úmidas"</div>
-          <p><strong>Alecrim/Tomilho</strong> (gostam de secar) × <strong>Salsinha/Alface/Hortelã</strong> (gostam de umidade): se regar para um, o outro apodrece ou murcha.</p>
+          <div class="combo-pair">🍒 Tomate-cereja Pendente, 🌶️ Pimenteira, 🌿 7 Ervas, 🫚 Gengibre, 🍃 Louro &amp; 🌾 Capim-cidreira</div>
+          <p>Cada um tem porte, peso suspenso, toxicidade ou raiz própria — funcionam muito melhor em vasos dedicados.</p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: AS 14 PLANTAS -->
+    <!-- TAB 2: GUIA COMPLETO DE PLANTAS -->
     <section id="tab-temperos" class="tab-panel">
-      <h2 class="section-title">🌿 Guia das 14 Plantas</h2>
-      <p class="section-sub">10 temperos + 4 hortaliças com vaso, sol, consórcio e segurança pet.</p>
+      <h2 class="section-title">🌿 Guia das 42 Plantas (Externa + Indoor)</h2>
+      <p class="section-sub">Cada ficha mostra o selo de poda para este mês e permite registrar <strong>Já podei</strong>, <strong>Já adubei</strong> ou <strong>Transplantei</strong>.</p>
+
+      <input type="search" id="plant-search" class="search-input" placeholder="🔎 Buscar planta (ex: mirtilo, orquídea, jiboia, citronela)..." oninput="renderHerbs(currentFilter)" />
 
       <div class="filters" id="herb-filters">
-        <button class="filter-btn active" data-filter="all">Todas (14)</button>
-        <button class="filter-btn" data-filter="tempero">🌿 Temperos (10)</button>
+        <button class="filter-btn active" data-filter="all">Todas (42)</button>
+        <button class="filter-btn" data-filter="tempero">🌿 Temperos (13)</button>
         <button class="filter-btn" data-filter="hortalica">🍒 Hortaliças (4)</button>
-        <button class="filter-btn" data-filter="parede">🧱 Parede/Suspenso (6)</button>
-        <button class="filter-btn" data-filter="sol">☀️ Sol Pleno (8)</button>
-        <button class="filter-btn" data-filter="meia-sombra">🌥️ Meia-Sombra (6)</button>
-        <button class="filter-btn" data-filter="alerta-pet">⚠️ Atenção Pet (7)</button>
+        <button class="filter-btn" data-filter="frutifera">🫐 Frutíferas (2)</button>
+        <button class="filter-btn" data-filter="flor-indoor">🌸 Flores Indoor (15)</button>
+        <button class="filter-btn" data-filter="pendente-indoor">🪴 Pendentes (7)</button>
+        <button class="filter-btn" data-filter="sol">☀️ Sol Pleno</button>
+        <button class="filter-btn" data-filter="indoor">🏡 Indoor</button>
+        <button class="filter-btn" data-filter="alerta-pet">⚠️ Atenção Pet</button>
       </div>
 
       <div id="herb-list"></div>
     </section>
 
-    <!-- TAB 3: PET-SAFE & FLORIPA -->
-    <section id="tab-pet" class="tab-panel">
-      <h2 class="section-title">🐾 Segurança Pet &amp; Clima de Floripa</h2>
-
-      <div class="alert alert-danger">
-        <strong>🚫 Proibido na horta: Torta de Mamona</strong>
-        É extremamente tóxica para cães (mesmo em pouca quantidade, tem cheiro atrativo). <strong>Nunca use</strong> adubos mistos com torta de mamona. Prefira sempre <strong>Húmus de Minhoca</strong> ou <strong>Bokashi sem mamona</strong> (ex.: Forth Bokashi).
+    <!-- TAB 3: CUIDADOS (PODA, SAZONALIDADE, CLIMA, DIÁRIO, INSUMOS, SOS) -->
+    <section id="tab-cuidados" class="tab-panel">
+      <div class="sub-tabs cols-3" role="tablist">
+        <button class="sub-tab-btn active" data-group="cuidados" data-sub="sub-sazonal" onclick="switchSubTab('cuidados', 'sub-sazonal')">🌦️ Mês &amp; Poda</button>
+        <button class="sub-tab-btn" data-group="cuidados" data-sub="sub-diario" onclick="switchSubTab('cuidados', 'sub-diario')">📖 Diário &amp; SOS</button>
+        <button class="sub-tab-btn" data-group="cuidados" data-sub="sub-insumos" onclick="switchSubTab('cuidados', 'sub-insumos')">🧪 Insumos</button>
       </div>
 
-      <div class="card">
-        <h3>🐾 Semáforo Pet-Safe das 14 Plantas</h3>
-        <ul class="clean">
-          <li><strong>🟢 Seguros (acesso tranquilo):</strong> Alecrim, Tomilho, Gengibre, Erva-doce, Salsinha comum, <strong>Alface</strong> e <strong>Quiabo</strong>.</li>
-          <li><strong>🟡 Atenção moderada (melhor elevado ou protegido):</strong> <strong>Hortelã</strong> (evitar excesso; nunca comprar poejo), <strong>Louro</strong> (folhas rígidas irritam o estômago) e <strong>Pimentão</strong> (fruto doce maduro é ok, mas folhas/caules irritam se mastigados).</li>
-          <li><strong>🔴 Tóxicos (obrigatório fora de alcance):</strong> <strong>Cebolinha</strong> e <strong>Alho-poró</strong> (família <em>Allium</em> — risco de anemia), <strong>Capim-cidreira</strong> (atrai mordida e causa mal-estar) e <strong>Tomate-cereja</strong> (<strong>folhas, caules e frutos verdes</strong> têm solanina/tomatina — no vaso suspenso fica seguro, só recolha se cair algum tomatinho verde no chão).</li>
-        </ul>
+      <!-- SUB CUIDADOS 1: SAZONALIDADE, CLIMA & PODA -->
+      <div id="sub-sazonal" class="sub-panel active" data-group="cuidados">
+        <div class="season-banner" id="season-banner">
+          <h3 id="season-title">🌦️ O que fazer neste mês em Floripa</h3>
+          <p id="season-desc">Carregando recomendações calibradas para o mês atual...</p>
+          <div class="weather-live-box" id="weather-live-box">
+            ⏳ Consultando previsão real de Florianópolis (chuva acumulada e vento sul)...
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>✂️ Janela de Poda deste Mês (por Grupo)</h3>
+          <p class="section-sub" style="margin-top:0;">Regra segura: use tesoura limpa (álcool 70%) e sele cortes grossos com <strong>canela em pó</strong> — cicatrizante natural 100% pet-safe.</p>
+          <div id="pruning-month-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>🌱 Agenda de Adubação &amp; Solo (100% Pet-Safe)</h3>
+          <ul class="clean">
+            <li><strong>🫐 Mirtilo (solo ácido pH 4,5–5,2):</strong> a cada 45–60 dias use <strong>Forth Frutas</strong> ou <strong>Forth Azaleias / Bokashi pet-safe</strong> + cobertura de <strong>casca de pínus moída</strong>. <em>Nunca use calcário nem terra comum; húmus apenas bem moderado.</em></li>
+            <li><strong>🍇 Pé de Amora:</strong> a cada 30–45 dias na primavera/verão com <strong>Húmus de Minhoca + Forth Frutas / Bokashi</strong> (zero torta de mamona). Pausar adubação forte no inverno.</li>
+            <li><strong>🌿 Temperos &amp; Hortaliças:</strong> a cada 15–30 dias com <strong>Forth Bokashi</strong> ou <strong>Húmus de Minhoca</strong> + 1 colher de <strong>farinha de casca de ovo</strong> nos tomates e pimentões contra fundo preto.</li>
+            <li><strong>🌸 Flores Indoor (15 espécies):</strong> a cada 15–30 dias na primavera/verão com <strong>Forth Flores / Forth Orquídeas</strong> ou <strong>Bokashi líquido pet-safe</strong> (dose leve na meia-dose para violetas/orquídeas).</li>
+          </ul>
+        </div>
+
+        <div class="alert alert-safe">
+          <strong>🕙 Avisos Automáticos no Telegram — Todo Sábado às 10h</strong>
+          O bot <strong>@cuidador_casa_bot</strong> envia o resumo semanal calibrado pelo clima real de Florianópolis (chuva + vento sul), avisa quando abre a janela de poda (como Jul/Ago para Mirtilo e Amora) e traz botões rápidos (<strong>✅ Já fiz</strong> / <strong>⏰ Adiar 1 semana</strong>). Você também pode consultar a qualquer hora com <code>/jardim</code>.
+        </div>
       </div>
 
-      <div class="card">
-        <h3>🍒 4 Segredos para Tomate-cereja Suspenso, Pimentão e Quiabo em Floripa</h3>
-        <ul class="clean">
-          <li><strong>Tomate-cereja pendente no alto (anti-vento):</strong> escolha variedade pendente (ex.: <em>Tumbling Tom</em>) em cuia de 10–15L com <strong>substrato bem leve</strong> (Carolina Soil + perlita) e <strong>corrente/gancho Inox 304</strong> em bucha Fischer. Como o vaso suspenso seca mais rápido no vento de Floripa, cheque a terra todo dia de manhã e regue <strong>só no pé</strong> (nunca nas folhas).</li>
-          <li><strong>Tutoramento contra Vento Sul (Pimentão):</strong> fixe estacas de bambu ou fibra (1,0m–1,2m) já no plantio dos pimentões, amarrando em "8" com fitilho macio para os frutos pesados não quebrarem o galho.</li>
-          <li><strong>Cálcio Pet-Safe contra "fundo preto":</strong> seque cascas de ovo, triture no liquidificador até virar farinha e misture 1 colher de sopa por vaso a cada 30 dias. Previne podridão apical no tomate-cereja e pimentão sem usar farinha de ossos (que atrai cães para cavar).</li>
-          <li><strong>Pimentão Vermelho e Amarelo:</strong> compre mudas/sementes específicas de cada cor e tenha paciência — eles nascem verdes e só mudam para vermelho/amarelo quando amadurecem no pé (90 a 120 dias).</li>
-        </ul>
+      <!-- SUB CUIDADOS 2: DIÁRIO DE EVOLUÇÃO, TRANSPLANTES & SOS PLANTA -->
+      <div id="sub-diario" class="sub-panel" data-group="cuidados">
+        <h2 class="section-title">📖 Diário de Evolução &amp; Transplantes</h2>
+        <p class="section-sub">Acompanhe datas de transplante (Mirtilo ~1m e Amora ~1m), última poda, adubação e floração/frutificação.</p>
+
+        <div class="card">
+          <h3>🫐🍇 Ficha de Transplante Prioritário (Plantas já em Casa)</h3>
+          <ul class="clean">
+            <li><strong>🫐 Mirtilo (~1 m):</strong> melhor manter em <strong>vaso grande 45–60L</strong> em Floripa para controlar a acidez (<strong>pH 4,5–5,2</strong>). Mistura: <strong>60% Turfa de Sphagnum / Carolina Soil + 30% Casca de Pínus moída + 10% Perlita</strong>.</li>
+            <li><strong>🍇 Pé de Amora (~1 m):</strong> pode ir <strong>direto para o chão</strong> (vira arvoreta carregada) ou para <strong>vaso 50–70L</strong> com drenagem reforçada (argila expandida + manta bidim) + terra vegetal + húmus de minhoca.</li>
+            <li><strong>💡 Calor de Floripa:</strong> faça o transplante sempre no <strong>fim da tarde</strong> mantendo o torrão inteiro e mantenha o solo úmido (sem encharcar) na primeira semana.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>➕ Novo Registro no Diário</h3>
+          <div class="diary-form">
+            <select id="diary-plant"></select>
+            <select id="diary-action">
+              <option value="🪴 Transplante">🪴 Transplante realizado</option>
+              <option value="✂️ Poda">✂️ Poda realizada</option>
+              <option value="🌱 Adubação">🌱 Adubação pet-safe</option>
+              <option value="🌸 Floração / Frutos">🌸 Floração / Frutos</option>
+              <option value="📸 Observação / SOS">📸 Observação / SOS Planta</option>
+            </select>
+            <input type="text" id="diary-note" placeholder="Ex: Troquei mirtilo para vaso 50L com turfa + casca de pinus..." />
+            <button class="btn btn-primary" onclick="addDiaryEntry()">💾 Salvar no Diário</button>
+          </div>
+          <div id="diary-list" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card" style="border-left:5px solid var(--accent);">
+          <h3>📸 SOS Planta por Foto (Diagnóstico Pet-Safe)</h3>
+          <p>Apareceu folha amarelada, mancha branca de fungo ou pulgão? Mande uma foto no Telegram usando <code>/sos</code> (ou foto direto no chat) que o <strong>@cuidador_casa_bot</strong> registra no histórico e recomenda apenas tratamentos <strong>100% pet-safe</strong>:</p>
+          <ul class="clean">
+            <li><strong>Folha amarelada no Mirtilo:</strong> sinal clássico de pH alto (solo pouco ácido) → reforçar casca de pínus / turfa e evitar calcário.</li>
+            <li><strong>Pó branco / mancha escura após chuva:</strong> fungo/oídio pela umidade de Floripa → melhorar drenagem, parar de molhar folhas e aplicar calda leve de bicarbonato ou enxofre/neem seguro.</li>
+            <li><strong>Pulgão / cochonilha:</strong> lavar com <strong>sabão neutro ou sabão de potássio diluído</strong> ou <strong>óleo de neem</strong> aplicado no fim da tarde (100% seguro após secar).</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-accent" href="https://t.me/cuidador_casa_bot" target="_blank" rel="noopener">📸 Abrir @cuidador_casa_bot (SOS Foto)</a>
+          </div>
+        </div>
       </div>
 
-      <div class="card">
-        <h3>🌊 4 Regras de Ouro para Floripa (Umidade + Maresia)</h3>
-        <ul class="clean">
-          <li><strong>Ferragens sempre em Inox 304:</strong> gancho/parafuso galvanizado comum enferruja em poucos meses perto do mar e mancha a parede. Use <strong>Inox 304 (A2)</strong> da Ciser ou Belenus com bucha <strong>Fischer DuoPower/UX</strong>.</li>
-          <li><strong>Drenagem turbinada:</strong> aqui chove bastante e a umidade do ar é alta. Todo vaso precisa de <strong>2–3 cm de argila expandida + manta bidim</strong> no fundo e substrato bem leve (Carolina Soil + húmus + perlita/casca de arroz carbonizada).</li>
-          <li><strong>Parede seca sem mofo:</strong> coloque uma arruela de borracha/espaçador (1 a 2 cm) atrás do vaso de parede ou monte sobre um ripado/tela afastada do muro. Nunca encoste vaso molhado direto na tinta.</li>
-          <li><strong>Rega inteligente:</strong> regue <strong>de manhã cedo</strong> e evite molhar as folhas à noite (molhar folha à noite em Floripa = fungo/oídio na certa).</li>
-        </ul>
-      </div>
-
-      <div class="alert alert-safe">
-        <strong>🧪 Receita do Substrato Universal Leve (anti-encharcamento)</strong>
-        Misture: <strong>60% Substrato pronto leve</strong> (Carolina Soil) + <strong>25% Húmus de Minhoca</strong> + <strong>15% Perlita ou Casca de Arroz Carbonizada</strong>.<br>
-        <em>Para Alecrim e Tomilho:</em> adicione mais 15% de areia grossa lavada para secar ainda mais rápido.
+      <!-- SUB CUIDADOS 3: LISTA RÁPIDA DE INSUMOS -->
+      <div id="sub-insumos" class="sub-panel" data-group="cuidados">
+        <h2 class="section-title">🧪 Lista Rápida de Insumos em Casa</h2>
+        <p class="section-sub">Toque para alternar entre <strong>✅ Tenho em casa</strong> e <strong>🛒 Acabando</strong> — evita comprar duplicado na ida ao viveiro.</p>
+        <div id="supplies-list"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyLowSupplies()">📋 Copiar insumos "Acabando" p/ WhatsApp</button>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 4: LISTA DE COMPRAS -->
+    <!-- TAB 4: COMPRAS & LOJAS FÍSICAS DE FLORIPA -->
     <section id="tab-compras" class="tab-panel">
       <h2 class="section-title">🛒 Lista de Compras Interativa</h2>
-      <p class="section-sub">Marque os itens conforme forem comprando — fica salvo no navegador do celular.</p>
+      <p class="section-sub">Marque os itens conforme comprar nas lojas físicas de Floripa — fica salvo no navegador do celular.</p>
 
       <div class="budget-bar">
         <div style="flex:1;">
@@ -1011,73 +1164,86 @@
 
       <div id="shopping-list"></div>
 
-      <div class="card" style="margin-top:14px;">
-        <h3>📍 Onde comprar na Grande Florianópolis</h3>
+      <div class="card" style="margin-top:14px;border-left:5px solid var(--accent);">
+        <h3>🏺 Ceramistas &amp; Ateliês Autorais — Sul da Ilha &amp; Lagoa</h3>
+        <p class="section-sub" style="margin-top:0;">Peças feitas à mão em cerâmica vitrificada de alta temperatura (não descascam na maresia e ficam lindas com cimento queimado e tijolo à vista — sempre confirme furo de drenagem!).</p>
+        <div class="check-group-title" style="margin-top:8px;">Sul da Ilha (Campeche, Morro das Pedras, Rio Tavares &amp; Ribeirão)</div>
         <ul class="clean">
-          <li><strong>Primavera Garden Center &amp; Verde e Cia (SC-401, Saco Grande):</strong> ótima variedade de mudas de temperos/hortaliças, vasos e substratos.</li>
-          <li><strong>Junkes Garden Center (São José / Biguaçu) e Viveiros do Campeche</strong> (ex.: Vandresa Horto Florestal): excelentes preços em mudas de tomate, pimentão, alface, quiabo e húmus.</li>
-          <li><strong>Leroy Merlin (São José) e Cassol Centerlar (Campeche / SC-401):</strong> vasos meia-lua Nutriplan, vasos de cultivo 35–40L, argila expandida, manta bidim e buchas Fischer.</li>
-          <li><strong>Parafusos/ganchos Inox 304 (Ciser/Belenus) e Carolina Soil 45L:</strong> lojas de parafusos/agropecuárias locais ou Mercado Livre com entrega rápida em Floripa.</li>
+          <li><strong>Casa de Barro (Ribeirão da Ilha) &amp; Casa de Ana Artesanatos (Campeche):</strong> cerâmica artesanal com identidade local/açoriana e cores marcantes.</li>
+          <li><strong>Usina da Argila (Morro das Pedras / Campeche):</strong> ateliê de modelagem manual e peças esmaltadas (ótimo para consultar fornada ou encomendar cores).</li>
+          <li><strong>Ateliê Kumbharipa (Campeche):</strong> cerâmica vitrificada autoral com estética litorânea.</li>
+          <li><strong>Ge Botelho Casa e Jardim (Av. Campeche, 1339), Ilha das Flores (SC-405 / Rio Tavares) &amp; Feiras do MULTI Open Shopping (Rio Tavares):</strong> garimpo local de vasos, plantas e ceramistas independentes.</li>
+        </ul>
+        <div class="check-group-title" style="margin-top:10px;">Lagoa da Conceição &amp; Canto da Lagoa</div>
+        <ul class="clean">
+          <li><strong>Levilla Cerâmica (Canto da Lagoa — Av. das Mangueiras, 104):</strong> casa-ateliê de cerâmica artesanal e esmaltação.</li>
+          <li><strong>Muryel Carvalho Cerâmicas (Porto da Lagoa — Rod. Laurindo Januário da Silveira, 5432):</strong> cerâmica autoral de alta temperatura.</li>
+          <li><strong>Cais Ateliê (Centrinho da Lagoa — R. Nossa Sra. da Conceição, 30, Loja 06):</strong> design autoral e peças feitas à mão.</li>
+          <li><strong>Mais Flor Ateliê (Av. Afonso Delambert Neto, 315) &amp; Harmonize Arte Botânica:</strong> cachepôs artesanais e composições botânicas.</li>
+        </ul>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Faixa típica autoral:</strong> R$ 90–220 (vasos pequenos/médios) · R$ 250–550+ (médios/grandes). Dica: mande mensagem antes para confirmar horário das fornadas e combinar 2–3 peças autorais de destaque com vasos práticos no restante.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <h3>📍 Garden Centers &amp; Lojas Físicas na Grande Florianópolis</h3>
+        <ul class="clean">
+          <li><strong>Primavera Garden Center (Passeio Primavera — SC-401, Saco Grande):</strong> excelente curadoria de vasos esmaltados/vietnamitas, polietileno colorido (Vasart), substratos (Carolina Soil / Forth) e mudas.</li>
+          <li><strong>Verde e Cia Garden Center (Rod. SC-401, 4239 — Saco Grande):</strong> pertinho do Primavera; muito forte em vasos externos grandes e cerâmica esmaltada.</li>
+          <li><strong>Cassol Centerlar (SC-401 / João Paulo e Campeche):</strong> vasos de polietileno rotomoldado, jardineiras coloridas, vasos autoirrigáveis, buchas Fischer e suportes.</li>
+          <li><strong>Junkes Garden Center (Marginal BR-101, Km 199 — Serraria, São José):</strong> maior pátio da região para resolver tudo numa tacada (vasos em volume, mudas, argila expandida, bidim e adubos pet-safe).</li>
+          <li><strong>Leroy Merlin (BR-101, Km 210 — São José):</strong> linhas de polietileno colorido em lote padronizado, vasos 50–60L (Amora/Mirtilo), ferragens <strong>Inox 304</strong> e flores indoor (Phalaenopsis, Bromélia, Flor-de-Cera).</li>
+          <li><strong>Cobasi (SC-401):</strong> flores indoor pet-safe (Flor-de-Maio, Violeta, Gérbera, Orquídeas), Forth Flores/Frutas/Bokashi e vasos autoirrigáveis.</li>
         </ul>
       </div>
     </section>
 
-    <!-- TAB 5: PASSO A PASSO & ROTINA -->
-    <section id="tab-passos" class="tab-panel">
-      <h2 class="section-title">📅 Montagem em 1 Fim de Semana</h2>
-      <p class="section-sub">Ordem segura para não fazer sujeira dupla e já deixar tudo funcionando.</p>
+    <!-- TAB 5: PET-SAFE, FLORIPA & MONTAGEM -->
+    <section id="tab-pet" class="tab-panel">
+      <h2 class="section-title">🐾 Segurança Pet, Clima &amp; Montagem</h2>
+
+      <div class="alert alert-danger">
+        <strong>🚫 Proibido na casa inteira: Torta de Mamona</strong>
+        Altamente tóxica para cães mesmo em pequenas doses. <strong>Nunca use</strong> adubos mistos com mamona. Use sempre <strong>Húmus de Minhoca</strong>, <strong>Forth Bokashi / Korin (sem mamona)</strong>, <strong>Forth Flores/Frutas</strong> ou <strong>farinha de casca de ovo</strong>.
+      </div>
 
       <div class="card">
-        <div class="step-item">
+        <h3>🐾 Regra Real da Casa &amp; Semáforo Pet-Safe</h3>
+        <p style="font-size:13px;color:var(--muted);"><em>Seus cães não mexem nos vasos, apenas no que está no chão — mas continuamos protegendo contra qualquer folha ou fruto que cair!</em></p>
+        <ul class="clean">
+          <li><strong>🟢 100% Seguros (acesso livre externa + indoor):</strong> Alecrim, Tomilho, Calêndula, Gengibre, Erva-doce, Salsinha, Alface, Quiabo, <strong>Mirtilo</strong>, <strong>Pé de Amora</strong>, todas as <strong>15 Flores Indoor</strong> e as <strong>6 Pendentes Pet-Safe</strong> (incluindo Peperômia-Scandens).</li>
+          <li><strong>🟡 Atenção moderada (elevados / pratinho):</strong> Hortelã (evitar poejo), Louro, Pimentão, <strong>Pimenteira</strong> (pratinho largo para fruto não cair) e <strong>Citronela</strong> (vaso alto 25–30L).</li>
+          <li><strong>🔴 Tóxicos (obrigatório alto 1,60m–1,80m+ e recolher folhas caídas):</strong> Cebolinha, Alho-poró, <strong>Vaso de 7 Ervas</strong> (arruda/comigo-ninguém-pode), Capim-cidreira, Tomate-cereja (folhas/verdes) e <strong>Jiboia</strong> (oxalato de cálcio — preferir Peperômia-Scandens ou manter &gt;1,80m).</li>
+          <li><strong>🚫 Evitar comprar como "flor fácil de interior":</strong> Lírio-da-paz, Antúrio, Kalanchoe (Flor-da-fortuna) e Begônia — todos são tóxicos para cães.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🌊 4 Regras de Ouro para Floripa (Umidade + Maresia + Vento Sul)</h3>
+        <ul class="clean">
+          <li><strong>Ferragens sempre em Inox 304 (A2):</strong> parafusos, ganchos e correntes galvanizados enferrujam rápido na maresia e mancham parede/tijolo. Use Ciser/Belenus Inox 304 + buchas Fischer DuoPower.</li>
+          <li><strong>Drenagem turbinada:</strong> 2–3 cm de argila expandida + manta bidim no fundo de todo vaso externo + substrato leve (Carolina Soil + húmus + perlita).</li>
+          <li><strong>Parede seca sem mofo:</strong> espaçador de borracha (1,5 cm) atrás dos vasos de parede para o vaso úmido nunca encostar no reboco.</li>
+          <li><strong>Rega inteligente:</strong> regue <strong>de manhã cedo e só na terra</strong> (evita fungo/oídio). Em vasos indoor, use <strong>vasos autoirrigáveis</strong> ou cachepôs de cerâmica/cimento que não mofam.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📅 Sequência Rápida de Montagem</h3>
+        <div class="step-item" style="margin-bottom:10px;">
           <div class="step-num">1</div>
-          <div>
-            <h3>Definir e testar o sol (15 min)</h3>
-            <p>Observe por 1 dia onde bate sol direto (manhã vs. tarde) e confirme a altura de <strong>1,50m+</strong> na parede sob o limoeiro/bananeira.</p>
-          </div>
+          <div><strong>Confirmar sol e alturas (15 min):</strong> validar parede 1,45m–1,75m, ponto da Citronela perto da varanda e janelas iluminadas internas.</div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="step-item">
+        <div class="step-item" style="margin-bottom:10px;">
           <div class="step-num">2</div>
-          <div>
-            <h3>Furar e instalar ganchos e suporte suspenso Inox 304 (45 min)</h3>
-            <p>Use furadeira com broca de vídea (6mm ou 8mm conforme bucha Fischer), gancho/escápula Inox 304 e espaçador para afastar os vasos da parede. Para o <strong>Alho-poró</strong> e para pendurar o <strong>Tomate-cereja suspenso</strong> (10–15L úmido pesa ~12–15 kg), use <strong>mão francesa ou gancho reforçado Inox 304</strong> com bucha 8mm/10mm em alvenaria firme ou viga de madeira.</p>
-          </div>
+          <div><strong>Furar e instalar suportes Inox 304 (45 min):</strong> buchas Fischer 8mm/10mm para jardineira funda, Tomate-cereja suspenso e suporte do 7 Ervas.</div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="step-item">
+        <div class="step-item" style="margin-bottom:10px;">
           <div class="step-num">3</div>
-          <div>
-            <h3>Montar drenagem + substrato (30 min)</h3>
-            <p>No fundo de cada vaso: <strong>argila expandida (2–3 cm)</strong> → <strong>manta bidim</strong> → <strong>mistura leve (Carolina Soil + húmus + perlita)</strong>. Deixe 2 cm livres na borda para a água não escorrer suja.</p>
-          </div>
+          <div><strong>Transplantar Mirtilo e Amora no fim da tarde (40 min):</strong> Mirtilo em vaso 45–60L com mistura ácida (Turfa + Casca de Pínus + Perlita); Amora em vaso 50–70L ou direto no chão com boa drenagem.</div>
         </div>
-      </div>
-
-      <div class="card">
         <div class="step-item">
           <div class="step-num">4</div>
-          <div>
-            <h3>Plantar em consórcio e fincar tutores (45 min)</h3>
-            <p>Plante no fim da tarde (menos estresse térmico). Coloque o <strong>Tomate-cereja pendente</strong> sozinho no vaso suspenso com substrato bem leve. Finque as <strong>estacas de bambu</strong> nos vasos de pimentão antes de plantar para não machucar raízes depois, e aproveite as bordas dos vasos grandes (pimentão/quiabo) para as mudinhas de <strong>alface</strong>.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="step-item">
-          <div class="step-num">5</div>
-          <div>
-            <h3>Rotina leve de cuidados em Floripa</h3>
-            <ul class="clean">
-              <li><strong>Rega (teste do dedo):</strong> regue sempre de manhã cedo e <strong>só na terra</strong> (nunca molhe folhas de tomate-cereja/pimentão). O <em>tomate-cereja suspenso</em> seca mais rápido com o vento — confira todo dia no verão. <em>Alface, pimentão, quiabo, hortelã e salsinha</em> gostam de solo sempre úmido; <em>alecrim e tomilho</em> só quando secar.</li>
-              <li><strong>Adubação (a cada 15–30 dias):</strong> <strong>Forth Bokashi</strong> ou <strong>Húmus de Minhoca</strong> (100% pet-safe) + 1 colher de <strong>farinha de casca de ovo</strong> nos tomates e pimentões para evitar fundo preto.</li>
-              <li><strong>Colheita inteligente:</strong> colha <em>quiabo</em> jovem (7–10 cm) a cada 2 dias; colha folhas externas da <em>alface</em> aos poucos e replante 2 mudinhas a cada 3 semanas para ter salada o ano todo.</li>
-            </ul>
-          </div>
+          <div><strong>Plantar horta e montar cantinhos indoor (45 min):</strong> fincar tutores antes nos pimentões, usar cachepôs neutros nas flores internas e ativar seu diário na aba <strong>Cuidados</strong>!</div>
         </div>
       </div>
     </section>
@@ -1093,357 +1259,712 @@
       <span class="ico">🌿</span>
       <span>Plantas</span>
     </button>
-    <button class="nav-btn" data-tab="tab-pet">
-      <span class="ico">🐾</span>
-      <span>Pet &amp; Ilha</span>
+    <button class="nav-btn" data-tab="tab-cuidados">
+      <span class="ico">✂️</span>
+      <span>Cuidados</span>
     </button>
     <button class="nav-btn" data-tab="tab-compras">
       <span class="ico">🛒</span>
       <span>Compras</span>
     </button>
-    <button class="nav-btn" data-tab="tab-passos">
-      <span class="ico">📅</span>
-      <span>Montagem</span>
+    <button class="nav-btn" data-tab="tab-pet">
+      <span class="ico">🐾</span>
+      <span>Pet &amp; Guia</span>
     </button>
   </nav>
 
-  <div class="toast" id="toast">Copiado!</div>
+  <div class="toast" id="toast">Salvo!</div>
 
   <script>
-    const HERBS = [
+    // Catálogo completo: 13 temperos/aromáticas + 4 hortaliças + 2 frutíferas + 15 flores indoor + 7 pendentes (6 pet-safe + Jiboia c/ alerta) + 1 microverdes = 42 entradas
+    const PLANTS = [
+      // --- HORTA EXTERNA: TEMPEROS & AROMÁTICAS ---
       {
-        id: 'salsinha',
-        category: 'tempero',
-        emoji: '🌿',
-        name: 'Salsinha',
-        zone: 'parede',
-        zoneLabel: 'Parede alta (sob limoeiro)',
-        light: 'meia-sombra',
-        lightLabel: 'Meia-sombra clara (3–4h)',
-        pot: 'Jardineira 10–15L (c/ Alface) ou Meia-lua 4–5L',
-        water: 'Moderada (solo fresco)',
-        pet: 'safe',
-        petLabel: '🟢 Pet-Safe',
-        companions: '✅ Vai super bem com Alface (parede) ou na borda do Pimentão/Tomate.',
+        id: 'salsinha', category: 'tempero', emoji: '🌿', name: 'Salsinha',
+        zone: 'parede', zoneLabel: 'Zona 1 — Parede alta (meia-sombra)',
+        light: 'meia-sombra', lightLabel: 'Meia-sombra clara (3–4h)',
+        pot: 'Jardineira 10–15L (c/ Alface) ou Meia-lua 4–5L', water: 'Moderada (solo fresco)',
+        pet: 'safe', petLabel: '🟢 Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Colheita contínua dos talos externos; remover hastes florais.',
+        companions: '✅ Vai super bem com Alface (parede) ou na borda do Pimentão.',
         avoid: '🚫 Não juntar com Hortelã, Alecrim ou Tomilho.',
-        tip: 'No verão de Floripa ela agradece muito a sombra filtrada do limoeiro — sol forte o dia todo amarela as folhas. Colha sempre os talos de fora para dentro.'
+        tip: 'No verão de Floripa agradece a sombra filtrada do limoeiro — sol forte o dia todo amarela as folhas.'
       },
       {
-        id: 'hortela',
-        category: 'tempero',
-        emoji: '🍃',
-        name: 'Hortelã',
-        zone: 'parede',
-        zoneLabel: 'Parede alta (vaso EXCLUSIVO)',
-        light: 'meia-sombra',
-        lightLabel: 'Meia-sombra (sob bananeira/limoeiro)',
-        pot: 'Meia-lua 3,75L a 5L (SOZINHA!)',
-        water: 'Alta (adora solo úmido)',
-        pet: 'warn',
-        petLabel: '🟡 Elevada (óleo forte)',
-        companions: '🚫 Nenhuma — precisa de vaso 100% exclusivo.',
-        avoid: '🚫 Raízes invasoras dominam qualquer vizinha.',
-        tip: 'Nunca divida vaso: as raízes dela dominam tudo. Na parede alta fica linda pendente e longe dos cães. Evite comprar "poejo" (variedade tóxica para cães).'
-      },
-      {
-        id: 'cebolinha',
-        category: 'tempero',
-        emoji: '🌱',
-        name: 'Cebolinha',
-        zone: 'parede',
-        zoneLabel: 'Parede alta (1,70m+, parte mais clara)',
-        light: 'meia-sombra',
-        lightLabel: 'Meia-sombra bem clara / Sol manhã',
-        pot: 'Jardineira funda 15–20L (junto c/ Alho-poró)',
-        water: 'Moderada (sem encharcar)',
-        pet: 'danger',
-        petLabel: '🔴 Tóxica p/ cães (Allium)',
-        companions: '✅ Ótima dupla com Alho-poró (mesma família e mesma altura fora dos cães).',
-        avoid: '🚫 Evitar perto de Alecrim/Tomilho (rega diferente).',
-        tip: 'Obrigatório ficar no alto fora do alcance dos cães e sem deixar folhas cortadas caírem no chão. Corte a 3 cm da base para rebrotar forte.'
-      },
-      {
-        id: 'alho-poro',
-        category: 'tempero',
-        emoji: '🧅',
-        name: 'Alho-poró',
-        zone: 'parede',
-        zoneLabel: 'Jardineira funda alta (1,70m+)',
-        light: 'meia-sombra',
-        lightLabel: 'Sol suave / Meia-sombra clara (4h)',
-        pot: 'Jardineira funda 15–20L (mín. 25–30cm prof.)',
-        water: 'Regular (solo sempre úmido)',
-        pet: 'danger',
-        petLabel: '🔴 Tóxico p/ cães (Allium)',
-        companions: '✅ Divide muito bem a jardineira funda alta com a Cebolinha.',
-        avoid: '🚫 Nunca deixar no chão acessível aos cães.',
-        tip: 'Não cabe bem em vasinho raso de parede: precisa de profundidade para ir chegando terra no caule (branquear a parte macia). Use jardineira funda em mão francesa Inox 304 alta.'
-      },
-      {
-        id: 'gengibre',
-        category: 'tempero',
-        emoji: '🫚',
-        name: 'Gengibre',
-        zone: 'chao',
-        zoneLabel: 'Chão sob o limoeiro/bananeira',
-        light: 'meia-sombra',
-        lightLabel: 'Meia-sombra clara',
-        pot: 'Vaso largo 25–35L (boca larga, SOZINHO)',
-        water: 'Regular (úmido, nunca encharcado)',
-        pet: 'safe',
-        petLabel: '🟢 Pet-Safe',
-        companions: '🚫 Melhor sozinho — rizomas se espalham e reviram a terra na colheita.',
-        avoid: '🚫 Evitar vizinhos permanentes no mesmo vaso.',
-        tip: 'Ama o calor úmido de Floripa! Dá para plantar pedaços de gengibre orgânico com "olhinhos" brotando, deitados a 3 cm de profundidade. Colheita em 7–9 meses.'
-      },
-      {
-        id: 'alecrim',
-        category: 'tempero',
-        emoji: '🌲',
-        name: 'Alecrim',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno (acesso livre)',
-        light: 'sol',
-        lightLabel: 'Sol pleno (5–6h+)',
-        pot: 'Vaso 15–20L (pode dividir c/ Tomilho)',
-        water: 'Baixa (deixar secar entre regas)',
-        pet: 'safe',
-        petLabel: '🟢 Pet-Safe',
-        companions: '✅ Dupla perfeita com Tomilho no mesmo vaso (mesmo sol e pouca água).',
-        avoid: '🚫 Nunca juntar com Salsinha, Alface ou Hortelã (muita água).',
-        tip: 'O maior inimigo do alecrim em Floripa é excesso de água. Misture 15% de areia grossa no substrato e nunca deixe pratinho com água parada.'
-      },
-      {
-        id: 'tomilho',
-        category: 'tempero',
-        emoji: '🌿',
-        name: 'Tomilho',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno (acesso livre)',
-        light: 'sol',
-        lightLabel: 'Sol pleno (4–6h+)',
-        pot: 'Vaso 15–20L (junto c/ Alecrim) ou 5–8L solo',
-        water: 'Baixa (como o alecrim)',
-        pet: 'safe',
-        petLabel: '🟢 Pet-Safe',
-        companions: '✅ Perfeito na borda do vaso do Alecrim.',
-        avoid: '🚫 Nunca juntar com plantas de rega pesada (Alface/Hortelã).',
-        tip: 'Compacto, perfumado e super resistente ao vento de Floripa. Vai muito bem dividindo o vaso bem drenado com o Alecrim.'
-      },
-      {
-        id: 'erva-doce',
-        category: 'tempero',
-        emoji: '🌾',
-        name: 'Erva-doce (Funcho)',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno (vaso EXCLUSIVO)',
-        light: 'sol',
-        lightLabel: 'Sol pleno (5h+)',
-        pot: 'Vaso fundo 20–30L (mín. 35cm prof.)',
-        water: 'Moderada',
-        pet: 'safe',
-        petLabel: '🟢 Pet-Safe',
+        id: 'hortela', category: 'tempero', emoji: '🍃', name: 'Hortelã',
+        zone: 'parede', zoneLabel: 'Zona 1 — Parede alta (vaso EXCLUSIVO)',
+        light: 'meia-sombra', lightLabel: 'Meia-sombra (sob limoeiro/bananeira)',
+        pot: 'Meia-lua 3,75L a 5L (SOZINHA!)', water: 'Alta (adora solo úmido)',
+        pet: 'warn', petLabel: '🟡 Elevada (óleo forte)',
+        pruneMonths: [9,10,11,12,1,2,3], pruneRule: 'Podar pontas com frequência na primavera/verão para manter cheia.',
         companions: '🚫 Nenhuma — vaso 100% exclusivo.',
-        avoid: '🚫 LONGE de Tomates e Pimentões (é alelopática e atrasa o crescimento deles!).',
-        tip: 'Cresce até ~1m de altura e tem raiz longa. Deixe em vaso próprio, afastada dos vasos de tomate e pimentão.'
+        avoid: '🚫 Raízes invasoras sufocam qualquer vizinha; nunca comprar poejo.',
+        tip: 'Na parede alta fica linda pendente e longe dos cães.'
       },
       {
-        id: 'louro',
-        category: 'tempero',
-        emoji: '🍃',
-        name: 'Louro',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno (zona protegida dos cães)',
-        light: 'sol',
-        lightLabel: 'Sol pleno / Meia-sombra clara',
-        pot: 'Vaso grande 30–40L (SOZINHO)',
-        water: 'Moderada (esparsada após pegar)',
-        pet: 'warn',
-        petLabel: '🟡 Atenção (folha irrita cães)',
-        companions: '🚫 Melhor sozinho — vira arvoreta com raiz densa.',
-        avoid: '🚫 Evitar alcance direto dos cães.',
-        tip: 'É uma arvoreta de crescimento lento: em vaso de 35–40L com poda anual fica linda e dá folhas frescas o ano todo.'
+        id: 'cebolinha', category: 'tempero', emoji: '🌱', name: 'Cebolinha',
+        zone: 'parede', zoneLabel: 'Zona 1 — Parede alta (1,75m)',
+        light: 'meia-sombra', lightLabel: 'Meia-sombra clara / Sol manhã',
+        pot: 'Jardineira funda 15–20L (c/ Alho-poró)', water: 'Moderada (sem encharcar)',
+        pet: 'danger', petLabel: '🔴 Tóxica p/ cães (Allium)',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Cortar a 3 cm da base para rebrotar forte; recolher aparas.',
+        companions: '✅ Ótima dupla com Alho-poró na jardineira funda alta.',
+        avoid: '🚫 Nunca deixar folhas cortadas caírem no chão.',
+        tip: 'Altura acima de 1,70m garante segurança total para os cães.'
       },
       {
-        id: 'capim-cidreira',
-        category: 'tempero',
-        emoji: '🌾',
-        name: 'Capim-cidreira',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno (zona protegida / elevado)',
-        light: 'sol',
-        lightLabel: 'Sol pleno (6h+)',
-        pot: 'Vaso grande 30–40L (SOZINHO)',
-        water: 'Regular (gosta de calor + água)',
-        pet: 'danger',
-        petLabel: '🔴 Tóxico p/ cães (atrai mordida)',
-        companions: '🚫 Melhor sozinho — forma touceira densa que toma o vaso.',
-        avoid: '🚫 Nunca deixar ao alcance dos cães.',
-        tip: 'Cães costumam mastigar folhas de capim para "limpar o estômago", mas o capim-cidreira causa vômito/mal-estar. Deixe na área cercada ou mureta alta.'
+        id: 'alho-poro', category: 'tempero', emoji: '🧅', name: 'Alho-poró',
+        zone: 'parede', zoneLabel: 'Zona 1 — Jardineira funda alta (1,75m)',
+        light: 'meia-sombra', lightLabel: 'Sol suave / Meia-sombra clara (4h)',
+        pot: 'Jardineira funda 15–20L (mín. 25–30cm prof.)', water: 'Regular (solo úmido)',
+        pet: 'danger', petLabel: '🔴 Tóxico p/ cães (Allium)',
+        pruneMonths: [4,5,6,7,8,9], pruneRule: 'Apenas limpeza de folhas secas e colheita no ponto.',
+        companions: '✅ Divide a jardineira funda alta com a Cebolinha.',
+        avoid: '🚫 Nunca deixar no chão acessível aos cães.',
+        tip: 'Use mão francesa Inox 304 reforçada por causa do peso da jardineira funda.'
       },
       {
-        id: 'tomate-cereja',
-        category: 'hortalica',
-        emoji: '🍒',
-        name: 'Tomate-cereja Pendente (Suspenso)',
-        zone: 'parede',
-        zoneLabel: 'Vaso Suspenso 1,70m+ (Sol Pleno)',
-        light: 'sol',
-        lightLabel: 'Sol pleno (5–6h+)',
-        pot: 'Cuia/Vaso Suspenso 10–15L + Corrente Inox 304',
-        water: 'Alta (seca rápido no alto; só na terra)',
-        pet: 'danger',
-        petLabel: '🔴 Suspenso (folhas/verdes tóxicos)',
-        companions: '🚫 Melhor sozinho no vaso suspenso (menos peso e mais frutos).',
-        avoid: '🚫 Longe de Erva-doce (funcho) e recolher tomatinhos verdes que caírem no chão.',
-        tip: 'Escolha variedade pendente (ex.: Tumbling Tom ou Cereja Pendente). Em Floripa aguenta super bem o vento e a umidade, fica 100% fora do alcance dos cães e dispensa estaca! Use substrato bem leve + adubação a cada 15 dias com Forth Bokashi e farinha de casca de ovo.'
+        id: 'sete-ervas', category: 'tempero', emoji: '🌿', name: 'Vaso de 7 Ervas',
+        zone: 'parede', zoneLabel: 'Zona 1 — Parede alta (1,60m–1,75m) ou suporte alto na entrada',
+        light: 'meia-sombra', lightLabel: 'Meia-sombra clara (sem sol escaldante)',
+        pot: 'Vaso 7–15L com prato acoplado + suporte Inox 304', water: 'Moderada (solo levemente úmido)',
+        pet: 'danger', petLabel: '🔴 Tóxico (Arruda/Comigo-ninguém-pode)',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Retirar folhas secas imediatamente e podar pontas na primavera/outono.',
+        companions: '🚫 Mantido como arranjo próprio no vaso dedicado.',
+        avoid: '🚫 Comigo-ninguém-pode e arruda são tóxicos: sempre acima de 1,60m e recolher folhas caídas.',
+        tip: 'Meia-sombra evita queimar o comigo-ninguém-pode e a arruda no verão de Floripa.'
       },
       {
-        id: 'pimentao',
-        category: 'hortalica',
-        emoji: '🫑',
-        name: 'Pimentão (Vermelho & Amarelo)',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno — Zona Protegida dos Cães',
-        light: 'sol',
-        lightLabel: 'Sol pleno (6h+) e calor',
-        pot: 'Vaso 25–30L por pé (1 verm. + 1 amar.) + Estaca',
-        water: 'Regular (solo sempre úmido, sem encharcar)',
-        pet: 'warn',
-        petLabel: '🟡 Folhas/caules irritam cães',
-        companions: '✅ Combina muito bem com Alface ou Salsinha na base do vaso.',
-        avoid: '🚫 Longe de Erva-doce (funcho).',
-        tip: 'Dica legal: compre mudas específicas de pimentão vermelho e de amarelo. Eles nascem verdes e levam 90–120 dias para amadurecer na cor final — coloque uma estaca curta para os frutos pesados não quebrarem o galho.'
+        id: 'gengibre', category: 'tempero', emoji: '🫚', name: 'Gengibre',
+        zone: 'chao', zoneLabel: 'Zona 2 — Chão sob o limoeiro',
+        light: 'meia-sombra', lightLabel: 'Meia-sombra clara',
+        pot: 'Vaso largo 25–35L (SOZINHO)', water: 'Regular (úmido sem encharcar)',
+        pet: 'safe', petLabel: '🟢 Pet-Safe',
+        pruneMonths: [6,7,8], pruneRule: 'Quando as folhas amarelarem no inverno, é hora de colher os rizomas.',
+        companions: '🚫 Melhor sozinho — rizomas se espalham na colheita.',
+        avoid: '🚫 Não dividir com plantas permanentes.',
+        tip: 'Ama o calor úmido de Floripa; colheita em 7–9 meses.'
       },
       {
-        id: 'quiabo',
-        category: 'hortalica',
-        emoji: '🫛',
-        name: 'Quiabo',
-        zone: 'chao',
-        zoneLabel: 'Sol pleno (acesso livre — Pet-Safe!)',
-        light: 'sol',
-        lightLabel: 'Sol pleno forte (6h+) e calor',
-        pot: 'Vaso fundo 30–40L (mín. 35cm prof.)',
-        water: 'Regular (gosta de calor + umidade)',
-        pet: 'safe',
-        petLabel: '🟢 Pet-Safe',
-        companions: '✅ Excelente com Alface na base (o quiabo sobe alto e faz sombra leve).',
-        avoid: '🚫 Não apertar 2 pés em vaso pequeno (precisa de espaço para raiz pivotante).',
-        tip: 'Explode de produzir na primavera/verão de Floripa (setembro a março)! Colha a cada 2 dias com 7–10 cm (quando a pontinha quebra fácil) usando luva fina por causa dos pelinhos.'
+        id: 'alecrim', category: 'tempero', emoji: '🌲', name: 'Alecrim',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (acesso livre)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso 20–25L (c/ Tomilho + Calêndula)', water: 'Baixa (secar entre regas)',
+        pet: 'safe', petLabel: '🟢 Pet-Safe',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Podar pontas jovens sem cortar madeira muito velha.',
+        companions: '✅ Trio perfeito com Tomilho e Calêndula no mesmo vaso drenado.',
+        avoid: '🚫 Nunca juntar com Salsinha, Alface ou Hortelã.',
+        tip: 'Misture 15% de areia grossa no substrato para não encharcar nas chuvas de Floripa.'
       },
       {
-        id: 'alface',
-        category: 'hortalica',
-        emoji: '🥬',
-        name: 'Alface (Crespa / Lisa)',
-        zone: 'parede',
-        zoneLabel: 'Parede meia-sombra OU base dos vasos grandes',
-        light: 'meia-sombra',
-        lightLabel: 'Meia-sombra clara (3–4h sol suave)',
-        pot: 'Jardineira 10–15L (c/ Salsinha) ou borda dos vasos',
-        water: 'Alta (solo sempre fresquinho)',
-        pet: 'safe',
-        petLabel: '🟢 100% Pet-Safe',
-        companions: '✅ Super coringa! Vai com Salsinha na parede OU na base de Pimentão e Quiabo.',
-        avoid: '🚫 Nunca juntar com Alecrim/Tomilho (secos) nem Hortelã (invasora).',
-        tip: 'No verão de Floripa, sol forte o dia todo deixa a alface amarga — na parede sob o limoeiro ou na sombra do tomateiro ela fica crocante! Colha folhas de fora e replante 2 mudinhas a cada 3 semanas.'
+        id: 'tomilho', category: 'tempero', emoji: '🌱', name: 'Tomilho',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (acesso livre)',
+        light: 'sol', lightLabel: 'Sol pleno (4–6h+)',
+        pot: 'Vaso 20–25L (c/ Alecrim + Calêndula) ou 5–8L solo', water: 'Baixa (bem drenado)',
+        pet: 'safe', petLabel: '🟢 Pet-Safe',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Podar 1/3 após floração para renovar brotos aromáticos.',
+        companions: '✅ Excelente com Alecrim e Calêndula — traz ação repelente suave contra mosquitos e formigas.',
+        avoid: '🚫 Nunca juntar com plantas de rega pesada.',
+        tip: 'Resistente ao vento de Floripa e ajuda naturalmente na barreira aromática pet-safe perto de portas/varanda.'
+      },
+      {
+        id: 'calendula', category: 'tempero', emoji: '🌼', name: 'Calêndula',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (acesso livre)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Jardineira/vaso 7–15L ou borda de Alecrim/Quiabo', water: 'Moderada',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Retirar flores murchas (deadheading) para florir sem parar.',
+        companions: '✅ Brilha ao lado de Alecrim + Tomilho ou Quiabo: segura pulgões e atrai polinizadores.',
+        avoid: '🚫 Evitar solo encharcado (dá oídio no verão úmido).',
+        tip: 'Além de alegre e segura para os cães, atua como "planta isca" protegendo a horta inteira.'
+      },
+      {
+        id: 'erva-doce', category: 'tempero', emoji: '🌾', name: 'Erva-doce (Funcho)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (vaso EXCLUSIVO)',
+        light: 'sol', lightLabel: 'Sol pleno (5h+)',
+        pot: 'Vaso fundo 20–30L (mín. 35cm prof.)', water: 'Moderada',
+        pet: 'safe', petLabel: '🟢 Pet-Safe',
+        pruneMonths: [8,9,10], pruneRule: 'Cortar hastes secas no fim do inverno para rebrote vigoroso.',
+        companions: '🚫 Vaso 100% exclusivo.',
+        avoid: '🚫 LONGE de Tomates e Pimentões (alelopática).',
+        tip: 'Cresce até ~1m e tem raiz longa; deixe isolada em vaso fundo.'
+      },
+      {
+        id: 'pimenteira', category: 'tempero', emoji: '🌶️', name: 'Pimenteira',
+        zone: 'parede', zoneLabel: 'Zona 4 — Sol pleno elevada/suspensa c/ pratinho largo',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso 7–15L elevado + pratinho largo embaixo', water: 'Regular (sem encharcar)',
+        pet: 'warn', petLabel: '🟡 Elevada (pratinho anti-queda)',
+        pruneMonths: [7,8,9], pruneRule: 'Poda leve de renovação no fim do inverno (selar cortes com canela).',
+        companions: '✅ Fica ótima no bloco de sol pleno perto de Pimentão e Louro (em vaso próprio).',
+        avoid: '🚫 Pratinho largo obrigatório para nenhuma pimenta madura cair no chão dos cães.',
+        tip: 'Sobre mureta alta ou suporte firme, produz quase o ano inteiro em Floripa.'
+      },
+      {
+        id: 'citronela', category: 'tempero', emoji: '🌾', name: 'Citronela',
+        zone: 'chao', zoneLabel: 'Zona 4 — Sol pleno elevado perto da varanda/janela',
+        light: 'sol', lightLabel: 'Sol pleno (6h+)',
+        pot: 'Vaso fundo exclusivo 25–30L (Nutriplan/Vasart)', water: 'Regular (gosta de calor)',
+        pet: 'danger', petLabel: '🔴 Elevada (óleo/folha irritam cães)',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Podar pontas e remover folhas secas para renovar o aroma repelente.',
+        companions: '🚫 Vaso exclusivo — touceira forte sufoca vizinhos.',
+        avoid: '🚫 Manter elevada longe do focinho dos cães (atrai mordida como capim).',
+        tip: 'Posicione onde a brisa espalha o cheiro na área de convivência/varanda contra mosquitos.'
+      },
+      {
+        id: 'louro', category: 'tempero', emoji: '🍃', name: 'Louro',
+        zone: 'chao', zoneLabel: 'Zona 4 — Sol pleno protegido',
+        light: 'sol', lightLabel: 'Sol pleno / Meia-sombra clara',
+        pot: 'Vaso grande 30–40L (SOZINHO)', water: 'Moderada',
+        pet: 'warn', petLabel: '🟡 Atenção (folha irrita cães)',
+        pruneMonths: [8,9], pruneRule: 'Poda anual de contenção no fim do inverno.',
+        companions: '🚫 Vaso exclusivo (arvoreta de raiz densa).',
+        avoid: '🚫 Manter protegido do acesso direto dos cães.',
+        tip: 'Fica linda como arvoreta de vaso e fornece folhas frescas o ano todo.'
+      },
+      {
+        id: 'capim-cidreira', category: 'tempero', emoji: '🌾', name: 'Capim-cidreira',
+        zone: 'chao', zoneLabel: 'Zona 4 — Sol pleno elevado/protegido',
+        light: 'sol', lightLabel: 'Sol pleno (6h+)',
+        pot: 'Vaso grande 30–40L (SOZINHO)', water: 'Regular',
+        pet: 'danger', petLabel: '🔴 Tóxico p/ cães (atrai mordida)',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Cortar touceira 15 cm acima da base na primavera/verão.',
+        companions: '🚫 Vaso exclusivo.',
+        avoid: '🚫 Nunca deixar no chão acessível aos cães.',
+        tip: 'Deixar em mureta alta ou área protegida.'
+      },
+
+      // --- HORTALIÇAS ---
+      {
+        id: 'tomate-cereja', category: 'hortalica', emoji: '🍒', name: 'Tomate-cereja Pendente',
+        zone: 'parede', zoneLabel: 'Zona 4 — Vaso Suspenso 1,70m+ (Sol Pleno)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Cuia Suspensa 10–15L + Corrente Inox 304', water: 'Alta (só na terra)',
+        pet: 'danger', petLabel: '🔴 Suspenso (folhas/verdes tóxicos)',
+        pruneMonths: [9,10,11,12,1,2], pruneRule: 'Retirar folhas baixas amareladas e desbrotar excessos.',
+        companions: '🚫 Sozinho no vaso suspenso (mais leve contra o vento).',
+        avoid: '🚫 Longe de Erva-doce; recolher tomatinhos verdes caídos.',
+        tip: 'Variedade pendente (Tumbling Tom) + farinha de casca de ovo a cada 30 dias.'
+      },
+      {
+        id: 'pimentao', category: 'hortalica', emoji: '🫑', name: 'Pimentão (Vermelho & Amarelo)',
+        zone: 'chao', zoneLabel: 'Zona 4 — Sol pleno protegido',
+        light: 'sol', lightLabel: 'Sol pleno (6h+)',
+        pot: 'Vaso 25–30L por pé + Estaca bambu', water: 'Regular',
+        pet: 'warn', petLabel: '🟡 Folhas/caules irritam cães',
+        pruneMonths: [9,10,11,12,1,2], pruneRule: 'Remover brotos abaixo da primeira forquilha.',
+        companions: '✅ Alface ou Salsinha na base do vaso.',
+        avoid: '🚫 Longe de Erva-doce.',
+        tip: 'Tutorar contra o vento sul para os frutos pesados não quebrarem os galhos.'
+      },
+      {
+        id: 'quiabo', category: 'hortalica', emoji: '🫛', name: 'Quiabo',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (acesso livre)',
+        light: 'sol', lightLabel: 'Sol pleno forte (6h+)',
+        pot: 'Vaso fundo 30–40L', water: 'Regular',
+        pet: 'safe', petLabel: '🟢 Pet-Safe',
+        pruneMonths: [11,12,1,2,3], pruneRule: 'Colher vagens jovens (7–10 cm) a cada 2 dias para estimular produção.',
+        companions: '✅ Alface e Calêndula na base.',
+        avoid: '🚫 Não apertar 2 pés no mesmo vaso.',
+        tip: 'Explode de produzir de setembro a março em Floripa.'
+      },
+      {
+        id: 'alface', category: 'hortalica', emoji: '🥬', name: 'Alface (Crespa / Lisa)',
+        zone: 'parede', zoneLabel: 'Zona 1 (Parede) ou base do Quiabo/Pimentão',
+        light: 'meia-sombra', lightLabel: 'Meia-sombra clara (3–4h)',
+        pot: 'Jardineira 10–15L ou borda de vaso grande', water: 'Alta (solo fresquinho)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Colher folhas externas e replantar 2 mudas a cada 3 semanas.',
+        companions: '✅ Salsinha, Quiabo ou Pimentão.',
+        avoid: '🚫 Longe de Alecrim/Tomilho (secos) e Hortelã.',
+        tip: 'Na sombra filtrada fica crocante mesmo no verão quente da Ilha.'
+      },
+
+      // --- FRUTÍFERAS EM CASA (AGUARDANDO TRANSPLANTE) ---
+      {
+        id: 'mirtilo', category: 'frutifera', emoji: '🫐', name: 'Mirtilo (~1m · Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (Vaso 45–60L · Solo Ácido)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso grande 45–60L (polietileno rotomoldado)', water: 'Regular (úmido sem encharcar)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [7,8], pruneRule: 'PODA PRINCIPAL EM JULHO/AGOSTO (fim do inverno): retirar galhos secos/cruzados e selar cortes com canela em pó.',
+        companions: '🚫 Vaso exclusivo para controlar acidez do solo (pH 4,5–5,2).',
+        avoid: '🚫 NUNCA usar terra comum de quintal, calcário ou torta de mamona.',
+        tip: 'Transplante prioritário: 60% Turfa de Sphagnum/Carolina Soil + 30% Casca de Pínus moída + 10% Perlita. Húmus apenas bem moderado; usar Forth Frutas ou Bokashi pet-safe.'
+      },
+      {
+        id: 'amora', category: 'frutifera', emoji: '🍇', name: 'Pé de Amora (~1m · Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (Vaso 50–70L ou direto no chão)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso 50–70L com argila+bidim OU chão do quintal', water: 'Regular (boa drenagem)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [7,8], pruneRule: 'PODA PRINCIPAL EM JULHO/AGOSTO (fim do inverno): reduz porte e multiplica frutos na primavera! Selar cortes grossos com canela em pó.',
+        companions: '🚫 Vaso exclusivo ou solo livre.',
+        avoid: '🚫 Evitar cães comerem amoras verdes caídas em excesso; zero torta de mamona.',
+        tip: 'Super rústica em Floripa! Transplante no fim da tarde com terra vegetal + húmus de minhoca + Forth Frutas.'
+      },
+
+      // --- ZONA 5 INDOOR: 15 FLORES FÁCEIS PARA VASOS (100% PET-SAFE) ---
+      {
+        id: 'orquidea-phalaenopsis', category: 'flor-indoor', emoji: '🌸', name: 'Orquídea Phalaenopsis',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Mesa / Aparador iluminado)',
+        light: 'indoor', lightLabel: 'Luz indireta forte (sem sol direto)',
+        pot: 'Pote 12/15 + cachepô cerâmica fosca/cimento', water: '1x/semana (quando raízes ficarem prateadas)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Cortar haste floral seca acima do 3º nó ou na base com canela em pó.',
+        companions: '✅ Fica linda em trio de cachepôs neutros.',
+        avoid: '🚫 Nunca deixar água acumulada no cachepô.',
+        tip: 'Campeã de praticidade em Floripa: ama a umidade natural do ar e a florada dura meses.'
+      },
+      {
+        id: 'orquidea-oncidium', category: 'flor-indoor', emoji: '🌼', name: 'Orquídea Oncidium (Chuva-de-Ouro)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Perto de janela bem clara)',
+        light: 'indoor', lightLabel: 'Luz indireta bem forte / solzinho inicial',
+        pot: 'Vaso bem drenado com casca de pinus/carvão', water: '1–2x/semana (deixar secar leve)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11], pruneRule: 'Cortar apenas hastes totalmente secas após florada.',
+        companions: '✅ Combina com Phalaenopsis na janela iluminada.',
+        avoid: '🚫 Não encharcar os pseudobulbos.',
+        tip: 'Cachos amarelos alegres, resistente e super fácil de adaptar ao clima úmido da Ilha.'
+      },
+      {
+        id: 'orquidea-dendrobium', category: 'flor-indoor', emoji: '🌺', name: 'Orquídea Dendrobium',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Janela iluminada)',
+        light: 'indoor', lightLabel: 'Muita claridade (tolera sol fraco da manhã)',
+        pot: 'Vaso pequeno/médio com casca de pinus', water: '1–2x/semana no calor; menos no inverno',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11], pruneRule: 'Não cortar canas verdes antigas (elas armazenam energia para flores).',
+        companions: '✅ Ótima para compor cantinho iluminado.',
+        avoid: '🚫 Evitar adubo forte no inverno (precisa de leve descanso para florir).',
+        tip: 'Rústica e muito fácil de reflorir em casa clara.'
+      },
+      {
+        id: 'violeta-africana', category: 'flor-indoor', emoji: '💜', name: 'Violeta-Africana (Saintpaulia)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Mesa / Aparador)',
+        light: 'indoor', lightLabel: 'Claridade indireta constante',
+        pot: 'Vaso compacto / autoirrigável pequeno', water: 'Por baixo (sem molhar folhas)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Beliscar flores murchas e folhas externas velhas o ano todo.',
+        companions: '✅ Linda em duplas/trios sobre bandejas.',
+        avoid: '🚫 Nunca molhar as folhas aveludadas (mancha fácil).',
+        tip: 'Floresce quase o ano inteiro com boa claridade; super barata (R$ 8–18 na Cobasi/floriculturas).'
+      },
+      {
+        id: 'gloxinia', category: 'flor-indoor', emoji: '🌷', name: 'Gloxínia (Sinningia speciosa)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Aparador iluminado)',
+        light: 'indoor', lightLabel: 'Luz indireta forte',
+        pot: 'Vaso 12–15 cm bem drenado', water: 'Na terra/pratinho sem molhar folhas',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [4,5], pruneRule: 'Limpeza de flores secas; entra em repouso curto no outono/inverno.',
+        companions: '✅ Mesma rotina da Violeta-Africana.',
+        avoid: '🚫 Sem vento sul direto nem água nas pétalas.',
+        tip: 'Flores aveludadas em tons intensos (roxo, vinho, rosa) que dão ponto de cor instantâneo.'
+      },
+      {
+        id: 'primula-do-cabo', category: 'flor-indoor', emoji: '🪻', name: 'Prímula-do-Cabo (Streptocarpus)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Janela / Estante clara)',
+        light: 'indoor', lightLabel: 'Luz indireta brilhante',
+        pot: 'Vaso raso/médio com Carolina Soil + perlita', water: 'Moderada (solo leve, sem encharcar)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Remover hastes florais gastas para manter florada contínua.',
+        companions: '✅ Parente da violeta, ama exatamente a mesma luz.',
+        avoid: '🚫 Evitar sol quente da tarde.',
+        tip: 'Florada super prolongada em ambientes bem iluminados.'
+      },
+      {
+        id: 'bromelia-guzmania', category: 'flor-indoor', emoji: '🔥', name: 'Bromélia Guzmania',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Sala / Aparador)',
+        light: 'indoor', lightLabel: 'Luz indireta forte',
+        pot: 'Pote 14 + cachepô neutro pesado', water: 'Substrato leve; borrifar/trocar água semanalmente',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11], pruneRule: 'Quando a flor secar, preservar os brotos laterais (filhotes).',
+        companions: '✅ Visual tropical imediato ao lado de folhagens.',
+        avoid: '🚫 Em Floripa, renovar/escorrer água do copinho toda semana para evitar mosquito.',
+        tip: 'Cor vibrante (vermelho/laranja/amarelo) que dura meses com quase zero manutenção.'
+      },
+      {
+        id: 'bromelia-vriesea', category: 'flor-indoor', emoji: '🧡', name: 'Bromélia Vriesea',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Sala / Hall iluminado)',
+        light: 'indoor', lightLabel: 'Luz indireta média a forte',
+        pot: 'Pote 14–16 + cachepô cimento/cerâmica', water: 'Baixa a moderada (dica anti-mosquito igual Guzmania)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11], pruneRule: 'Cortar bráctea só depois que secar totalmente; cultivar brotos.',
+        companions: '✅ Combina muito com cimento queimado e tijolo à vista.',
+        avoid: '🚫 Sem água parada velha no copinho.',
+        tip: 'Visual arquitetônico e praticamente indestrutível dentro de casa.'
+      },
+      {
+        id: 'calathea-acafrao', category: 'flor-indoor', emoji: '🧡', name: 'Calathea-Açafrão (Goeppertia crocata)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Sala bem clara sem sol direto)',
+        light: 'indoor', lightLabel: 'Luz indireta filtrada',
+        pot: 'Vaso médio / autoirrigável com substrato aerado', water: 'Regular (solo sempre levemente úmido)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Remover folhas externas secas e hastes florais velhas.',
+        companions: '✅ Ama a umidade natural de Floripa junto a samambaias/peperômias.',
+        avoid: '🚫 Evitar sol direto (queima folhas) e ar-condicionado direto.',
+        tip: 'Folhagem verde-escura elegante com flores laranja-vivo super diferenciadas.'
+      },
+      {
+        id: 'gerbera', category: 'flor-indoor', emoji: '🌻', name: 'Gérbera de Vaso',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Perto de janela c/ sol da manhã)',
+        light: 'indoor', lightLabel: 'Muita luz + solzinho suave da manhã',
+        pot: 'Pote 14–17 com drenagem excelente', water: 'Na terra sem molhar o miolo',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Torcer e puxar hastes murchas na base para estimular novas flores.',
+        companions: '✅ Traz cor viva imediata para mesas perto de janela.',
+        avoid: '🚫 Nunca molhar a coroa central das folhas (evita podridão).',
+        tip: 'Fácil de achar (R$ 10–22 na Cobasi, Leroy e floriculturas).'
+      },
+      {
+        id: 'beijo-turco', category: 'flor-indoor', emoji: '🌸', name: 'Beijo-Turco / Impatiens',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Janela clara / Varanda coberta)',
+        light: 'indoor', lightLabel: 'Meia-sombra bem iluminada',
+        pot: 'Cuia ou vaso médio autoirrigável', water: 'Regular (avisa murchando se faltar)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Beliscar pontas longas para manter copa bem cheia de flores.',
+        companions: '✅ Enche de cor com investimento baixo.',
+        avoid: '🚫 Sem sol forte da tarde.',
+        tip: 'Uma das flores mais generosas em casa clara e úmida.'
+      },
+      {
+        id: 'flor-de-maio', category: 'flor-indoor', emoji: '🌺', name: 'Flor-de-Maio (Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Suporte claro)',
+        light: 'indoor', lightLabel: 'Luz indireta forte',
+        pot: 'Pote 11 ou cuia pendente bem drenada', water: 'Moderada (deixar quase secar)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [8,9], pruneRule: 'Após a florada de outono/inverno, girar 1–2 segmentos das pontas para ramificar.',
+        companions: '✅ Excelente com outras pendentes pet-safe.',
+        avoid: '🚫 Não encharcar (é um cacto de floresta sem espinhos!).',
+        tip: 'Dá show no outono/inverno de Floripa quando outras plantas descansam.'
+      },
+      {
+        id: 'flor-de-cera', category: 'flor-indoor', emoji: '⭐', name: 'Flor-de-Cera (Hoya carnosa · Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira alta / Suporte claro)',
+        light: 'indoor', lightLabel: 'Muita claridade indireta',
+        pot: 'Cuia ou vaso compacto (adora raiz justa)', water: 'Baixa (só quando substrato secar)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10], pruneRule: 'NUNCA corte os cabinhos curtos (pedúnculos) das flores — ela refloresce exatamente neles!',
+        companions: '✅ Linda pendente ou guiada em arco.',
+        avoid: '🚫 Trocar para vaso grande demais atrasa a floração.',
+        tip: 'Cachos de flores estreladas parecendo porcelana com perfume suave à noite.'
+      },
+      {
+        id: 'planta-batom', category: 'flor-indoor', emoji: '💄', name: 'Planta-Batom (Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Gancho Inox 304)',
+        light: 'indoor', lightLabel: 'Luz filtrada forte',
+        pot: 'Cuia pendente com Carolina Soil + perlita', water: '2x/sem no calor; 1x/sem no inverno',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,3], pruneRule: 'Podar ramos muito compridos após a florada para estimular cascata cheia.',
+        companions: '✅ Ama a umidade natural da Ilha.',
+        avoid: '🚫 Evitar substrato pesado/encharcado.',
+        tip: 'Cascata verde exuberante com flores vermelhas tubulares.'
+      },
+      {
+        id: 'planta-peixinho', category: 'flor-indoor', emoji: '🐠', name: 'Planta-Peixinho (Nematanthus · Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Vaso suspenso)',
+        light: 'indoor', lightLabel: 'Claridade indireta forte',
+        pot: 'Cuia pendente bem aerada', water: 'Moderada (solo leve)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,3], pruneRule: 'Poda leve nas pontas na primavera/fim de verão.',
+        companions: '✅ Mesma família e cuidados da Planta-Batom (alternativa: Epíscia).',
+        avoid: '🚫 Não expor ao sol direto forte.',
+        tip: 'Folhas brilhantes e florzinhas laranja super charmosas.'
+      },
+
+      // --- ZONA 5 INDOOR: PENDENTES (6 PET-SAFE + JIBOIA COM ALERTA) + MICROVERDES ---
+      {
+        id: 'peperomia-scandens', category: 'pendente-indoor', emoji: '🌿', name: 'Peperômia-Scandens (Gêmea Segura da Jiboia)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Estante)',
+        light: 'indoor', lightLabel: 'Luz indireta média a forte',
+        pot: 'Vaso médio / cuia leve com boa drenagem', water: 'Moderada (deixar secar topo)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Beliscar pontas para ficar bem volumosa; fácil de fazer mudas.',
+        companions: '✅ Substituta perfeita da Jiboia sem nenhum risco aos cães!',
+        avoid: '🚫 Não encharcar (folhas carnudas guardam água).',
+        tip: 'Visual quase idêntico ao da jiboia (verde ou variegata) com zero toxicidade.'
+      },
+      {
+        id: 'clorofito', category: 'pendente-indoor', emoji: '🌱', name: 'Clorofito / Gravatinha (Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Suporte)',
+        light: 'indoor', lightLabel: 'Luz indireta clara',
+        pot: 'Cuia média bem drenada', water: 'Moderada',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Aparar pontas secas e aproveitar mudinhas pendentes.',
+        companions: '✅ Muito resistente e purificadora.',
+        avoid: '🚫 Sol forte queima as pontas.',
+        tip: 'Cascata super fácil para iniciantes.'
+      },
+      {
+        id: 'samambaia-americana', category: 'pendente-indoor', emoji: '🌿', name: 'Samambaia-Americana (Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Sala clara / Varanda coberta)',
+        light: 'indoor', lightLabel: 'Luz indireta sem sol direto',
+        pot: 'Cuia grande ou vaso autoirrigável', water: 'Regular (ama umidade)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [8,9,10], pruneRule: 'Cortar frondes secas na base no fim do inverno/primavera.',
+        companions: '✅ Faz dupla linda com bromélias e calatheas.',
+        avoid: '🚫 Proteger de vento sul forte.',
+        tip: 'Em Floripa fica exuberante quase sem esforço.'
+      },
+      {
+        id: 'ripsalis', category: 'pendente-indoor', emoji: '🌵', name: 'Ripsális (Cacto-Macarrão · Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Gancho)',
+        light: 'indoor', lightLabel: 'Luz indireta clara',
+        pot: 'Cuia ou cachepô pendente', water: 'Baixa (1x/semana)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10], pruneRule: 'Poda só se quiser controlar o comprimento da cascata.',
+        companions: '✅ Visual super moderno em cimento queimado.',
+        avoid: '🚫 Sem espinhos e sem encharcamento.',
+        tip: 'Textura leve e contemporânea com pouquíssima manutenção.'
+      },
+      {
+        id: 'colar-de-coracoes', category: 'pendente-indoor', emoji: '💚', name: 'Colar-de-Corações (Ceropegia woodii)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira alta clara)',
+        light: 'indoor', lightLabel: 'Muita luz indireta / sol suave',
+        pot: 'Vaso raso bem drenado', water: 'Baixa (secar bem entre regas)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,3], pruneRule: 'Aparar pontas longas para multiplicar.',
+        companions: '✅ Delicado e leve para prateleiras.',
+        avoid: '🚫 Excesso de água apodrece os tubérculos.',
+        tip: 'Fios delicados em formato de coração, 100% pet-safe.'
+      },
+      {
+        id: 'brilhantina', category: 'pendente-indoor', emoji: '🍀', name: 'Brilhantina (Pilea depressa · Pendente)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Vaso médio)',
+        light: 'indoor', lightLabel: 'Luz indireta clara',
+        pot: 'Cuia/vaso leve com Carolina Soil', water: 'Moderada (solo levemente úmido)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Poda leve nas pontas mantém efeito "tapete fofo".',
+        companions: '✅ Preenche rápido e adora clima úmido.',
+        avoid: '🚫 Não deixar secar completamente por muitos dias.',
+        tip: 'Faz uma cascata verde-clara super cheia e segura.'
+      },
+      {
+        id: 'jiboia', category: 'pendente-indoor', emoji: '⚠️', name: 'Jiboia (Epipremnum aureum · ALERTA)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — SOMENTE suporte alto > 1,80m',
+        light: 'indoor', lightLabel: 'Luz indireta (adapta-se muito bem)',
+        pot: 'Suporte alto > 1,80m longe dos cães', water: 'Moderada (deixar secar topo)',
+        pet: 'danger', petLabel: '🔴 Tóxica (Oxalato — >1,80m + limpar folhas)',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Podar ramos antes de alcançarem o chão e recolher TODA folha amarela.',
+        companions: '💡 Alternativa 100% segura igualzinha: Peperômia-Scandens.',
+        avoid: '🚫 Cristais de oxalato de cálcio causam irritação oral e vômito em cães se mastigarem folha caída.',
+        tip: 'Só mantenha se ficar acima de 1,80m com recolhimento rigoroso de folhas secas; caso prefira zero preocupação, vá de Peperômia-Scandens.'
+      },
+      {
+        id: 'microverdes', category: 'tempero', emoji: '🥗', name: 'Microverdes de Bancada (Rúcula/Rabanete/Girassol)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Bancada iluminada da cozinha',
+        light: 'indoor', lightLabel: 'Claridade de janela (3–4h luz indireta)',
+        pot: 'Bandeja rasa / vaso autoirrigável pequeno', water: 'Borrifador diário leve',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Colheita com tesoura limpa em 7 a 10 dias!',
+        companions: '✅ Ocupa quase nada de espaço na cozinha.',
+        avoid: '🚫 Não encharcar para evitar mofo branco na umidade de Floripa.',
+        tip: 'Jeito mais rápido de ter verde fresco dentro de casa o ano inteiro.'
       }
     ];
 
     const SHOPPING = [
       {
-        group: '🪴 Vasos & Suportes (Aproveitando Consórcios)',
+        group: '🪴 Vasos Externos — Horta + 5 Plantas Extras (Lojas Físicas Floripa / Ceramistas)',
         items: [
-          { id: 'v-parede', title: '1x Vaso Meia-Lua 4–5L (Hortelã) + 1x Jardineira 10–15L (Salsinha + Alface)', desc: 'Economiza espaço na parede sob o limoeiro — Leroy Merlin / Cassol', min: 45, max: 75 },
-          { id: 'v-alhoporo', title: '1x Jardineira Funda (~15–20L, 25–30cm alt.) + Mão Francesa Inox 304', desc: 'Cebolinha + Alho-poró juntos e altos (1,70m+) fora do alcance dos cães', min: 70, max: 115 },
-          { id: 'v-suspenso-tomate', title: '2x Vasos Cuia / Suspensos 10–15L + Correntes e Suporte Inox 304 (Tomate-cereja)', desc: 'Cuia Nutriplan ou polietileno leve + corrente/mão francesa Inox 304 (aguenta 20–30 kg) — Leroy / Cassol / ML', min: 75, max: 130 },
-          { id: 'v-medios', title: '1x Vaso Médio 15–20L (Alecrim + Tomilho juntos!)', desc: 'Polietileno ou barro com drenagem extra — Leroy Merlin / Garden Centers', min: 25, max: 50 },
-          { id: 'v-grandes', title: '4x Vasos Cultivo 35L–40L (Gengibre, Erva-doce, Louro, Capim-cidreira)', desc: 'Linha cultivo/pote preto ou terracota (R$ 30–50/un) — Agropecuárias / Leroy', min: 120, max: 200 },
-          { id: 'v-hortalicas', title: '3x Vasos Cultivo 30L–40L (Pimentão Verm., Pimentão Amar., Quiabo)', desc: 'Cada um leva Alface na borda! Se quiser linha decorativa Nutriplan, sobe ~R$ 80/un', min: 90, max: 150 }
+          { id: 'v-parede', title: '1x Vaso Meia-Lua 4–5L (Hortelã) + 1x Jardineira 10–15L (Salsinha + Alface)', desc: 'Cassol Centerlar (Campeche/SC-401) ou Leroy Merlin São José', min: 45, max: 75 },
+          { id: 'v-alhoporo', title: '1x Jardineira Funda (~15–20L) + Mão Francesa Inox 304 (Cebolinha + Alho-poró)', desc: 'Altura 1,75m fora dos cães — Cassol / Leroy', min: 70, max: 115 },
+          { id: 'v-extras-3', title: '3x Vasos/Jardineiras 7–15L c/ prato largo (7 Ervas + Pimenteira + Calêndula)', desc: 'Nutriplan com prato acoplado (ou 1–2 peças de ceramista no Sul da Ilha/Lagoa) — Primavera Garden / Cassol', min: 75, max: 145 },
+          { id: 'v-citronela', title: '1x Vaso Fundo Exclusivo 25–30L (Citronela perto da varanda)', desc: 'Polietileno Nutriplan/Vasart elevado — Primavera Garden / Verde e Cia / Junkes', min: 55, max: 120 },
+          { id: 'v-suspenso-tomate', title: '2x Cuias Suspensas 10–15L + Correntes e Suporte Inox 304 (Tomate-cereja)', desc: 'Polietileno leve + Inox 304 — Leroy / Cassol', min: 75, max: 130 },
+          { id: 'v-medios', title: '1x Vaso Médio 20–25L (Alecrim + Tomilho + Calêndula juntos)', desc: 'Polietileno colorido ou cerâmica esmaltada — Primavera / Verde e Cia / Ceramistas', min: 45, max: 110 },
+          { id: 'v-grandes', title: '7x Vasos Cultivo 30–40L (Gengibre, Erva-doce, Louro, Capim-cidreira, 2x Pimentão, Quiabo)', desc: 'Maior custo-benefício em lote no Junkes Garden Center (São José) ou Leroy', min: 210, max: 350 }
         ]
       },
       {
-        group: '🎋 Tutoramento, Fixação Inox 304 & Proteção Pet',
+        group: '🫐🍇 Kit Transplante — Mirtilo (~1m) & Pé de Amora (~1m)',
         items: [
-          { id: 'f-inox', title: 'Kit Ganchos/Escápulas Inox 304 (Ciser ou Belenus) + Buchas Fischer DuoPower', desc: 'Anti-maresia + espaçadores de borracha p/ afastar vasos da parede', min: 45, max: 75 },
-          { id: 'f-tutores', title: 'Estacas de Bambu / Fibra (4 un. de 1,2m) + Fitilho macio', desc: 'Contra o vento sul para os Pimentões e apoio do Quiabo — Primavera Garden / Agropecuária', min: 20, max: 35 },
-          { id: 'f-cercado', title: 'Tela plástica ou Cercadinho Modular Pet (opcional p/ Pimentão/Louro/Capim)', desc: 'O Tomate-cereja já vai suspenso! Isola os vasos do chão que irritam cães — Cobasi / Leroy / ML', min: 70, max: 140 }
+          { id: 'f-vaso-mirtilo', title: '1x Vaso Rotomoldado 45–60L (Mirtilo em solo ácido)', desc: 'Polietileno leve e resistente à maresia — Leroy Merlin / Cassol / Junkes', min: 150, max: 280 },
+          { id: 'f-vaso-amora', title: '1x Vaso Rotomoldado 50–70L (Amora — pular se for plantar direto no chão)', desc: 'Leroy Merlin / Verde e Cia / Junkes Garden Center', min: 170, max: 340 },
+          { id: 'f-solo-acido', title: 'Turfa de Sphagnum (10–20L) + Casca de Pínus Moída (5–10L) + Perlita (Mirtilo)', desc: 'Mistura ácida obrigatória pH 4,5–5,2 — Viveiros SC-401 / Junkes / Cobasi', min: 65, max: 120 },
+          { id: 'f-forth-frutas', title: '1x Forth Frutas (400g) — adubação pet-safe p/ Mirtilo e Amora', desc: 'Cobasi SC-401 / Primavera Garden / Leroy Merlin', min: 25, max: 45 }
         ]
       },
       {
-        group: '🌱 Substrato, Drenagem & Adubo Pet-Safe',
+        group: '🏡 Kit Cultivo Indoor (Flores Fáceis + Pendentes Pet-Safe)',
         items: [
-          { id: 's-carolina', title: '2x Sacos Substrato Carolina Soil (45L cada = 90L)', desc: 'Base leve e aerada para todos os vasos grandes — Agropecuárias / ML (~R$ 60–80/un)', min: 120, max: 165 },
-          { id: 's-humus', title: '2x Sacos Húmus de Minhoca (15–20kg cada)', desc: 'Adubação 100% segura para cães — Primavera Garden / Viveiros Campeche', min: 50, max: 90 },
-          { id: 's-bokashi', title: '1x Forth Bokashi (500g ou 1kg) — SEM torta de mamona', desc: 'Manutenção quinzenal/mensal pet-safe para frutíferas e ervas — Cobasi / Leroy', min: 35, max: 55 },
-          { id: 's-drenagem', title: 'Argila Expandida (3–4 pacotes) + Manta Bidim (4 m²) + Perlita/Areia grossa', desc: 'Drenagem obrigatória para chuva/umidade de Floripa', min: 65, max: 115 }
+          { id: 'in-cachepos', title: 'Cachepôs neutros (cerâmica fosca off-white / cimento queimado) + Vasos Autoirrigáveis', desc: 'Raiz / Nutriplan Autoirrigável (Cobasi / Cassol) + ceramistas Sul da Ilha / Lagoa', min: 120, max: 280 },
+          { id: 'in-flores', title: 'Primeiras Flores Pet-Safe (ex: Phalaenopsis, Bromélia Guzmania, Flor-de-Maio, Violeta, Flor-de-Cera)', desc: 'Cobasi SC-401 / Leroy Merlin / Primavera Garden / Viveiros locais', min: 110, max: 240 },
+          { id: 'in-pendentes', title: 'Pendentes Pet-Safe (Peperômia-Scandens, Clorofito, Samambaia-Americana, Ripsális)', desc: 'Primavera Garden / Ge Botelho (Campeche) / Ilha das Flores (Rio Tavares)', min: 80, max: 180 },
+          { id: 'in-forth-flores', title: '1x Forth Flores ou Forth Orquídeas (100% Pet-Safe)', desc: 'Cobasi SC-401 / Leroy Merlin São José', min: 22, max: 35 }
         ]
       },
       {
-        group: '🌿 Mudas (10 Temperos + 4 Hortaliças)',
+        group: '🌱 Substrato Geral, Drenagem, Inox 304 & Adubos Pet-Safe',
         items: [
-          { id: 'm-mudas', title: '10 Mudas de Temperos (Alecrim, Tomilho, Louro, Gengibre*, Erva-doce, Hortelã, Capim-cidreira, Salsinha, Cebolinha, Alho-poró)', desc: 'Primavera Garden / Verde e Cia (SC-401) ou Viveiros do Campeche', min: 55, max: 95 },
-          { id: 'm-hortalicas', title: 'Mudas de Tomate-cereja Pendente (ex.: Tumbling Tom), Pimentão Vermelho, Pimentão Amarelo, Quiabo e 6–8 mudas de Alface', desc: 'Junkes Garden Center (São José) / Viveiros Campeche (~R$ 1–4 por muda)', min: 20, max: 45 }
+          { id: 's-carolina', title: '2x Sacos Substrato Carolina Soil (45L cada = 90L)', desc: 'Base leve anti-fungo — Junkes / Primavera Garden / agropecuárias locais', min: 130, max: 180 },
+          { id: 's-humus', title: '2x Sacos Húmus de Minhoca + 1x Forth Bokashi (SEM torta de mamona)', desc: 'Primavera Garden / Junkes / Cobasi SC-401', min: 85, max: 145 },
+          { id: 's-drenagem', title: 'Argila Expandida (4 pct) + Manta Bidim (5 m²) + Perlita/Areia grossa', desc: 'Drenagem anti-encharcamento para chuvas de Floripa — Junkes / Leroy / Cassol', min: 75, max: 130 },
+          { id: 'f-inox', title: 'Kit Ganchos/Escápulas Inox 304 (Ciser/Belenus) + Buchas Fischer DuoPower + Estacas Bambu', desc: 'Anti-maresia + espaçadores anti-mofo + suporte 7 Ervas — Leroy / Cassol', min: 95, max: 165 }
+        ]
+      },
+      {
+        group: '🌿 Mudas Externas (Temperos + Hortaliças + 5 Plantas Extras)',
+        items: [
+          { id: 'm-mudas', title: 'Mudas de Temperos + 7 Ervas + Calêndula + Pimenteira + Citronela + Hortaliças', desc: 'Primavera Garden / Verde e Cia (SC-401) / Junkes (São José) / Ilha das Flores (Rio Tavares)', min: 110, max: 210 }
         ]
       }
     ];
 
-    const STORAGE_KEY = 'horta_floripa_checked_v1';
-    let checkedState = {};
-    try {
-      checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    } catch (e) {
-      checkedState = {};
+    const DEFAULT_SUPPLIES = [
+      { id: 'sup-carolina', name: 'Substrato leve (Carolina Soil / Biomix)', note: 'Base aerada anti-fungo', status: 'low' },
+      { id: 'sup-turfa', name: 'Turfa de Sphagnum (solo ácido Mirtilo)', note: 'Manter pH 4,5–5,2', status: 'low' },
+      { id: 'sup-pinus', name: 'Casca de Pínus moída', note: 'Cobertura e acidez do Mirtilo', status: 'low' },
+      { id: 'sup-argila', name: 'Argila expandida + Manta Bidim', note: 'Drenagem contra chuvas de Floripa', status: 'low' },
+      { id: 'sup-perlita', name: 'Perlita expandida / Areia grossa', note: 'Aeração para Alecrim, Tomilho e Indoor', status: 'low' },
+      { id: 'sup-humus', name: 'Húmus de Minhoca (100% Pet-Safe)', note: 'Adubação base (zero mamona)', status: 'low' },
+      { id: 'sup-bokashi', name: 'Forth Bokashi / Forth Frutas / Forth Flores', note: 'Manutenção quinzenal/mensal pet-safe', status: 'low' },
+      { id: 'sup-canela', name: 'Canela em pó (cicatrizante de poda)', note: 'Selar cortes grossos (100% pet-safe)', status: 'ok' },
+      { id: 'sup-neem', name: 'Óleo de Neem / Sabão de Potássio', note: 'SOS Planta contra pulgão e cochonilha', status: 'low' }
+    ];
+
+    const DEFAULT_DIARY = [
+      { date: '12/12/2026', plantId: 'mirtilo', plantName: '🫐 Mirtilo (~1m · Em Casa)', action: '🪴 Transplante planejado', note: 'Muda com ~1m aguardando transplante para vaso 45–60L com solo ácido (60% Turfa/Carolina + 30% Casca de Pínus + 10% Perlita).' },
+      { date: '12/12/2026', plantId: 'amora', plantName: '🍇 Pé de Amora (~1m · Em Casa)', action: '🪴 Transplante planejado', note: 'Muda com ~1m aguardando transplante para vaso 50–70L (com drenagem) ou direto no chão do quintal.' }
+    ];
+
+    const STORAGE_SHOPPING = 'horta_floripa_checked_v2';
+    const STORAGE_CARE = 'horta_floripa_care_v1';
+    const STORAGE_DIARY = 'horta_floripa_diary_v1';
+    const STORAGE_SUPPLIES = 'horta_floripa_supplies_v1';
+
+    /** Carrega um objeto JSON do localStorage com fallback seguro. */
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
     }
 
-    function saveState() {
+    /** Salva um objeto JSON no localStorage de forma silenciosa. */
+    function saveJSON(key, value) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+        localStorage.setItem(key, JSON.stringify(value));
       } catch (e) {}
     }
 
-    // Navigation
+    let checkedState = loadJSON(STORAGE_SHOPPING, {});
+    let careState = loadJSON(STORAGE_CARE, {});
+    let diaryEntries = loadJSON(STORAGE_DIARY, DEFAULT_DIARY);
+    let suppliesState = loadJSON(STORAGE_SUPPLIES, {});
+
+    /** Retorna o mês atual (1 a 12) e metadados da estação calibrada para Florianópolis. */
+    function getFloripaSeasonInfo(monthNum) {
+      const monthNames = ['', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+      const monthName = monthNames[monthNum] || 'Mês atual';
+      if ([12, 1, 2, 3].includes(monthNum)) {
+        return {
+          monthName,
+          season: 'Verão em Floripa (Calor + Chuva + Umidade)',
+          summary: 'Foco total em drenagem dos vasos, prevenir fungos/oídio (regar cedo e só na terra) e monitorar o tomate-cereja suspenso, Mirtilo e Amora que secam mais rápido em dias quentes.'
+        };
+      }
+      if ([4, 5, 6, 7, 8].includes(monthNum)) {
+        const isFruitPrune = (monthNum === 7 || monthNum === 8);
+        return {
+          monthName,
+          season: isFruitPrune ? 'Fim do Inverno em Floripa (Janela de Poda Principal!)' : 'Outono / Inverno em Floripa (Vento Sul + Dias Curtos)',
+          summary: isFruitPrune
+            ? 'Época de ouro para poda de formação/frutificação do Mirtilo e da Amora antes da brotação de primavera! Reduzir regas, pausar adubos fortes e proteger vasos do vento sul.'
+            : 'Reduza a frequência de rega (substrato seca bem mais devagar), pause adubações pesadas e proteja vasos expostos em dias de vento sul.'
+        };
+      }
+      return {
+        monthName,
+        season: 'Primavera em Floripa (Explosão de Brotação & Flores)',
+        summary: 'Hora de reforçar adubação orgânica 100% pet-safe (Húmus de Minhoca, Forth Bokashi, Forth Frutas e Forth Flores), checar o pH ácido do Mirtilo e acompanhar floração/frutificação.'
+      };
+    }
+
+    /** Calcula o selo de poda da planta para o mês atual. */
+    function getPruningBadge(plant, monthNum) {
+      if (plant.pruneMonths && plant.pruneMonths.includes(monthNum)) {
+        return { cls: 'tag-safe', label: '✂️ Poda: Época ideal' };
+      }
+      if (plant.category === 'frutifera') {
+        return { cls: 'tag-warn', label: '✂️ Poda: Só limpeza (ideal Jul/Ago)' };
+      }
+      return { cls: 'tag-neutral', label: '✂️ Poda: Só limpeza' };
+    }
+
+    // Navegação principal
     const navButtons = document.querySelectorAll('.nav-btn');
     const panels = document.querySelectorAll('.tab-panel');
 
+    /** Troca a aba principal inferior e rola suavemente para o topo. */
     function switchTab(tabId) {
       navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
       panels.forEach(p => p.classList.toggle('active', p.id === tabId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    navButtons.forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    navButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-    function switchSubTab(subId) {
-      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === subId));
-      document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === subId));
+    /** Troca sub-abas internas de um grupo específico (mapa ou cuidados). */
+    function switchSubTab(group, subId) {
+      document.querySelectorAll(`.sub-tab-btn[data-group="${group}"]`).forEach(b => b.classList.toggle('active', b.dataset.sub === subId));
+      document.querySelectorAll(`.sub-panel[data-group="${group}"]`).forEach(p => p.classList.toggle('active', p.id === subId));
     }
 
-    // Render Herbs
+    // Renderização das plantas
     let currentFilter = 'all';
 
+    /** Renderiza o catálogo filtrável de plantas com selo de poda e ações rápidas de cuidado. */
     function renderHerbs(filter = 'all', openId = null) {
       currentFilter = filter;
+      const nowMonth = new Date().getMonth() + 1;
+      const query = (document.getElementById('plant-search')?.value || '').trim().toLowerCase();
       const list = document.getElementById('herb-list');
-      const filtered = HERBS.filter(h => {
+
+      const filtered = PLANTS.filter(h => {
+        if (query && !(`${h.name} ${h.zoneLabel} ${h.tip} ${h.companions}`.toLowerCase().includes(query))) {
+          return false;
+        }
         if (filter === 'all') return true;
         if (filter === 'tempero') return h.category === 'tempero';
         if (filter === 'hortalica') return h.category === 'hortalica';
-        if (filter === 'parede') return h.zone === 'parede';
+        if (filter === 'frutifera') return h.category === 'frutifera';
+        if (filter === 'flor-indoor') return h.category === 'flor-indoor';
+        if (filter === 'pendente-indoor') return h.category === 'pendente-indoor';
         if (filter === 'sol') return h.light === 'sol';
-        if (filter === 'meia-sombra') return h.light === 'meia-sombra';
+        if (filter === 'indoor') return h.zone === 'indoor';
         if (filter === 'alerta-pet') return h.pet !== 'safe';
         return true;
       });
 
+      const catLabels = {
+        'tempero': '🌿 Tempero',
+        'hortalica': '🍅 Hortaliça',
+        'frutifera': '🫐 Frutífera',
+        'flor-indoor': '🌸 Flor Indoor',
+        'pendente-indoor': '🪴 Pendente'
+      };
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="card"><p>Nenhuma planta encontrada com esse filtro.</p></div>';
+        return;
+      }
+
       list.innerHTML = filtered.map(h => {
         const petClass = h.pet === 'safe' ? 'tag-safe' : (h.pet === 'warn' ? 'tag-warn' : 'tag-danger');
         const tipClass = h.pet === 'danger' ? 'danger' : (h.pet === 'warn' ? 'warn' : '');
-        const catBadge = h.category === 'hortalica' ? '🍅 Hortaliça' : '🌿 Tempero';
+        const pruneBadge = getPruningBadge(h, nowMonth);
         const isOpen = openId === h.id ? 'open' : '';
+        const history = careState[h.id] || {};
+        const historyParts = [];
+        if (history.pruned) historyParts.push(`✂️ Última poda: ${history.pruned}`);
+        if (history.fertilized) historyParts.push(`🌱 Última adubação: ${history.fertilized}`);
+        if (history.transplanted) historyParts.push(`🪴 Último transplante: ${history.transplanted}`);
+        const historyLine = historyParts.length
+          ? `<div class="care-history-line">${historyParts.join(' • ')}</div>`
+          : '';
+
         return `
           <article class="herb-card ${isOpen}" id="herb-${h.id}">
             <button class="herb-head" onclick="toggleHerb('${h.id}')" aria-expanded="${isOpen ? 'true' : 'false'}">
@@ -1451,7 +1972,8 @@
                 <span class="herb-name">${h.emoji} ${h.name}</span>
                 <div class="herb-meta">
                   <span class="tag ${petClass}">${h.petLabel}</span>
-                  <span class="tag tag-neutral">${catBadge}</span>
+                  <span class="tag ${h.zone === 'indoor' ? 'tag-indoor' : 'tag-neutral'}">${catLabels[h.category] || '🌿 Planta'}</span>
+                  <span class="tag ${pruneBadge.cls}">${pruneBadge.label}</span>
                 </div>
               </div>
               <span class="chevron">▾</span>
@@ -1464,18 +1986,26 @@
                 <div class="spec-box"><small>Rega</small><strong>${h.water}</strong></div>
               </div>
               <div class="companion-row">
+                <strong>✂️ Poda:</strong> ${h.pruneRule}<br>
                 <strong>🤝 Consórcio:</strong> ${h.companions}<br>
                 <span style="color:var(--muted);">${h.avoid}</span>
               </div>
               <div class="tip-box ${tipClass}">
                 <strong>💡 Dica Floripa &amp; Pet:</strong> ${h.tip}
               </div>
+              <div class="care-action-row">
+                <button class="care-mini-btn" onclick="markPlantCare('${h.id}', 'pruned', '✂️ Poda')">✂️ Já podei hoje</button>
+                <button class="care-mini-btn" onclick="markPlantCare('${h.id}', 'fertilized', '🌱 Adubação')">🌱 Já adubei hoje</button>
+                <button class="care-mini-btn" onclick="markPlantCare('${h.id}', 'transplanted', '🪴 Transplante')">🪴 Transplantei</button>
+              </div>
+              ${historyLine}
             </div>
           </article>
         `;
       }).join('');
     }
 
+    /** Alterna a abertura do acordeão de uma planta. */
     function toggleHerb(id) {
       const card = document.getElementById('herb-' + id);
       if (!card) return;
@@ -1483,7 +2013,10 @@
       card.querySelector('.herb-head').setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
+    /** Abre diretamente a ficha de uma planta na aba Plantas. */
     function openHerb(id) {
+      const searchEl = document.getElementById('plant-search');
+      if (searchEl) searchEl.value = '';
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
       renderHerbs('all', id);
       switchTab('tab-temperos');
@@ -1491,6 +2024,29 @@
         const el = document.getElementById('herb-' + id);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 150);
+    }
+
+    /** Registra rapidamente poda, adubação ou transplante na ficha da planta e no Diário. */
+    function markPlantCare(plantId, field, actionLabel) {
+      const today = new Date().toLocaleDateString('pt-BR');
+      const plant = PLANTS.find(p => p.id === plantId);
+      if (!careState[plantId]) careState[plantId] = {};
+      careState[plantId][field] = today;
+      saveJSON(STORAGE_CARE, careState);
+
+      if (plant) {
+        diaryEntries.unshift({
+          date: today,
+          plantId: plant.id,
+          plantName: `${plant.emoji} ${plant.name}`,
+          action: actionLabel,
+          note: 'Marcado pelo botão rápido da ficha.'
+        });
+        saveJSON(STORAGE_DIARY, diaryEntries);
+        renderDiary();
+      }
+      renderHerbs(currentFilter, plantId);
+      showToast(`${actionLabel} registrada em ${today}!`);
     }
 
     document.getElementById('herb-filters').addEventListener('click', e => {
@@ -1501,7 +2057,137 @@
       renderHerbs(btn.dataset.filter);
     });
 
-    // Render Shopping List
+    /** Renderiza o bloco sazonal do mês, a lista de janelas de poda e consulta o clima ao vivo de Floripa. */
+    function renderSeasonalAndWeather() {
+      const nowMonth = new Date().getMonth() + 1;
+      const info = getFloripaSeasonInfo(nowMonth);
+      document.getElementById('season-title').textContent = `🌦️ ${info.monthName} — ${info.season}`;
+      document.getElementById('season-desc').textContent = info.summary;
+
+      const idealNow = PLANTS.filter(p => p.pruneMonths.includes(nowMonth));
+      const fruitStatus = (nowMonth === 7 || nowMonth === 8)
+        ? '🟢 Época ideal agora! Faça a poda de formação/frutificação do Mirtilo e da Amora.'
+        : '🟡 Só poda de limpeza agora (galhos secos). A poda principal do Mirtilo e da Amora é em Julho/Agosto.';
+
+      document.getElementById('pruning-month-list').innerHTML = `
+        <div class="diary-entry" style="border-left-color:#186439;">
+          <strong>🫐🍇 Frutíferas (Mirtilo &amp; Pé de Amora):</strong> ${fruitStatus}
+        </div>
+        <div class="diary-entry">
+          <strong>🌿 Plantas em janela favorável em ${info.monthName} (${idealNow.length}):</strong>
+          ${idealNow.slice(0, 14).map(p => `${p.emoji} ${p.name}`).join(' · ')}${idealNow.length > 14 ? ' ...' : ''}
+        </div>
+      `;
+
+      // Consulta opcional ao Open-Meteo para Florianópolis (sem API key, com fallback silencioso)
+      const weatherBox = document.getElementById('weather-live-box');
+      if (typeof fetch !== 'function') {
+        weatherBox.textContent = '📍 Clima base: Florianópolis/SC (Subtropical úmido). Confira o teste do dedo antes de regar.';
+        return;
+      }
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=-27.5954&longitude=-48.5480&daily=precipitation_sum,wind_speed_10m_max&past_days=3&forecast_days=3&timezone=America%2FSao_Paulo')
+        .then(r => r.json())
+        .then(data => {
+          const rainArr = (data.daily && data.daily.precipitation_sum) || [];
+          const windArr = (data.daily && data.daily.wind_speed_10m_max) || [];
+          const rainSum = rainArr.reduce((acc, v) => acc + (Number(v) || 0), 0);
+          const maxWind = Math.max(0, ...windArr.map(v => Number(v) || 0));
+          const alerts = [];
+          if (rainSum >= 25) {
+            alerts.push(`🌧️ Chuva acumulada alta (${rainSum.toFixed(0)} mm na janela): pule rega externa e cheque drenagem/fungos!`);
+          } else {
+            alerts.push(`☀️ Chuva moderada/baixa (${rainSum.toFixed(0)} mm): faça o teste do dedo e regue de manhã cedo.`);
+          }
+          if (maxWind >= 35) {
+            alerts.push(`💨 Vento forte previsto (${maxWind.toFixed(0)} km/h): proteja vasos sensíveis e confira tutores de Mirtilo/Amora/Pimentão.`);
+          }
+          weatherBox.innerHTML = `<strong>📍 Radar Clima Floripa (ao vivo):</strong><br>${alerts.join('<br>')}`;
+        })
+        .catch(() => {
+          weatherBox.textContent = '📍 Modo offline: use o teste do dedo antes de regar e proteja vasos se entrar vento sul.';
+        });
+    }
+
+    /** Preenche o seletor e lista do Diário de Evolução & Transplantes. */
+    function renderDiary() {
+      const sel = document.getElementById('diary-plant');
+      if (sel && !sel.options.length) {
+        const prioritized = [
+          PLANTS.find(p => p.id === 'mirtilo'),
+          PLANTS.find(p => p.id === 'amora'),
+          ...PLANTS.filter(p => p.id !== 'mirtilo' && p.id !== 'amora')
+        ].filter(Boolean);
+        sel.innerHTML = prioritized.map(p => `<option value="${p.id}">${p.emoji} ${p.name}</option>`).join('');
+      }
+      const list = document.getElementById('diary-list');
+      list.innerHTML = diaryEntries.slice(0, 20).map(e => `
+        <div class="diary-entry">
+          <small>${e.date} • ${e.action}</small>
+          <strong>${e.plantName}</strong> — ${e.note}
+        </div>
+      `).join('');
+    }
+
+    /** Salva uma nova anotação manual no Diário de Evolução. */
+    function addDiaryEntry() {
+      const plantId = document.getElementById('diary-plant').value;
+      const action = document.getElementById('diary-action').value;
+      const noteEl = document.getElementById('diary-note');
+      const note = (noteEl.value || '').trim() || 'Registro salvo no diário.';
+      const plant = PLANTS.find(p => p.id === plantId);
+      const today = new Date().toLocaleDateString('pt-BR');
+      diaryEntries.unshift({
+        date: today,
+        plantId,
+        plantName: plant ? `${plant.emoji} ${plant.name}` : plantId,
+        action,
+        note
+      });
+      saveJSON(STORAGE_DIARY, diaryEntries);
+      noteEl.value = '';
+      renderDiary();
+      showToast('Salvo no Diário de Evolução!');
+    }
+
+    /** Renderiza a Lista Rápida de Insumos com alternância de estoque. */
+    function renderSupplies() {
+      const container = document.getElementById('supplies-list');
+      container.innerHTML = DEFAULT_SUPPLIES.map(item => {
+        const st = suppliesState[item.id] || item.status;
+        const isOk = st === 'ok';
+        return `
+          <div class="supply-row">
+            <div>
+              <strong style="font-size:13.8px;display:block;">${item.name}</strong>
+              <span style="font-size:12px;color:var(--muted);">${item.note}</span>
+            </div>
+            <button class="supply-status-btn ${isOk ? 'ok' : 'low'}" onclick="toggleSupply('${item.id}')">
+              ${isOk ? '✅ Tenho' : '🛒 Acabando'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /** Alterna um insumo entre "Tenho em casa" e "Acabando". */
+    function toggleSupply(id) {
+      const base = DEFAULT_SUPPLIES.find(s => s.id === id);
+      const current = suppliesState[id] || (base ? base.status : 'low');
+      suppliesState[id] = current === 'ok' ? 'low' : 'ok';
+      saveJSON(STORAGE_SUPPLIES, suppliesState);
+      renderSupplies();
+    }
+
+    /** Copia para a área de transferência apenas os insumos marcados como "Acabando". */
+    function copyLowSupplies() {
+      const lows = DEFAULT_SUPPLIES.filter(s => (suppliesState[s.id] || s.status) !== 'ok');
+      const text = lows.length
+        ? '🧪 *Insumos acabando p/ comprar no viveiro (Pet-Safe Floripa):*\n' + lows.map(s => `• ${s.name}`).join('\n')
+        : '✅ Todos os insumos de jardinagem estão em estoque em casa!';
+      copyText(text, 'Lista de insumos copiada!');
+    }
+
+    /** Renderiza a lista de compras interativa com barra de progresso. */
     function renderShopping() {
       const container = document.getElementById('shopping-list');
       let html = '';
@@ -1525,19 +2211,22 @@
       updateBudget();
     }
 
+    /** Marca ou desmarca um item da lista de compras. */
     function toggleCheck(id, val) {
       checkedState[id] = val;
-      saveState();
+      saveJSON(STORAGE_SHOPPING, checkedState);
       renderShopping();
     }
 
+    /** Zera os checkboxes da lista de compras. */
     function resetChecklist() {
       checkedState = {};
-      saveState();
+      saveJSON(STORAGE_SHOPPING, checkedState);
       renderShopping();
       showToast('Lista zerada!');
     }
 
+    /** Recalcula progresso e faixa restante do orçamento de compras. */
     function updateBudget() {
       let total = 0, done = 0, remMin = 0, remMax = 0;
       SHOPPING.forEach(g => g.items.forEach(i => {
@@ -1556,30 +2245,28 @@
       document.getElementById('progress-fill').style.width = `${Math.round((done / total) * 100)}%`;
     }
 
+    /** Copia um resumo pronto para WhatsApp com as 5 zonas, frutíferas, indoor e lojas locais. */
     function copySummary() {
       const text = [
-        '🌿 *Plano da Nossa Horta Completa (14 Plantas — Floripa & Pet-Safe)*',
+        '🌿 *Minha Casa — Horta, Frutíferas & Jardim Indoor (Floripa Pet-Safe)*',
         '',
-        '🤝 *O que plantar junto (economiza vasos!):*',
-        '• Alecrim + Tomilho (sol pleno, pouca água)',
-        '• Salsinha + Alface (parede meia-sombra)',
-        '• Cebolinha + Alho-poró (jardineira funda alta 1,70m+)',
-        '• Pimentão / Quiabo + Alface na base do vaso',
-        '• 🍒 Tomate-cereja Pendente: sozinho em vaso suspenso (10–15L, 1,70m+)',
-        '🚫 *Sempre sozinhas:* Hortelã (invasora) e Erva-doce (atrasa tomates/ervas)',
+        '🗺️ *5 Zonas:*',
+        '1. Parede Meia-Sombra (1,45m–1,75m): Salsinha+Alface, Hortelã (solo), Cebolinha+Alho-poró (1,75m), Vaso de 7 Ervas (1,60m+)',
+        '2. Chão Meia-Sombra: Gengibre (solo)',
+        '3. Sol Pleno Livre (100% Pet-Safe): Alecrim+Tomilho+Calêndula, Erva-doce, Quiabo+Alface, 🫐 Mirtilo (~1m solo ácido pH 4,5–5,2) e 🍇 Pé de Amora (~1m)',
+        '4. Sol Pleno Suspenso/Elevado: Tomate-cereja Suspenso, Pimenteira (pratinho largo), Citronela (vaso 25–30L perto da varanda), Pimentão, Louro e Capim-cidreira',
+        '5. Dentro de Casa (Casa muito iluminada): 15 Flores Fáceis Pet-Safe + 6 Pendentes Pet-Safe (Peperômia-Scandens no lugar da Jiboia)',
         '',
-        '🗺️ *4 Zonas:*',
-        '1. Parede sombra (limoeiro/bananeira): Salsinha+Alface, Hortelã (solo), Cebolinha+Alho-poró (alto)',
-        '2. Chão sombra (limoeiro): Gengibre',
-        '3. Sol pleno (100% Pet-Safe): Alecrim+Tomilho, Erva-doce, Quiabo+Alface',
-        '4. Sol pleno suspenso/protegido: Tomate-cereja Pendente (suspenso 1,70m+), Pimentão (vermelho e amarelo), Louro e Capim-cidreira',
-        '',
-        '🐾 *Pet-Safe:* ZERO torta de mamona (usar Húmus + Forth Bokashi + casca de ovo p/ cálcio). Tomate-cereja no alto protege os cães das folhas!',
-        '💰 *Estimativa total:* R$ 905 a R$ 1.535 (ou ~R$ 835 sem cercadinho).'
+        '🏺 *Lojas Físicas Floripa:* Primavera Garden, Verde e Cia, Cassol, Junkes, Leroy, Cobasi + ceramistas do Sul da Ilha e Lagoa.',
+        '🕙 *Avisos automáticos:* Sábado às 10h no @cuidador_casa_bot (clima Floripa, poda e adubação pet-safe — ZERO torta de mamona).'
       ].join('\n');
+      copyText(text, 'Resumo copiado para colar no WhatsApp!');
+    }
 
+    /** Helper seguro de cópia para área de transferência. */
+    function copyText(text, toastMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Resumo copiado para colar no WhatsApp!'));
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg));
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -1587,10 +2274,11 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('Resumo copiado para colar no WhatsApp!');
+        showToast(toastMsg);
       }
     }
 
+    /** Exibe feedback rápido em formato toast na base da tela. */
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1599,6 +2287,9 @@
     }
 
     renderHerbs();
+    renderSeasonalAndWeather();
+    renderDiary();
+    renderSupplies();
     renderShopping();
   </script>
 </body>

@@ -40,6 +40,11 @@ from minha_casa.core.cli_suggestions import (
 )
 from minha_casa.core.config import Settings, load_settings
 from minha_casa.core.db import MinhaCasaDB
+from minha_casa.core.garden_schedule import (
+    build_saturday_digest_keyboard,
+    build_saturday_garden_digest,
+    fetch_floripa_weather,
+)
 
 def configure_bot_logging(log_file: Path) -> None:
     """Configura logging UTF-8 em arquivo local e stdout evitando falso erro no PowerShell 5.1."""
@@ -120,6 +125,10 @@ def build_main_menu_markup() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         [
             [
+                InlineKeyboardButton("🌿 Jardim & Poda", callback_data="menu:garden"),
+                InlineKeyboardButton("🧪 Insumos", callback_data="menu:supplies"),
+            ],
+            [
                 InlineKeyboardButton("🔧 Reportar Problema", callback_data="menu:problem_help"),
                 InlineKeyboardButton("💡 Ver Sugestões Reais", callback_data="menu:suggestions"),
             ],
@@ -133,6 +142,28 @@ def build_main_menu_markup() -> InlineKeyboardMarkup:
             ],
         ]
     )
+
+
+def build_supplies_markup(supplies: List[Dict[str, Any]]) -> InlineKeyboardMarkup:
+    """Constrói teclado inline para alternar rapidamente insumos entre Tenho e Acabando."""
+    rows: List[List[InlineKeyboardButton]] = []
+    for item in supplies:
+        prefix = "✅" if item["status"] == "ok" else "🛒"
+        rows.append(
+            [
+                InlineKeyboardButton(
+                    f"{prefix} {item['name']}",
+                    callback_data=f"supply:toggle:{item['id']}",
+                )
+            ]
+        )
+    rows.append(
+        [
+            InlineKeyboardButton("🌿 Resumo Jardim", callback_data="menu:garden"),
+            InlineKeyboardButton("🏠 Menu Principal", callback_data="menu:home"),
+        ]
+    )
+    return InlineKeyboardMarkup(rows)
 
 
 def build_environments_markup(repo_root: Path) -> InlineKeyboardMarkup:
@@ -388,10 +419,11 @@ class MinhaCasaBotApp:
             f"📍 **Ambiente em foco:** `{env}`\n"
             "🐾 **Regra ativa:** 100% Pet-Safe (Cães) · Clima Florianópolis/SC\n\n"
             "Você pode:\n"
-            "- Mandar **qualquer mensagem ou foto** de um cômodo ou problema;\n"
-            "- Usar `/problema <descrição>` para pesquisar reformas e soluções reais;\n"
-            "- Usar `/pesquisar <tema>` para buscar materiais reais e preços;\n"
-            "- Usar `/sugestoes` para revisar cards agendados com materiais reais."
+            "- Mandar **qualquer mensagem ou foto** de um cômodo, planta ou problema;\n"
+            "- Usar `/jardim` para ver o resumo de sazonalidade, clima de Floripa e janelas de poda;\n"
+            "- Usar `/sos <sintoma>` (ou mandar foto) para diagnóstico **SOS Planta 100% pet-safe**;\n"
+            "- Usar `/insumos` para controlar substrato, turfa, húmus e bokashi em casa;\n"
+            "- Usar `/problema <descrição>` ou `/pesquisar <tema>` para soluções com materiais reais."
         )
         await self._reply_formatted(
             update.effective_message, text, reply_markup=build_main_menu_markup()
@@ -421,7 +453,103 @@ class MinhaCasaBotApp:
             f"- **Problemas:** {open_probs} aberto(s) | {solving_probs} em resolução\n"
             f"- **Sugestões reais:** {pending_sugs} pendente(s) | {approved_sugs} aprovada(s)\n"
             "- **Trava Pet-Safe (Cães):** ATIVA\n"
-            "- **Agendamentos:** Seg/Sex `11:00` (Materiais Reais) · Qua `13:00` (Radar) · Qua `13:35` (UX/UI)"
+            "- **Agendamentos:** Sáb `10:00` (Avisos Jardim) · Seg/Sex `11:00` (Materiais Reais) · Qua `13:00` (Radar) · Qua `13:35` (UX/UI)"
+        )
+
+    def _build_garden_digest_payload(self) -> tuple[str, InlineKeyboardMarkup]:
+        """Monta o texto e os botões inline do resumo atual do jardim calibrado para Floripa."""
+        weather = fetch_floripa_weather()
+        low_supplies = [s["name"] for s in self.db.list_garden_supplies(status="low")]
+        recent_logs = self.db.list_garden_care_logs(limit=5)
+        now = datetime.now()
+        text = build_saturday_garden_digest(
+            reference_date=now,
+            weather=weather,
+            low_supplies=low_supplies,
+            recent_care_logs=recent_logs,
+        )
+        rows = [
+            [
+                InlineKeyboardButton(btn["text"], callback_data=btn["callback_data"])
+                for btn in row
+            ]
+            for row in build_saturday_digest_keyboard(now.strftime("%Y%m%d"))
+        ]
+        return text, InlineKeyboardMarkup(rows)
+
+    def _build_supplies_payload(self) -> tuple[str, InlineKeyboardMarkup]:
+        """Monta o resumo de insumos de jardinagem e o teclado de alternância de estoque."""
+        supplies = self.db.list_garden_supplies()
+        low_count = sum(1 for s in supplies if s["status"] != "ok")
+        text = (
+            f"🧪 **Insumos de Jardinagem em Casa (Pet-Safe)**\n"
+            f"- **Acabando / Comprar:** {low_count} item(ns) · **Em estoque:** {len(supplies) - low_count}\n\n"
+            "Toque em qualquer item abaixo para alternar entre **🛒 Acabando** e **✅ Tenho**:"
+        )
+        return text, build_supplies_markup(supplies)
+
+    async def cmd_jardim(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Exibe o resumo de clima de Floripa, sazonalidade, janelas de poda e botões rápidos."""
+        chat_id = await self._guard_chat(update)
+        if chat_id is None or update.effective_message is None:
+            return
+        text, markup = self._build_garden_digest_payload()
+        await self._reply_formatted(update.effective_message, text, reply_markup=markup)
+
+    async def cmd_insumos(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Exibe a lista interativa de insumos pet-safe em casa."""
+        chat_id = await self._guard_chat(update)
+        if chat_id is None or update.effective_message is None:
+            return
+        text, markup = self._build_supplies_payload()
+        await self._reply_formatted(update.effective_message, text, reply_markup=markup)
+
+    async def cmd_sos(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Ativa o diagnóstico SOS Planta 100% pet-safe por texto ou orienta envio de foto."""
+        chat_id = await self._guard_chat(update)
+        if chat_id is None or update.effective_message is None:
+            return
+        symptom = " ".join(context.args or []).strip()
+        if not symptom:
+            await self._reply_formatted(
+                update.effective_message,
+                "📸 **SOS Planta (100% Pet-Safe)**\n"
+                "Me mande agora uma **foto da folha/galho** (com legenda se quiser) ou use:\n"
+                "`/sos folhas do mirtilo ficando amareladas`\n\n"
+                "Vou diagnosticar a causa provável no clima de Floripa e indicar apenas tratamentos seguros para os cães (como óleo de neem, sabão de potássio ou ajuste de pH/drenagem).",
+            )
+            return
+
+        env = self.db.get_active_environment(chat_id)
+        problem_id = self.db.create_problem(
+            chat_id=chat_id,
+            environment_id=env,
+            title=f"SOS Planta: {symptom[:65]}",
+            description=symptom,
+        )
+        self.db.log_garden_care(
+            plant_name=symptom[:60],
+            action_type="SOS Planta",
+            status="open",
+            notes=symptom,
+            chat_id=chat_id,
+        )
+        thread_id = getattr(update.effective_message, "message_thread_id", None)
+        self._spawn_background(
+            self._dispatch_research_task(
+                bot=context.bot,
+                chat_id=chat_id,
+                thread_id=thread_id,
+                agent_name="paisagista-jardim-floripa",
+                user_message=(
+                    f"SOS Planta #{problem_id} em Florianópolis/SC: {symptom}\n"
+                    "Diagnostique as causas mais prováveis (umidade, fungo, praga, pH do mirtilo, drenagem) "
+                    "e recomende apenas tratamentos 100% pet-safe para cães com produtos reais compráveis em Floripa."
+                ),
+                environment_id=env,
+                problem_id=problem_id,
+                conversational=True,
+            )
         )
 
     async def cmd_ambiente(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -687,6 +815,22 @@ class MinhaCasaBotApp:
                     follow_up_text=self._build_status_text(chat_id),
                     follow_up_markup=build_main_menu_markup(),
                 )
+            elif action == "garden":
+                digest_text, digest_markup = self._build_garden_digest_payload()
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text="🌿 Abrindo resumo de Jardim, Sazonalidade & Poda (Floripa).",
+                    follow_up_text=digest_text,
+                    follow_up_markup=digest_markup,
+                )
+            elif action == "supplies":
+                sup_text, sup_markup = self._build_supplies_payload()
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text="🧪 Abrindo Lista Rápida de Insumos em Casa.",
+                    follow_up_text=sup_text,
+                    follow_up_markup=sup_markup,
+                )
             elif action == "environments":
                 await confirm_and_delete_callback_message(
                     query,
@@ -885,6 +1029,54 @@ class MinhaCasaBotApp:
                 )
             return
 
+        # 6. Ações rápidas de jardinagem (aviso de sábado / poda / adubação)
+        if parts[0] == "garden" and len(parts) == 3:
+            action, slug = parts[1], parts[2]
+            if action == "done":
+                self.db.log_garden_care(
+                    plant_name=slug,
+                    action_type="Rotina / Cuidado concluído",
+                    status="done",
+                    notes="Confirmado via botão rápido no Telegram.",
+                    chat_id=chat_id,
+                )
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text=f"✅ Registrado no diário do jardim: `{slug}` marcado como **feito**!",
+                )
+            elif action == "snooze":
+                self.db.log_garden_care(
+                    plant_name=slug,
+                    action_type="Adiado 1 semana",
+                    status="snoozed",
+                    notes="Adiado para o próximo sábado às 10h.",
+                    chat_id=chat_id,
+                )
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text=f"⏰ Combinado! `{slug}` adiado — volto a lembrar no **próximo sábado às 10h**.",
+                )
+            return
+
+        # 7. Alternância de estoque de insumos
+        if parts[0] == "supply" and len(parts) == 3 and parts[1] == "toggle":
+            updated = self.db.toggle_garden_supply(int(parts[2]))
+            if updated:
+                status_label = "✅ Tenho em casa" if updated["status"] == "ok" else "🛒 Acabando"
+                sup_text, sup_markup = self._build_supplies_payload()
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text=f"🧪 **{updated['name']}** atualizado para **{status_label}**.",
+                    follow_up_text=sup_text,
+                    follow_up_markup=sup_markup,
+                )
+            else:
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text="⚠️ Insumo não encontrado.",
+                )
+            return
+
         await confirm_and_delete_callback_message(
             query,
             confirmation_text=f"ℹ️ Ação recebida ({data}).",
@@ -904,6 +1096,9 @@ def build_application(settings: Settings) -> Application:
     app = ApplicationBuilder().token(settings.bot_token).build()
     app.add_handler(CommandHandler(["start", "menu", "ajuda", "help"], controller.cmd_start))
     app.add_handler(CommandHandler("status", controller.cmd_status))
+    app.add_handler(CommandHandler(["jardim", "poda"], controller.cmd_jardim))
+    app.add_handler(CommandHandler("sos", controller.cmd_sos))
+    app.add_handler(CommandHandler("insumos", controller.cmd_insumos))
     app.add_handler(CommandHandler("ambiente", controller.cmd_ambiente))
     app.add_handler(CommandHandler("problema", controller.cmd_problema))
     app.add_handler(CommandHandler("problemas", controller.cmd_problemas))

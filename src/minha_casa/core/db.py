@@ -95,6 +95,25 @@ class MinhaCasaDB:
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS garden_care_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    chat_id INTEGER,
+                    plant_name TEXT NOT NULL,
+                    action_type TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'done',
+                    notes TEXT,
+                    created_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS garden_supplies (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    slug TEXT NOT NULL UNIQUE,
+                    name TEXT NOT NULL,
+                    note TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'low',
+                    updated_at TEXT NOT NULL
+                );
                 """
             )
 
@@ -401,6 +420,92 @@ class MinhaCasaDB:
                 (now, now, suggestion_id),
             )
 
+    def log_garden_care(
+        self,
+        plant_name: str,
+        action_type: str,
+        status: str = "done",
+        notes: str = "",
+        chat_id: Optional[int] = None,
+    ) -> int:
+        """Registra uma ação de cuidado no jardim (poda, adubação, transplante, rotina ou adiamento)."""
+        now = utc_now_iso()
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                INSERT INTO garden_care_logs (chat_id, plant_name, action_type, status, notes, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (chat_id, plant_name.strip(), action_type.strip(), status.strip(), notes.strip(), now),
+            )
+            return int(cur.lastrowid)
+
+    def list_garden_care_logs(self, limit: int = 15) -> List[Dict[str, Any]]:
+        """Lista os registros mais recentes do diário de cuidados do jardim."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM garden_care_logs ORDER BY id DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def seed_default_garden_supplies(self) -> None:
+        """Popula a lista inicial de insumos pet-safe de jardinagem caso ainda não estejam cadastrados."""
+        defaults = [
+            ("substrato-carolina", "Substrato leve (Carolina Soil / Biomix)", "Base aerada anti-fungo", "low"),
+            ("turfa-sphagnum", "Turfa de Sphagnum (Mirtilo pH 4,5-5,2)", "Manter solo ácido do Mirtilo", "low"),
+            ("casca-pinus", "Casca de Pínus moída", "Cobertura e acidez do Mirtilo", "low"),
+            ("argila-bidim", "Argila expandida + Manta Bidim", "Drenagem contra chuvas de Floripa", "low"),
+            ("humus-minhoca", "Húmus de Minhoca (Pet-Safe)", "Adubação base (zero mamona)", "low"),
+            ("bokashi-forth", "Forth Bokashi / Forth Frutas / Forth Flores", "Manutenção pet-safe", "low"),
+            ("canela-po", "Canela em pó (cicatrizante de poda)", "Selar cortes grossos", "ok"),
+            ("oleo-neem", "Óleo de Neem / Sabão de Potássio", "SOS Planta pet-safe", "low"),
+        ]
+        now = utc_now_iso()
+        with self._connect() as conn:
+            for slug, name, note, status in defaults:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO garden_supplies (slug, name, note, status, updated_at)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (slug, name, note, status, now),
+                )
+
+    def list_garden_supplies(self, status: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Lista os insumos de jardinagem cadastrados, opcionalmente filtrando por status (ok/low)."""
+        self.seed_default_garden_supplies()
+        with self._connect() as conn:
+            if status:
+                rows = conn.execute(
+                    "SELECT * FROM garden_supplies WHERE status = ? ORDER BY id ASC",
+                    (status,),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM garden_supplies ORDER BY id ASC"
+                ).fetchall()
+            return [dict(r) for r in rows]
+
+    def toggle_garden_supply(self, supply_id: int) -> Optional[Dict[str, Any]]:
+        """Alterna o status de um insumo entre 'ok' (tenho em casa) e 'low' (acabando)."""
+        now = utc_now_iso()
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM garden_supplies WHERE id = ?", (supply_id,)
+            ).fetchone()
+            if not row:
+                return None
+            new_status = "ok" if row["status"] == "low" else "low"
+            conn.execute(
+                "UPDATE garden_supplies SET status = ?, updated_at = ? WHERE id = ?",
+                (new_status, now, supply_id),
+            )
+            updated = conn.execute(
+                "SELECT * FROM garden_supplies WHERE id = ?", (supply_id,)
+            ).fetchone()
+            return dict(updated) if updated else None
+
     def export_agent_context(self) -> Dict[str, Any]:
         """Consolida problemas abertos e histórico recente de sugestões para orientar os agentes pesquisadores."""
         return {
@@ -409,4 +514,6 @@ class MinhaCasaDB:
             "approved_suggestions": self.list_suggestions(status="approved", limit=15),
             "rejected_suggestions": self.list_suggestions(status="rejected", limit=15),
             "pending_suggestions_count": len(self.list_suggestions(status="pending", limit=100)),
+            "recent_garden_care": self.list_garden_care_logs(limit=10),
+            "low_garden_supplies": [s["name"] for s in self.list_garden_supplies(status="low")],
         }

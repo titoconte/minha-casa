@@ -780,6 +780,81 @@
     }
 
     ul.clean li { margin-bottom: 6px; }
+
+    /* Quick Backyard Strip & 12-Month Calendar */
+    .quick-yard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-yard-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .quick-yard-btn span.q-ico { font-size: 20px; line-height: 1.1; }
+    .quick-yard-btn small { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .quick-yard-btn:active { transform: scale(0.97); }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .month-pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+    }
+
+    .month-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .month-pill.prune-peak:not(.active) {
+      border-color: #2e7d56;
+      color: var(--safe-fg);
+      background: var(--safe-bg);
+    }
+
+    .phase2-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .phase2-details summary::-webkit-details-marker { display: none; }
+    .phase2-details[open] summary { margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -821,6 +896,24 @@
 
       <!-- SUB 1: ZONAS -->
       <div id="sub-zonas" class="sub-panel active" data-group="mapa">
+        <div class="quick-yard-grid" aria-label="Atalhos rápidos no quintal">
+          <button class="quick-yard-btn" onclick="openHerb('mirtilo')">
+            <span class="q-ico">🫐</span>
+            <span>Mirtilo (~1m)</span>
+            <small>Solo pH 4,5–5,2</small>
+          </button>
+          <button class="quick-yard-btn" onclick="openHerb('amora')">
+            <span class="q-ico">🍇</span>
+            <span>Amora (~1m)</span>
+            <small>Sol &amp; Transplante</small>
+          </button>
+          <button class="quick-yard-btn" onclick="openSaturdayChecklist()">
+            <span class="q-ico">✅</span>
+            <span>Checklist Sáb</span>
+            <small>Rotina Quintal</small>
+          </button>
+        </div>
+
         <h2 class="section-title">🗺️ Distribuição Completa (Externa + Dentro de Casa)</h2>
         <p class="section-sub">Toque em qualquer planta para abrir a ficha completa com poda do mês, cuidados e ações rápidas.</p>
 
@@ -1037,6 +1130,7 @@
 
       <div class="filters" id="herb-filters">
         <button class="filter-btn active" data-filter="all">Todas (42)</button>
+        <button class="filter-btn" data-filter="em-casa">🏡 Em Casa (2)</button>
         <button class="filter-btn" data-filter="tempero">🌿 Temperos (13)</button>
         <button class="filter-btn" data-filter="hortalica">🍒 Hortaliças (4)</button>
         <button class="filter-btn" data-filter="frutifera">🫐 Frutíferas (2)</button>
@@ -1068,6 +1162,26 @@
           </div>
         </div>
 
+        <div class="card" id="saturday-checklist-card" style="border-left:5px solid var(--safe-fg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="margin:0;">✅ Checklist de Sábado no Quintal</h3>
+            <span class="tag tag-safe" id="sat-progress-badge">0/6 feitos</span>
+          </div>
+          <p class="section-sub" style="margin-top:0;">Consulte direto no celular às 10h — salvo automaticamente para esta semana.</p>
+          <div id="saturday-checklist"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="completeSaturdayRoutine()">✅ Registrar Sábado no Diário</button>
+            <button class="btn btn-outline" onclick="resetSaturdayChecklist()">↺ Limpar semana</button>
+          </div>
+        </div>
+
+        <div class="card" id="calendar-12m-card">
+          <h3>📅 Calendário 12 Meses — Clima de Florianópolis</h3>
+          <p class="section-sub" style="margin-top:0;">Toque em qualquer mês (Jul/Ago destacados em verde = janela principal de poda do Mirtilo e da Amora).</p>
+          <div class="month-grid" id="month-selector-grid" role="tablist" aria-label="Calendário de 12 meses"></div>
+          <div id="month-detail-box"></div>
+        </div>
+
         <div class="card">
           <h3>✂️ Janela de Poda deste Mês (por Grupo)</h3>
           <p class="section-sub" style="margin-top:0;">Regra segura: use tesoura limpa (álcool 70%) e sele cortes grossos com <strong>canela em pó</strong> — cicatrizante natural 100% pet-safe.</p>
@@ -1085,9 +1199,21 @@
         </div>
 
         <div class="alert alert-safe">
-          <strong>🕙 Avisos Automáticos no Telegram — Todo Sábado às 10h</strong>
-          O bot <strong>@cuidador_casa_bot</strong> envia o resumo semanal calibrado pelo clima real de Florianópolis (chuva + vento sul), avisa quando abre a janela de poda (como Jul/Ago para Mirtilo e Amora) e traz botões rápidos (<strong>✅ Já fiz</strong> / <strong>⏰ Adiar 1 semana</strong>). Você também pode consultar a qualquer hora com <code>/jardim</code>.
+          <strong>🕙 Avisos Automáticos no Telegram — Todo Sábado às 10h (Sem Spam)</strong>
+          Nos sábados normais, o <strong>@cuidador_casa_bot</strong> envia um lembrete curto e prático com o clima real de Florianópolis e botões rápidos (<strong>✅ Já fiz</strong> / <strong>⏰ Adiar 1 semana</strong>). No <strong>1º sábado do mês</strong>, já vem junto o <strong>Resumo Mensal de Floripa</strong> (poda, adubação pet-safe e solo do Mirtilo). Consulte a qualquer hora com <code>/jardim</code> ou <code>/calendario</code>.
         </div>
+
+        <details class="card phase2-details">
+          <summary>
+            <span>✨ Extras Opcionais — Fase 2 (Sob Demanda)</span>
+            <span class="tag tag-neutral">Opcional</span>
+          </summary>
+          <ul class="clean">
+            <li><strong>📸 Diário de Fotos Antes/Depois por Planta:</strong> galeria mensal vinculada ao histórico do Mirtilo, da Amora e das flores indoor.</li>
+            <li><strong>🍄 Alerta Preventivo de Fungos:</strong> gatilho extra automático quando Floripa acumular vários dias seguidos de chuva + umidade acima de 80%.</li>
+            <li><strong>🪲 Guia Rápido de Pragas Pet-Safe (Expandido):</strong> cartões visuais de sintomas com diluições prontas de óleo de neem, sabão de potássio e calda de bicarbonato.</li>
+          </ul>
+        </details>
       </div>
 
       <!-- SUB CUIDADOS 2: DIÁRIO DE EVOLUÇÃO, TRANSPLANTES & SOS PLANTA -->
@@ -1482,7 +1608,7 @@
 
       // --- FRUTÍFERAS EM CASA (AGUARDANDO TRANSPLANTE) ---
       {
-        id: 'mirtilo', category: 'frutifera', emoji: '🫐', name: 'Mirtilo (~1m · Em Casa)',
+        id: 'mirtilo', category: 'frutifera', inHome: true, emoji: '🫐', name: 'Mirtilo (~1m · Em Casa)',
         zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (Vaso 45–60L · Solo Ácido)',
         light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
         pot: 'Vaso grande 45–60L (polietileno rotomoldado)', water: 'Regular (úmido sem encharcar)',
@@ -1493,7 +1619,7 @@
         tip: 'Transplante prioritário: 60% Turfa de Sphagnum/Carolina Soil + 30% Casca de Pínus moída + 10% Perlita. Húmus apenas bem moderado; usar Forth Frutas ou Bokashi pet-safe.'
       },
       {
-        id: 'amora', category: 'frutifera', emoji: '🍇', name: 'Pé de Amora (~1m · Em Casa)',
+        id: 'amora', category: 'frutifera', inHome: true, emoji: '🍇', name: 'Pé de Amora (~1m · Em Casa)',
         zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (Vaso 50–70L ou direto no chão)',
         light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
         pot: 'Vaso 50–70L com argila+bidim OU chão do quintal', water: 'Regular (boa drenagem)',
@@ -1827,10 +1953,35 @@
       { date: '12/12/2026', plantId: 'amora', plantName: '🍇 Pé de Amora (~1m · Em Casa)', action: '🪴 Transplante planejado', note: 'Muda com ~1m aguardando transplante para vaso 50–70L (com drenagem) ou direto no chão do quintal.' }
     ];
 
+    const SATURDAY_TASKS = [
+      { id: 'sat-drenagem', title: '🌧️ Checar drenagem e pratinhos', desc: 'Confirmar que nenhum vaso está encharcado ou com água parada após chuvas de Floripa.' },
+      { id: 'sat-mirtilo', title: '🫐 Mirtilo (~1m): teste do dedo + solo ácido', desc: 'Manter úmido sem encharcar; conferir cobertura de casca de pínus (pH 4,5–5,2, zero calcário).' },
+      { id: 'sat-amora', title: '🍇 Pé de Amora (~1m): sol, rega e tutores', desc: 'Verificar firmeza contra vento sul e recolher eventuais amoras verdes caídas.' },
+      { id: 'sat-petsafe', title: '🐾 Varredura Pet-Safe no chão', desc: 'Recolher folhas/frutos caídos das zonas elevadas (7 Ervas, Cebolinha, Pimenteira, Jiboia).' },
+      { id: 'sat-poda', title: '✂️ Limpeza rápida & flores murchas', desc: 'Retirar folhas amareladas e flores secas; poda principal de Mirtilo/Amora reservada para Jul/Ago.' },
+      { id: 'sat-indoor', title: '🌸 Rodada nas flores indoor & bancada', desc: 'Regar só na terra/pratinho sem molhar folhas de Violetas e Orquídeas.' }
+    ];
+
+    const FLORIPA_CALENDAR_12M = {
+      1: { short: 'Jan', monthName: 'Janeiro', season: 'Verão Úmido (Calor + Pancadas)', summary: 'Checar drenagem após tempestades, esvaziar pratinhos e regar bem cedo só na terra.', climate: 'Alta umidade: risco máximo de fungo/oídio se molhar folhas à noite.', pruning: 'Apenas limpeza em Mirtilo/Amora; beliscar ervas e tirar flores murchas.', fertilizer: 'Adubação pet-safe leve (30d): Húmus, Forth Bokashi (sem mamona) e Forth Frutas/Flores.' },
+      2: { short: 'Fev', monthName: 'Fevereiro', season: 'Pico do Verão Úmido', summary: 'Vistoriar folhas contra fungo/pulgão e manter solo do Mirtilo úmido sem encharcar.', climate: 'Noites abafadas favorecem fungos; garanta ventilação entre os vasos.', pruning: 'Beliscar hortelã, citronela e pendentes indoor; Mirtilo/Amora só limpeza.', fertilizer: 'Manter Forth Frutas (Mirtilo/Amora) e Forth Flores em dose moderada.' },
+      3: { short: 'Mar', monthName: 'Março', season: 'Fim de Verão (Transição)', summary: 'Renovar cobertura de casca de pínus no Mirtilo e limpar ramos gastos do verão.', climate: 'Pancadas fortes ainda ocorrem em Floripa: cheque furos de drenagem.', pruning: 'Poda leve em Alecrim, Tomilho, 7 Ervas e pendentes; Mirtilo/Amora só limpeza.', fertilizer: 'Último reforço orgânico de verão (Húmus de Minhoca + Bokashi pet-safe).' },
+      4: { short: 'Abr', monthName: 'Abril', season: 'Outono Inicial (Dias Amenos)', summary: 'Espaçar gradualmente as regas e preparar vasos para frentes frias.', climate: 'Primeiras entradas de vento sul: revise estacas e vasos suspensos.', pruning: 'Manutenção leve em Alecrim e Tomilho; evitar poda drástica antes do inverno.', fertilizer: 'Reduzir ritmo para 45–60 dias (sempre zero torta de mamona).' },
+      5: { short: 'Mai', monthName: 'Maio', season: 'Outono Frio (Vento Sul)', summary: 'Proteger vasos sensíveis do vento sul e reduzir regas nas flores indoor.', climate: 'Rajadas de vento sul podem tombar vasos altos e queimar folhas tenras.', pruning: 'Apenas limpeza de folhas secas; preparar tesoura para Julho/Agosto.', fertilizer: 'Pausar adubos pesados nas frutíferas; manter casca de pínus no Mirtilo.' },
+      6: { short: 'Jun', monthName: 'Junho', season: 'Inverno (Dormência)', summary: 'Regas bem espaçadas, reforço ácido no Mirtilo (pH 4,5–5,2) e colheita de gengibre.', climate: 'Frio úmido + vento sul: nunca regue no fim da tarde.', pruning: 'Aguardar Julho/Agosto para poda principal de Mirtilo/Amora.', fertilizer: 'Adubação pausada no inverno; apenas cobertura natural no Mirtilo.' },
+      7: { short: 'Jul', monthName: 'Julho', season: 'Fim do Inverno (Poda Principal!)', summary: 'ÉPOCA DE OURO: fazer a poda principal do Mirtilo e do Pé de Amora + selar cortes com canela em pó.', climate: 'Vento sul gelado: pode em manhã seca e ensolarada.', pruning: 'JANELA IDEAL para Mirtilo, Pé de Amora e Pimenteira!', fertilizer: 'Adubação leve; reforçar turfa/casca de pínus no Mirtilo.' },
+      8: { short: 'Ago', monthName: 'Agosto', season: 'Fim do Inverno (Poda + Vento)', summary: 'Concluir podas do Mirtilo e da Amora antes da brotação e revisar drenagem p/ primavera.', climate: 'Agosto ventoso em Floripa: confira todos os tutores e amarrações.', pruning: 'Último mês ideal para poda principal de Mirtilo/Amora + Louro e Samambaia.', fertilizer: 'Preparar solo p/ primavera (casca de pínus no Mirtilo + composto leve na Amora).' },
+      9: { short: 'Set', monthName: 'Setembro', season: 'Primavera (Explosão de Brotos)', summary: 'Retomar adubação orgânica pet-safe e acompanhar novos brotos de Mirtilo/Amora.', climate: 'Chuvas de primavera elevam umidade: observar brotos novos contra pulgões.', pruning: 'Beliscar ervas e pendentes indoor; Mirtilo/Amora só limpeza.', fertilizer: 'Retomar Húmus, Forth Bokashi (sem mamona), Forth Frutas e Forth Flores.' },
+      10: { short: 'Out', monthName: 'Outubro', season: 'Primavera Plena (Flores & Frutos)', summary: 'Acompanhar flores/frutos do Mirtilo e Amora e manter adubação nas flores indoor.', climate: 'Alternância de chuva e sol forte: óleo de neem só no fim da tarde se houver praga.', pruning: 'Tirar flores murchas (Calêndula/Violetas) e desbrotar tomate-cereja.', fertilizer: 'Ciclo ativo (30d): Forth Frutas, Forth Flores e Bokashi pet-safe.' },
+      11: { short: 'Nov', monthName: 'Novembro', season: 'Pré-Verão (Calor Crescente)', summary: 'Reforçar rega matinal em vasos de sol pleno e monitorar fungos após chuvas.', climate: 'Sol forte já queima folhagens indoor perto da janela.', pruning: 'Colheita contínua de temperos/quiabo; Mirtilo/Amora apenas limpeza.', fertilizer: 'Húmus + Forth Frutas/Flores + farinha de casca de ovo nos tomates/pimentões.' },
+      12: { short: 'Dez', monthName: 'Dezembro', season: 'Verão (Calor + Chuva + Umidade)', summary: 'Foco total em drenagem, prevenir fungos/oídio (regar cedo só na terra) e monitorar Mirtilo/Amora.', climate: 'Verão úmido de Floripa: priorize drenagem limpa após temporais.', pruning: 'Apenas poda de limpeza em Mirtilo/Amora (poda principal em Jul/Ago).', fertilizer: 'Adubação pet-safe ativa (30d): Húmus, Forth Bokashi (sem mamona), Forth Flores/Frutas.' }
+    };
+
     const STORAGE_SHOPPING = 'horta_floripa_checked_v2';
     const STORAGE_CARE = 'horta_floripa_care_v1';
     const STORAGE_DIARY = 'horta_floripa_diary_v1';
     const STORAGE_SUPPLIES = 'horta_floripa_supplies_v1';
+    const STORAGE_SATURDAY = 'horta_floripa_saturday_v1';
 
     /** Carrega um objeto JSON do localStorage com fallback seguro. */
     function loadJSON(key, fallback) {
@@ -1853,33 +2004,27 @@
     let careState = loadJSON(STORAGE_CARE, {});
     let diaryEntries = loadJSON(STORAGE_DIARY, DEFAULT_DIARY);
     let suppliesState = loadJSON(STORAGE_SUPPLIES, {});
+    let saturdayState = loadJSON(STORAGE_SATURDAY, {});
+    let selectedCalendarMonth = new Date().getMonth() + 1;
 
-    /** Retorna o mês atual (1 a 12) e metadados da estação calibrada para Florianópolis. */
+    /** Valida a trava pet-safe bloqueando qualquer menção positiva a torta de mamona/ricina. */
+    function hasBlockedPetSafeTerm(text) {
+      const normalized = (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const scrubbed = normalized.replace(/\b(?:sem|zero|nao|nunca|jamais|proibid[oa]|evit(?:ar|e)|livre\s+de)\s+(?:uso\s+de\s+)?(?:torta\s+de\s+)?(?:mamona|ricinus|ricino)\b/g, '');
+      return /\b(?:torta\s+de\s+mamona|mamona|ricinus|ricino)\b/.test(scrubbed);
+    }
+
+    /** Retorna o identificador da semana atual para o Checklist de Sábado no localStorage. */
+    function getCurrentWeekKey() {
+      const d = new Date();
+      const start = new Date(d.getFullYear(), 0, 1);
+      const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
+      return `${d.getFullYear()}-W${weekNum}`;
+    }
+
+    /** Retorna os dados do calendário completo de 12 meses calibrado para Florianópolis. */
     function getFloripaSeasonInfo(monthNum) {
-      const monthNames = ['', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-      const monthName = monthNames[monthNum] || 'Mês atual';
-      if ([12, 1, 2, 3].includes(monthNum)) {
-        return {
-          monthName,
-          season: 'Verão em Floripa (Calor + Chuva + Umidade)',
-          summary: 'Foco total em drenagem dos vasos, prevenir fungos/oídio (regar cedo e só na terra) e monitorar o tomate-cereja suspenso, Mirtilo e Amora que secam mais rápido em dias quentes.'
-        };
-      }
-      if ([4, 5, 6, 7, 8].includes(monthNum)) {
-        const isFruitPrune = (monthNum === 7 || monthNum === 8);
-        return {
-          monthName,
-          season: isFruitPrune ? 'Fim do Inverno em Floripa (Janela de Poda Principal!)' : 'Outono / Inverno em Floripa (Vento Sul + Dias Curtos)',
-          summary: isFruitPrune
-            ? 'Época de ouro para poda de formação/frutificação do Mirtilo e da Amora antes da brotação de primavera! Reduzir regas, pausar adubos fortes e proteger vasos do vento sul.'
-            : 'Reduza a frequência de rega (substrato seca bem mais devagar), pause adubações pesadas e proteja vasos expostos em dias de vento sul.'
-        };
-      }
-      return {
-        monthName,
-        season: 'Primavera em Floripa (Explosão de Brotação & Flores)',
-        summary: 'Hora de reforçar adubação orgânica 100% pet-safe (Húmus de Minhoca, Forth Bokashi, Forth Frutas e Forth Flores), checar o pH ácido do Mirtilo e acompanhar floração/frutificação.'
-      };
+      return FLORIPA_CALENDAR_12M[monthNum] || FLORIPA_CALENDAR_12M[12];
     }
 
     /** Calcula o selo de poda da planta para o mês atual. */
@@ -1927,6 +2072,7 @@
           return false;
         }
         if (filter === 'all') return true;
+        if (filter === 'em-casa') return !!h.inHome;
         if (filter === 'tempero') return h.category === 'tempero';
         if (filter === 'hortalica') return h.category === 'hortalica';
         if (filter === 'frutifera') return h.category === 'frutifera';
@@ -2128,12 +2274,116 @@
       `).join('');
     }
 
-    /** Salva uma nova anotação manual no Diário de Evolução. */
+    /** Abre diretamente o Checklist de Sábado na aba Cuidados. */
+    function openSaturdayChecklist() {
+      switchTab('tab-cuidados');
+      switchSubTab('cuidados', 'sub-sazonal');
+      setTimeout(() => {
+        const el = document.getElementById('saturday-checklist-card');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    /** Renderiza o Checklist Interativo de Sábado no Quintal salvo por semana. */
+    function renderSaturdayChecklist() {
+      const container = document.getElementById('saturday-checklist');
+      const badge = document.getElementById('sat-progress-badge');
+      if (!container || !badge) return;
+      const weekKey = getCurrentWeekKey();
+      const weekMap = saturdayState[weekKey] || {};
+      let done = 0;
+
+      container.innerHTML = SATURDAY_TASKS.map(item => {
+        const isChecked = !!weekMap[item.id];
+        if (isChecked) done++;
+        return `
+          <label class="check-item ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSaturdayTask('${item.id}', this.checked)" />
+            <span class="check-content">
+              <span class="check-title">${item.title}</span>
+              <span class="check-desc">${item.desc}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+      badge.textContent = `${done}/${SATURDAY_TASKS.length} feitos`;
+    }
+
+    /** Marca ou desmarca uma tarefa do Checklist de Sábado da semana atual. */
+    function toggleSaturdayTask(taskId, checked) {
+      const weekKey = getCurrentWeekKey();
+      if (!saturdayState[weekKey]) saturdayState[weekKey] = {};
+      saturdayState[weekKey][taskId] = checked;
+      saveJSON(STORAGE_SATURDAY, saturdayState);
+      renderSaturdayChecklist();
+    }
+
+    /** Limpa as marcações do Checklist de Sábado da semana atual. */
+    function resetSaturdayChecklist() {
+      const weekKey = getCurrentWeekKey();
+      saturdayState[weekKey] = {};
+      saveJSON(STORAGE_SATURDAY, saturdayState);
+      renderSaturdayChecklist();
+      showToast('Checklist de sábado limpo!');
+    }
+
+    /** Registra a conclusão da rotina de sábado diretamente no Diário de Evolução. */
+    function completeSaturdayRoutine() {
+      const weekKey = getCurrentWeekKey();
+      const weekMap = saturdayState[weekKey] || {};
+      const doneCount = SATURDAY_TASKS.filter(t => weekMap[t.id]).length;
+      const today = new Date().toLocaleDateString('pt-BR');
+      diaryEntries.unshift({
+        date: today,
+        plantId: 'mirtilo',
+        plantName: '🌿 Rotina de Sábado (Quintal)',
+        action: '✅ Check de Sábado',
+        note: `Checklist concluído (${doneCount}/${SATURDAY_TASKS.length} itens checados em Floripa — 100% pet-safe).`
+      });
+      saveJSON(STORAGE_DIARY, diaryEntries);
+      renderDiary();
+      showToast('Rotina de sábado salva no Diário!');
+    }
+
+    /** Renderiza o seletor interativo dos 12 meses de Floripa e os detalhes do mês escolhido. */
+    function render12MonthCalendar(monthNum = selectedCalendarMonth) {
+      selectedCalendarMonth = monthNum;
+      const grid = document.getElementById('month-selector-grid');
+      const detail = document.getElementById('month-detail-box');
+      if (!grid || !detail) return;
+      const currentMonth = new Date().getMonth() + 1;
+
+      grid.innerHTML = Object.keys(FLORIPA_CALENDAR_12M).map(k => {
+        const m = Number(k);
+        const info = FLORIPA_CALENDAR_12M[m];
+        const isActive = m === selectedCalendarMonth ? 'active' : '';
+        const isPeak = (m === 7 || m === 8) ? 'prune-peak' : '';
+        const dot = m === currentMonth ? '•' : '';
+        return `<button class="month-pill ${isActive} ${isPeak}" onclick="render12MonthCalendar(${m})" aria-selected="${m === selectedCalendarMonth ? 'true' : 'false'}">${info.short}${dot}</button>`;
+      }).join('');
+
+      const selected = FLORIPA_CALENDAR_12M[selectedCalendarMonth] || FLORIPA_CALENDAR_12M[12];
+      detail.innerHTML = `
+        <div class="diary-entry" style="border-left-color:${(selectedCalendarMonth === 7 || selectedCalendarMonth === 8) ? '#186439' : 'var(--primary)'};">
+          <small>${selected.monthName} • ${selected.season}</small>
+          <strong>🎯 Foco do mês:</strong> ${selected.summary}<br>
+          <strong>🌦️ Clima Floripa:</strong> ${selected.climate}<br>
+          <strong>✂️ Poda:</strong> ${selected.pruning}<br>
+          <strong>🌱 Adubação Pet-Safe:</strong> ${selected.fertilizer}
+        </div>
+      `;
+    }
+
+    /** Salva uma nova anotação manual no Diário de Evolução aplicando a trava contra torta de mamona. */
     function addDiaryEntry() {
       const plantId = document.getElementById('diary-plant').value;
       const action = document.getElementById('diary-action').value;
       const noteEl = document.getElementById('diary-note');
       const note = (noteEl.value || '').trim() || 'Registro salvo no diário.';
+      if (hasBlockedPetSafeTerm(note)) {
+        showToast('🚫 Bloqueado: Torta de mamona é tóxica para cães!');
+        return;
+      }
       const plant = PLANTS.find(p => p.id === plantId);
       const today = new Date().toLocaleDateString('pt-BR');
       diaryEntries.unshift({
@@ -2288,6 +2538,8 @@
 
     renderHerbs();
     renderSeasonalAndWeather();
+    renderSaturdayChecklist();
+    render12MonthCalendar();
     renderDiary();
     renderSupplies();
     renderShopping();

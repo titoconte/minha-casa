@@ -2,7 +2,7 @@
 title: "00-INDEX — Minha Casa (Reformas, Decoração & Jardinagem)"
 vault: "Minha-Casa"
 category: "index"
-updated: "2026-12-11"
+updated: "2026-12-12"
 tags:
   - index
   - minha-casa
@@ -31,6 +31,7 @@ tags:
 - [[08-Orcamento-e-Compras|08 — Orçamento Consolidado & Lista de Compras]]
 
 ## 2. Planos do PO (`04-Planos-PO/`)
+- [[04-Planos-PO/2026-12-12-plano-po-modulo-jardinagem-floripa-otimizacoes|Plano PO — Módulo de Jardinagem: Calendário 12 Meses (Floripa), Trava Pet-Safe, 1º Sábado Mensal & Checklist Quintal (12/12/2026)]]
 - [[04-Planos-PO/2026-12-12-plano-po-jardim-indoor-poda-avisos|Plano PO — Expansão Horta, Cultivo Indoor, Frutíferas, Poda/Sazonalidade & Avisos Sábado 10h (12/12/2026)]]
 - [[04-Planos-PO/2026-12-11-plano-po-portal-vercel-estatico|Plano PO — Portal Estático na Vercel para Planos Interativos (11/12/2026)]]
 - [[04-Planos-PO/2026-12-11-plano-po-telegram-bot-e-pesquisadores-solucoes|Plano PO — Bot Telegram Dedicado, Solucionador de Problemas & Pesquisadores de Materiais Reais (11/12/2026)]]
@@ -42,7 +43,7 @@ tags:
 
 ## 4. Bot Telegram & Agendamentos Automáticos (Ativos no Windows Task Scheduler)
 - **Bot Dedicado Telegram (`@cuidador_casa_bot` · https://t.me/cuidador_casa_bot · `MinhaCasa-Telegram-Bot-AutoStart`):** conversas livres, fotos, `/jardim`, `/sos`, `/insumos`, `/problema`, `/sugestoes`, `/pesquisar`, `/ambiente` com helper anti-poluição de botões (`confirm_and_delete_callback_message`).
-- **Avisos de Jardinagem Sábado 10h (`MinhaCasa-Avisos-Jardim-Sabado`):** **Todos os Sábados às `10:00`** — resumo de clima de Floripa (chuva/vento sul), janelas de poda (Mirtilo/Amora), agenda de adubação pet-safe e botões rápidos (`✅ Já fiz` / `⏰ Adiar`).
+- **Avisos de Jardinagem Sábado 10h (`MinhaCasa-Avisos-Jardim-Sabado`):** **Todos os Sábados às `10:00`** — lembrete curto e prático com clima real de Floripa, botões rápidos (`✅ Já fiz` / `⏰ Adiar`), trava pet-safe contra torta de mamona e **Resumo Mensal integrado no 1º sábado do mês** (sem spam).
 - **Sugestões de Ambientes com Materiais Reais (`02-Pesquisas/`):** tarefa `MinhaCasa-Sugestoes-Ambientes-Materiais` (**Segundas e Sextas `11:00`**) — grava no SQLite e envia cards interativos no Telegram.
 - **Radar Semanal (`02-Pesquisas/`):** tarefa `MinhaCasa-CasaJardim-Research-Radar` (**Quartas `13:00`**) — relatórios em 2 camadas + encadeamento PO.
 - **Auditorias UX/UI (`03-Auditorias-UX-UI/`):** tarefa `MinhaCasa-UX-UI-Auditor` (**Quartas `13:35`**) — relatórios em 2 camadas + encadeamento PO.

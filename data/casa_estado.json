@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "projeto": {
     "nome": "Minha Casa",
     "cidade_clima": "Florianópolis/SC (Subtropical úmido / influência litorânea)",
@@ -11,7 +11,7 @@
       "jardinagem"
     ],
     "agendamentos_ativos": [
-      "MinhaCasa-Avisos-Jardim-Sabado (Sábado 10:00 — Sazonalidade, Clima Floripa, Poda & Adubação)",
+      "MinhaCasa-Avisos-Jardim-Sabado (Sábado 10:00 — Lembrete curto semanal + Resumo Mensal no 1º sábado do mês, Clima Floripa, Poda & Adubação Pet-Safe)",
       "MinhaCasa-Sugestoes-Ambientes-Materiais (Segunda e Sexta 11:00)",
       "MinhaCasa-CasaJardim-Research-Radar (Quarta 13:00)",
       "MinhaCasa-UX-UI-Auditor (Quarta 13:35)",
@@ -88,8 +88,8 @@
     { "id": "erva-doce", "nome": "Erva-doce (Funcho)", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [8, 9, 10], "status": "planejada" },
     { "id": "quiabo", "nome": "Quiabo", "categoria": "hortalica", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [11, 12, 1, 2, 3], "status": "planejada" },
     { "id": "alface", "nome": "Alface (Crespa / Lisa)", "categoria": "hortalica", "zona": "zona-1-parede", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
-    { "id": "mirtilo", "nome": "Mirtilo (Vaccinium ~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "solo_acido_ph": "4.5-5.2", "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
-    { "id": "amora", "nome": "Pé de Amora (~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
+    { "id": "mirtilo", "nome": "Mirtilo (Vaccinium ~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno (5-6h+)", "solo": "Ácido pH 4,5-5,2 (60% Turfa Sphagnum/Carolina Soil + 30% Casca de Pínus + 10% Perlita)", "solo_acido_ph": "4.5-5.2", "adubacao_pet_safe": "Forth Frutas ou Forth Bokashi sem mamona (a cada 45-60 dias; zero calcário e zero torta de mamona)", "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
+    { "id": "amora", "nome": "Pé de Amora (~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno (5-6h+)", "solo": "Bem drenado (terra vegetal + húmus de minhoca + argila expandida e manta bidim no vaso 50-70L ou direto no chão)", "adubacao_pet_safe": "Húmus de Minhoca + Forth Frutas / Bokashi sem mamona (a cada 30-45 dias na primavera/verão; pausar no inverno)", "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
     { "id": "tomate-cereja", "nome": "Tomate-cereja Pendente", "categoria": "hortalica", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "suspenso-170cm", "poda_meses_ideais": [9, 10, 11, 12, 1, 2], "status": "planejada" },
     { "id": "pimentao", "nome": "Pimentão (Vermelho & Amarelo)", "categoria": "hortalica", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "folhas-irritam", "poda_meses_ideais": [9, 10, 11, 12, 1, 2], "status": "planejada" },
     { "id": "pimenteira", "nome": "Pimenteira", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "elevada-com-pratinho-largo", "poda_meses_ideais": [7, 8, 9], "status": "planejada" },

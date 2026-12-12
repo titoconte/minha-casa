@@ -47,7 +47,12 @@ tags:
 - **Ceramistas & Ateliês — Sul da Ilha:** Casa de Barro (Ribeirão da Ilha), Casa de Ana Artesanatos (Campeche), Usina da Argila (Morro das Pedras / Campeche), Ateliê Kumbharipa (Campeche), Ge Botelho Casa e Jardim (Av. Campeche), Ilha das Flores (SC-405 / Rio Tavares), Feiras de cerâmica do MULTI Open Shopping (Rio Tavares).
 - **Ceramistas & Ateliês — Lagoa da Conceição:** Levilla Cerâmica (Canto da Lagoa), Muryel Carvalho Cerâmicas (Porto da Lagoa), Cais Ateliê (Centrinho da Lagoa), Mais Flor Ateliê, Harmonize Arte Botânica.
 
-## 5. Sazonalidade & Poda em Floripa
-- **Verão (Dez–Mar):** chuva + calor + umidade → checar drenagem, evitar molhar folhas à noite, ficar atento a fungos/oídio e regar cedo; em semanas de chuva contínua, pular rega.
-- **Outono/Inverno (Abr–Ago):** menos rega, pausar adubações pesadas, proteger vasos do vento sul e fazer **poda de formação/frutificação do Mirtilo e da Amora em Julho/Agosto**. Selar cortes grossos com **canela em pó** (cicatrizante pet-safe).
-- **Primavera (Set–Nov):** explosão de brotação → reforçar adubação orgânica pet-safe (húmus de minhoca / Forth Bokashi / Forth Flores / Forth Frutas) e monitorar pH do Mirtilo.
+## 5. Calendário dos 12 Meses & Poda em Floripa
+- **Verão úmido (Jan, Fev, Mar, Dez):** calor + chuvas intensas → foco em drenagem, rega cedo só na terra, prevenção de fungos/oídio e monitoramento diário de Mirtilo, Amora e tomate-cereja em dias quentes.
+- **Outono (Abr, Mai):** transição → reduzir gradualmente a rega, retirar folhas secas, revisar tutores antes das frentes frias e encerrar adubações pesadas.
+- **Inverno & Vento Sul (Jun, Jul, Ago):** dormência e frentes frias → regas bem espaçadas, proteção contra vento sul, reforço de casca de pínus no solo ácido do Mirtilo e **JANELA PRINCIPAL DE PODA em Julho/Agosto** para Mirtilo e Pé de Amora (selando cortes grossos com **canela em pó**, cicatrizante 100% pet-safe).
+- **Primavera (Set, Out, Nov):** explosão de brotação e floração → retomar adubação orgânica 100% pet-safe (Húmus de Minhoca, Forth Bokashi sem mamona, Forth Frutas, Forth Flores) e acompanhar floração indoor e pegamento de frutos.
+
+## 6. Trava Pet-Safe & Extras Opcionais (Fase 2)
+- **Trava programática ativa:** `torta de mamona`, `mamona` e `ricinus` são bloqueados automaticamente na camada de dados do bot e no diário web.
+- **Fase 2 (Opcional / Sob Demanda):** diário comparativo de fotos por planta, alerta preventivo de fungos por umidade contínua e guia visual expandido de pragas pet-safe.

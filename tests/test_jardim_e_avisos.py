@@ -18,12 +18,17 @@ from minha_casa.bot.telegram_bot import MinhaCasaBotApp  # noqa: E402
 from minha_casa.core.config import Settings  # noqa: E402
 from minha_casa.core.db import MinhaCasaDB  # noqa: E402
 from minha_casa.core.garden_schedule import (  # noqa: E402
+    FLORIPA_12_MONTH_CALENDAR,
+    PetSafeViolationError,
     WeatherSnapshot,
     build_saturday_digest_keyboard,
     build_saturday_garden_digest,
     describe_floripa_season,
     evaluate_pruning_alerts,
     evaluate_weather_guidance,
+    format_12_month_calendar_summary,
+    is_first_saturday_of_month,
+    validate_pet_safe_garden_input,
 )
 
 
@@ -105,7 +110,12 @@ class TestJardimEAvisos(unittest.TestCase):
                 )
                 bot_app = MinhaCasaBotApp(settings=settings, db=db)
 
-                for cb_data in ("garden:done:rotina-20261212", "garden:snooze:rotina-20261212", "supply:toggle:1"):
+                for cb_data in (
+                    "garden:done:rotina-20261212",
+                    "garden:snooze:rotina-20261212",
+                    "supply:toggle:1",
+                    "menu:calendar",
+                ):
                     fake_bot = MagicMock()
                     fake_bot.send_message = AsyncMock()
                     query = MagicMock()
@@ -160,13 +170,108 @@ class TestJardimEAvisos(unittest.TestCase):
             "Junkes Garden Center",
             "SOS Planta",
             "Sábado às 10h",
+            "Checklist de Sábado no Quintal",
+            "Calendário 12 Meses",
+            "Extras Opcionais — Fase 2",
+            "hasBlockedPetSafeTerm",
+            "Em Casa (2)",
         ):
             self.assertIn(expected, html_text, f"Item ausente no HTML interativo: {expected}")
 
         state = json.loads((REPO_ROOT / "data" / "casa_estado.json").read_text(encoding="utf-8"))
-        plant_ids = {p["id"] for p in state.get("catalogo_plantas", [])}
+        plant_map = {p["id"]: p for p in state.get("catalogo_plantas", [])}
         for required_id in ("sete-ervas", "calendula", "pimenteira", "citronela", "mirtilo", "amora", "orquidea-phalaenopsis", "peperomia-scandens", "jiboia"):
-            self.assertIn(required_id, plant_ids)
+            self.assertIn(required_id, plant_map)
+        self.assertIn("adubacao_pet_safe", plant_map["mirtilo"])
+        self.assertIn("adubacao_pet_safe", plant_map["amora"])
+        self.assertIn("solo", plant_map["mirtilo"])
+        self.assertIn("sol", plant_map["amora"])
+
+    def test_calendario_12_meses_floripa_completo(self) -> None:
+        """Valida que os 12 meses de Florianópolis existem com orientações distintas de clima, poda e adubação."""
+        self.assertEqual(set(FLORIPA_12_MONTH_CALENDAR.keys()), set(range(1, 13)))
+        required_keys = (
+            "month_name",
+            "season",
+            "focus",
+            "climate_alert",
+            "pruning_focus",
+            "fertilizer_tip",
+            "saturday_tip",
+        )
+        for month_num in range(1, 13):
+            info = describe_floripa_season(month_num)
+            for key in required_keys:
+                self.assertTrue(info.get(key), f"Chave '{key}' vazia no mês {month_num}")
+
+        self.assertIn("fungo", describe_floripa_season(1)["climate_alert"].lower())
+        self.assertIn("vento sul", describe_floripa_season(5)["climate_alert"].lower())
+        self.assertIn("mirtilo", describe_floripa_season(7)["pruning_focus"].lower())
+
+        summary_text = format_12_month_calendar_summary(current_month=12)
+        for month_name in ("Janeiro", "Julho", "Agosto", "Dezembro"):
+            self.assertIn(month_name, summary_text)
+        self.assertIn("👉 **Dezembro**", summary_text)
+
+    def test_trava_programatica_pet_safe_bloqueia_torta_de_mamona(self) -> None:
+        """Garante bloqueio real contra torta de mamona/ricina sem bloquear menções de proibição explícita."""
+        for bad in (
+            "Adubei o mirtilo com torta de mamona",
+            "Comprar MAMONA no viveiro",
+            "Adubo orgânico com Ricinus communis",
+        ):
+            with self.assertRaises(PetSafeViolationError):
+                validate_pet_safe_garden_input(bad)
+
+        # Frases com negação explícita ("sem mamona", "zero torta de mamona") permanecem permitidas
+        validate_pet_safe_garden_input("Forth Bokashi (sem mamona)", "Zero torta de mamona")
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            db = MinhaCasaDB(Path(tmp_dir) / "test.db")
+            with self.assertRaises(PetSafeViolationError):
+                db.log_garden_care(
+                    plant_name="Amora",
+                    action_type="Adubação",
+                    notes="Usei torta de mamona na base",
+                )
+            with self.assertRaises(PetSafeViolationError):
+                db.add_suggestion(
+                    environment_id="jardim-quintal-varanda",
+                    category="jardinagem",
+                    title="Adubação reforçada",
+                    summary="Aplicar torta de mamona nas frutíferas",
+                    materials=[],
+                )
+
+    def test_primeiro_sabado_mensal_vs_sabado_curto_e_idempotencia(self) -> None:
+        """Valida que o 1º sábado inclui Resumo Mensal, sábados seguintes ficam curtos e adiamento é lembrado."""
+        first_sat = datetime(2026, 12, 5, 10, 0)
+        regular_sat = datetime(2026, 12, 12, 10, 0)
+        self.assertTrue(is_first_saturday_of_month(first_sat))
+        self.assertFalse(is_first_saturday_of_month(regular_sat))
+
+        weather = WeatherSnapshot(rain_mm_window=10.0, max_wind_kmh=20.0)
+        monthly_digest = build_saturday_garden_digest(reference_date=first_sat, weather=weather)
+        short_digest = build_saturday_garden_digest(
+            reference_date=regular_sat,
+            weather=weather,
+            recent_care_logs=[
+                {"plant_name": "rotina-20261205", "action_type": "Adiado 1 semana", "status": "snoozed"}
+            ],
+        )
+
+        self.assertIn("1º Sábado do Mês", monthly_digest)
+        self.assertIn("Resumo Mensal", monthly_digest)
+        self.assertIn("Check Rápido do Jardim", short_digest)
+        self.assertNotIn("Resumo Mensal", short_digest)
+        self.assertIn("Adiado da semana passada", short_digest)
+        self.assertGreater(len(monthly_digest), len(short_digest))
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            db = MinhaCasaDB(Path(tmp_dir) / "test.db")
+            self.assertFalse(db.has_garden_digest_run("20261212"))
+            db.record_garden_digest_run("20261212", is_monthly=False)
+            self.assertTrue(db.has_garden_digest_run("20261212"))
 
 
 if __name__ == "__main__":

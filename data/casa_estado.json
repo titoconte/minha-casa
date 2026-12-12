@@ -1,36 +1,42 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "projeto": {
     "nome": "Minha Casa",
     "cidade_clima": "Florianópolis/SC (Subtropical úmido / influência litorânea)",
     "obsidian_vault": "C:\\Users\\titoc\\OneDrive\\Documentos\\obsidian\\Minha-Casa",
+    "portal_vercel_url": "https://minha-casa-git-main-titoconte-5652s-projects.vercel.app/",
     "pilares": [
       "pequenas-reformas",
       "decoracao",
       "jardinagem"
     ],
     "agendamentos_ativos": [
+      "MinhaCasa-Avisos-Jardim-Sabado (Sábado 10:00 — Sazonalidade, Clima Floripa, Poda & Adubação)",
       "MinhaCasa-Sugestoes-Ambientes-Materiais (Segunda e Sexta 11:00)",
       "MinhaCasa-CasaJardim-Research-Radar (Quarta 13:00)",
       "MinhaCasa-UX-UI-Auditor (Quarta 13:35)",
       "MinhaCasa-Telegram-Bot-AutoStart (AtLogOn)"
     ],
-    "atualizado_em": "2026-12-11"
+    "atualizado_em": "2026-12-12"
   },
   "perfil_imovel": {
     "tipo": "Casa própria",
     "regime": "Próprio (liberdade para reformas e intervenções permanentes)",
-    "estilo_desejado": "A refinar com fotos do Sprint 01",
+    "iluminacao_interna": "Casa muito iluminada (ótima para flores e vasos indoor)",
+    "estilo_desejado": "Vasos coloridos/artesanais (cerâmica autoral), cimento queimado e tijolo à vista",
+    "preferencia_compras": "Lojas físicas em Florianópolis/Grande Floripa e ceramistas autorais no Sul da Ilha e Lagoa (evitar compras online como padrão)",
     "orcamento_sprint_min_brl": 1500,
     "orcamento_sprint_max_brl": 5000,
     "possui_pets": true,
     "pets": [
       "cachorro"
     ],
+    "comportamento_pets": "Cães não mexem em vasos, apenas no que está plantado direto no chão; manter espécies tóxicas elevadas e recolher folhas/frutos caídos.",
     "restricoes_criticas": [
-      "100% plantas pet-safe (não tóxicas para cães) em áreas acessíveis",
+      "100% plantas pet-safe (não tóxicas para cães) em áreas acessíveis e no chão",
       "Proibido usar torta de mamona como adubo (altamente tóxica para cães); usar húmus de minhoca ou bokashi pet-safe",
-      "Priorizar ferragens inox 304, tintas antimofo e materiais resistentes à umidade/maresia de Florianópolis"
+      "Priorizar ferragens inox 304, tintas antimofo e materiais resistentes à umidade/maresia de Florianópolis",
+      "Priorizar lojas físicas de Florianópolis e ceramistas locais do Sul da Ilha e Lagoa"
     ],
     "ferramentas_disponiveis": []
   },
@@ -39,20 +45,22 @@
       "id": "jardim-quintal-varanda",
       "nome": "Jardim / Quintal / Varanda",
       "prioridade": "alta-sprint-01",
-      "orientacao_solar": "a-levantar-com-fotos",
+      "orientacao_solar": "Zonas mapeadas: parede meia-sombra (limoeiro/bananeira) + áreas de sol pleno",
       "area_m2": null,
-      "status": "aguardando-fotos-e-medidas",
-      "fotos_antes": [],
+      "status": "em-planejamento-ativo",
+      "fotos_antes": [
+        "assets/fotos-antes/jardim-quintal-varanda/20261211-132930-telegram.jpg"
+      ],
       "simulacoes_depois": [],
       "nota_doc": "docs/ambientes/jardim-quintal-varanda.md"
     },
     {
       "id": "sala",
-      "nome": "Sala de Estar / Jantar",
-      "prioridade": "backlog",
-      "orientacao_solar": "a-definir",
+      "nome": "Sala de Estar / Jantar (Cultivo Indoor Iluminado)",
+      "prioridade": "alta-indoor",
+      "orientacao_solar": "Casa muito iluminada (luz indireta forte + janela clara)",
       "area_m2": null,
-      "status": "backlog",
+      "status": "catalogo-flores-definido",
       "fotos_antes": [],
       "simulacoes_depois": [],
       "nota_doc": "docs/ambientes/template-ambiente.md"
@@ -62,12 +70,55 @@
     {
       "id": "sprint-01-jardim-quintal-varanda",
       "ambiente_id": "jardim-quintal-varanda",
-      "titulo": "Sprint 01 — Revitalização do Jardim / Quintal / Varanda (Pet-Safe Floripa)",
+      "titulo": "Sprint 01 — Horta Completa, Frutíferas (Mirtilo/Amora) & Flores Indoor (Pet-Safe Floripa)",
       "orcamento_faixa_brl": "1500-5000",
-      "status": "diagnostico-fotos-pendente"
+      "status": "plano-ativo-no-portal"
     }
   ],
-  "catalogo_plantas": [],
+  "catalogo_plantas": [
+    { "id": "salsinha", "nome": "Salsinha", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "hortela", "nome": "Hortelã", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": false, "alerta_pet": "elevada-oleo-forte", "poda_meses_ideais": [9, 10, 11, 12, 1, 2, 3], "status": "planejada" },
+    { "id": "cebolinha", "nome": "Cebolinha", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": false, "alerta_pet": "toxica-allium-altura-170cm", "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "alho-poro", "nome": "Alho-poró", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": false, "alerta_pet": "toxico-allium-altura-170cm", "poda_meses_ideais": [4, 5, 6, 7, 8, 9], "status": "planejada" },
+    { "id": "sete-ervas", "nome": "Vaso de 7 Ervas", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": false, "alerta_pet": "toxico-altura-160cm-recolher-folhas", "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "gengibre", "nome": "Gengibre", "categoria": "tempero", "zona": "zona-2-chao-sombra", "pet_safe": true, "poda_meses_ideais": [6, 7, 8], "status": "planejada" },
+    { "id": "alecrim", "nome": "Alecrim", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "tomilho", "nome": "Tomilho", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "calendula", "nome": "Calêndula", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "erva-doce", "nome": "Erva-doce (Funcho)", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [8, 9, 10], "status": "planejada" },
+    { "id": "quiabo", "nome": "Quiabo", "categoria": "hortalica", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [11, 12, 1, 2, 3], "status": "planejada" },
+    { "id": "alface", "nome": "Alface (Crespa / Lisa)", "categoria": "hortalica", "zona": "zona-1-parede", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "mirtilo", "nome": "Mirtilo (Vaccinium ~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "solo_acido_ph": "4.5-5.2", "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
+    { "id": "amora", "nome": "Pé de Amora (~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
+    { "id": "tomate-cereja", "nome": "Tomate-cereja Pendente", "categoria": "hortalica", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "suspenso-170cm", "poda_meses_ideais": [9, 10, 11, 12, 1, 2], "status": "planejada" },
+    { "id": "pimentao", "nome": "Pimentão (Vermelho & Amarelo)", "categoria": "hortalica", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "folhas-irritam", "poda_meses_ideais": [9, 10, 11, 12, 1, 2], "status": "planejada" },
+    { "id": "pimenteira", "nome": "Pimenteira", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "elevada-com-pratinho-largo", "poda_meses_ideais": [7, 8, 9], "status": "planejada" },
+    { "id": "citronela", "nome": "Citronela", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "vaso-exclusivo-alto-varanda", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
+    { "id": "louro", "nome": "Louro", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "folhas-rigidas-proteger", "poda_meses_ideais": [8, 9], "status": "planejada" },
+    { "id": "capim-cidreira", "nome": "Capim-cidreira", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "toxico-atrai-mordida", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
+    { "id": "orquidea-phalaenopsis", "nome": "Orquídea Phalaenopsis", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "orquidea-oncidium", "nome": "Orquídea Oncidium (Chuva-de-Ouro)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11], "status": "planejada" },
+    { "id": "orquidea-dendrobium", "nome": "Orquídea Dendrobium", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11], "status": "planejada" },
+    { "id": "violeta-africana", "nome": "Violeta-Africana (Saintpaulia)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "gloxinia", "nome": "Gloxínia (Sinningia speciosa)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [4, 5], "status": "planejada" },
+    { "id": "primula-do-cabo", "nome": "Prímula-do-Cabo (Streptocarpus)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "bromelia-guzmania", "nome": "Bromélia Guzmania", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11], "status": "planejada" },
+    { "id": "bromelia-vriesea", "nome": "Bromélia Vriesea", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11], "status": "planejada" },
+    { "id": "calathea-acafrao", "nome": "Calathea-Açafrão (Goeppertia crocata)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "gerbera", "nome": "Gérbera de Vaso (Gerbera jamesonii)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
+    { "id": "beijo-turco", "nome": "Beijo-Turco / Impatiens", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
+    { "id": "flor-de-maio", "nome": "Flor-de-Maio (Schlumbergera)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [8, 9], "status": "planejada" },
+    { "id": "flor-de-cera", "nome": "Flor-de-Cera (Hoya carnosa)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10], "status": "planejada" },
+    { "id": "planta-batom", "nome": "Planta-Batom (Aeschynanthus radicans)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 3], "status": "planejada" },
+    { "id": "planta-peixinho", "nome": "Planta-Peixinho (Nematanthus)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 3], "status": "planejada" },
+    { "id": "peperomia-scandens", "nome": "Peperômia-Scandens (Gêmea segura da Jiboia)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
+    { "id": "clorofito", "nome": "Clorofito / Gravatinha", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "samambaia-americana", "nome": "Samambaia-Americana", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [8, 9, 10], "status": "planejada" },
+    { "id": "ripsalis", "nome": "Ripsális (Cacto-Macarrão)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10], "status": "planejada" },
+    { "id": "colar-de-coracoes", "nome": "Colar-de-Corações (Ceropegia woodii)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 3], "status": "planejada" },
+    { "id": "brilhantina", "nome": "Brilhantina (Pilea depressa)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
+    { "id": "jiboia", "nome": "Jiboia (Epipremnum aureum)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": false, "alerta_pet": "toxica-oxalato-somente-suporte-180cm-recolher-folhas", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "avaliar-com-alerta" }
+  ],
   "orcamento": {
     "moeda": "BRL",
     "itens": []

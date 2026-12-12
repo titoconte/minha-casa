@@ -15,6 +15,9 @@ tags:
 
 # Plano PO — Portal Estático na Vercel para Planos Interativos
 
+> [!success] Site Publicado
+> **URL no ar:** https://minha-casa-git-main-titoconte-5652s-projects.vercel.app/
+
 ## 1. Objetivo & Escopo
 Permitir acesso rápido pelo celular e navegador aos planos HTML interativos do projeto **Minha Casa** via **Vercel**, sem quebrar o deploy por causa do `requirements.txt` do bot Python e sem expor arquivos privados (`.env`, `data/casa_estado.json`, `data/minha_casa.db`, `logs/` ou `assets/fotos-antes/`).
 

@@ -41,9 +41,11 @@ from minha_casa.core.cli_suggestions import (
 from minha_casa.core.config import Settings, load_settings
 from minha_casa.core.db import MinhaCasaDB
 from minha_casa.core.garden_schedule import (
+    PetSafeViolationError,
     build_saturday_digest_keyboard,
     build_saturday_garden_digest,
     fetch_floripa_weather,
+    format_12_month_calendar_summary,
 )
 
 def configure_bot_logging(log_file: Path) -> None:
@@ -421,6 +423,7 @@ class MinhaCasaBotApp:
             "Você pode:\n"
             "- Mandar **qualquer mensagem ou foto** de um cômodo, planta ou problema;\n"
             "- Usar `/jardim` para ver o resumo de sazonalidade, clima de Floripa e janelas de poda;\n"
+            "- Usar `/calendario` para consultar o calendário dos 12 meses calibrado para Floripa;\n"
             "- Usar `/sos <sintoma>` (ou mandar foto) para diagnóstico **SOS Planta 100% pet-safe**;\n"
             "- Usar `/insumos` para controlar substrato, turfa, húmus e bokashi em casa;\n"
             "- Usar `/problema <descrição>` ou `/pesquisar <tema>` para soluções com materiais reais."
@@ -496,6 +499,25 @@ class MinhaCasaBotApp:
         text, markup = self._build_garden_digest_payload()
         await self._reply_formatted(update.effective_message, text, reply_markup=markup)
 
+    async def cmd_calendario(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Exibe o calendário resumido dos 12 meses de jardinagem calibrado para Florianópolis."""
+        chat_id = await self._guard_chat(update)
+        if chat_id is None or update.effective_message is None:
+            return
+        text = format_12_month_calendar_summary(datetime.now().month)
+        await self._reply_formatted(
+            update.effective_message,
+            text,
+            reply_markup=InlineKeyboardMarkup(
+                [
+                    [
+                        InlineKeyboardButton("🌿 Check do Jardim", callback_data="menu:garden"),
+                        InlineKeyboardButton("🏠 Menu Principal", callback_data="menu:home"),
+                    ]
+                ]
+            ),
+        )
+
     async def cmd_insumos(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Exibe a lista interativa de insumos pet-safe em casa."""
         chat_id = await self._guard_chat(update)
@@ -527,13 +549,17 @@ class MinhaCasaBotApp:
             title=f"SOS Planta: {symptom[:65]}",
             description=symptom,
         )
-        self.db.log_garden_care(
-            plant_name=symptom[:60],
-            action_type="SOS Planta",
-            status="open",
-            notes=symptom,
-            chat_id=chat_id,
-        )
+        try:
+            self.db.log_garden_care(
+                plant_name=symptom[:60],
+                action_type="SOS Planta",
+                status="open",
+                notes=symptom,
+                chat_id=chat_id,
+            )
+        except PetSafeViolationError as exc:
+            await self._reply_formatted(update.effective_message, f"🚫 **{exc}**")
+            return
         thread_id = getattr(update.effective_message, "message_thread_id", None)
         self._spawn_background(
             self._dispatch_research_task(
@@ -823,6 +849,20 @@ class MinhaCasaBotApp:
                     follow_up_text=digest_text,
                     follow_up_markup=digest_markup,
                 )
+            elif action == "calendar":
+                await confirm_and_delete_callback_message(
+                    query,
+                    confirmation_text="📅 Abrindo Calendário de 12 Meses para Floripa.",
+                    follow_up_text=format_12_month_calendar_summary(datetime.now().month),
+                    follow_up_markup=InlineKeyboardMarkup(
+                        [
+                            [
+                                InlineKeyboardButton("🌿 Voltar ao Jardim", callback_data="menu:garden"),
+                                InlineKeyboardButton("🏠 Menu Principal", callback_data="menu:home"),
+                            ]
+                        ]
+                    ),
+                )
             elif action == "supplies":
                 sup_text, sup_markup = self._build_supplies_payload()
                 await confirm_and_delete_callback_message(
@@ -1097,6 +1137,7 @@ def build_application(settings: Settings) -> Application:
     app.add_handler(CommandHandler(["start", "menu", "ajuda", "help"], controller.cmd_start))
     app.add_handler(CommandHandler("status", controller.cmd_status))
     app.add_handler(CommandHandler(["jardim", "poda"], controller.cmd_jardim))
+    app.add_handler(CommandHandler("calendario", controller.cmd_calendario))
     app.add_handler(CommandHandler("sos", controller.cmd_sos))
     app.add_handler(CommandHandler("insumos", controller.cmd_insumos))
     app.add_handler(CommandHandler("ambiente", controller.cmd_ambiente))

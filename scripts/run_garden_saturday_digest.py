@@ -21,14 +21,22 @@ from minha_casa.core.garden_schedule import (  # noqa: E402
     build_saturday_digest_keyboard,
     build_saturday_garden_digest,
     fetch_floripa_weather,
+    is_first_saturday_of_month,
 )
 
 
-async def send_saturday_garden_digest(dry_run: bool = False) -> int:
-    """Monta e envia o resumo de sábado às 10h ao chat principal do Telegram (ou imprime em --dry-run)."""
+async def send_saturday_garden_digest(dry_run: bool = False, force: bool = False) -> int:
+    """Monta e envia o aviso de sábado 10h com idempotência diária e resumo mensal no 1º sábado."""
     settings = load_settings()
     db = MinhaCasaDB(settings.db_path)
     now = datetime.now()
+    date_slug = now.strftime("%Y%m%d")
+    is_monthly = is_first_saturday_of_month(now)
+
+    if not dry_run and not force and db.has_garden_digest_run(date_slug):
+        print(f"AVISO: Aviso de jardim para {date_slug} já foi enviado hoje (use --force para reenviar).")
+        return 0
+
     weather = fetch_floripa_weather()
     low_supplies = [s["name"] for s in db.list_garden_supplies(status="low")]
     recent_logs = db.list_garden_care_logs(limit=5)
@@ -37,6 +45,7 @@ async def send_saturday_garden_digest(dry_run: bool = False) -> int:
         weather=weather,
         low_supplies=low_supplies,
         recent_care_logs=recent_logs,
+        include_monthly_summary=is_monthly,
     )
 
     if dry_run:
@@ -80,7 +89,9 @@ async def send_saturday_garden_digest(dry_run: bool = False) -> int:
         send_kwargs.pop("parse_mode", None)
         await bot.send_message(**send_kwargs)
 
-    print(f"OK: Resumo de jardim de sábado enviado para o chat {chat_id}.")
+    db.record_garden_digest_run(date_slug=date_slug, is_monthly=is_monthly)
+    mode_label = "1º sábado (com resumo mensal)" if is_monthly else "sábado curto"
+    print(f"OK: Aviso de jardim ({mode_label}) enviado para o chat {chat_id}.")
     return 0
 
 
@@ -94,13 +105,18 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
         action="store_true",
         help="Apenas imprime o resumo gerado sem enviar ao Telegram.",
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Força o reenvio mesmo que o aviso já tenha sido registrado hoje.",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: List[str] | None = None) -> int:
     """Ponto de entrada CLI do resumo semanal de sábado às 10h."""
     args = parse_args(sys.argv[1:] if argv is None else argv)
-    return asyncio.run(send_saturday_garden_digest(dry_run=args.dry_run))
+    return asyncio.run(send_saturday_garden_digest(dry_run=args.dry_run, force=args.force))
 
 
 if __name__ == "__main__":

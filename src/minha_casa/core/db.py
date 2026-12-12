@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Set
 
+from minha_casa.core.garden_schedule import validate_pet_safe_garden_input
+
 
 def utc_now_iso() -> str:
     """Retorna o timestamp UTC atual no formato ISO-8601."""
@@ -113,6 +115,12 @@ class MinhaCasaDB:
                     note TEXT NOT NULL DEFAULT '',
                     status TEXT NOT NULL DEFAULT 'low',
                     updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS garden_digest_runs (
+                    date_slug TEXT PRIMARY KEY,
+                    is_monthly INTEGER NOT NULL DEFAULT 0,
+                    sent_at TEXT NOT NULL
                 );
                 """
             )
@@ -319,7 +327,8 @@ class MinhaCasaDB:
         pet_safe: bool = True,
         source_report: Optional[str] = None,
     ) -> Optional[int]:
-        """Insere uma nova sugestão com materiais reais sem duplicar títulos já cadastrados."""
+        """Insere uma nova sugestão com materiais reais sem duplicar títulos e aplicando a trava pet-safe."""
+        validate_pet_safe_garden_input(title, summary, json.dumps(materials, ensure_ascii=False))
         now = utc_now_iso()
         materials_json = json.dumps(materials, ensure_ascii=False)
         with self._connect() as conn:
@@ -428,7 +437,8 @@ class MinhaCasaDB:
         notes: str = "",
         chat_id: Optional[int] = None,
     ) -> int:
-        """Registra uma ação de cuidado no jardim (poda, adubação, transplante, rotina ou adiamento)."""
+        """Registra uma ação de cuidado no jardim aplicando a trava pet-safe contra torta de mamona."""
+        validate_pet_safe_garden_input(plant_name, action_type, notes)
         now = utc_now_iso()
         with self._connect() as conn:
             cur = conn.execute(
@@ -505,6 +515,27 @@ class MinhaCasaDB:
                 "SELECT * FROM garden_supplies WHERE id = ?", (supply_id,)
             ).fetchone()
             return dict(updated) if updated else None
+
+    def has_garden_digest_run(self, date_slug: str) -> bool:
+        """Verifica se o aviso automático de sábado já foi enviado na data informada (evita spam duplicado)."""
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT 1 FROM garden_digest_runs WHERE date_slug = ? LIMIT 1",
+                (date_slug,),
+            ).fetchone()
+            return row is not None
+
+    def record_garden_digest_run(self, date_slug: str, is_monthly: bool = False) -> None:
+        """Registra o envio concluído do aviso de sábado para garantir idempotência no mesmo dia."""
+        now = utc_now_iso()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO garden_digest_runs (date_slug, is_monthly, sent_at)
+                VALUES (?, ?, ?)
+                """,
+                (date_slug, 1 if is_monthly else 0, now),
+            )
 
     def export_agent_context(self) -> Dict[str, Any]:
         """Consolida problemas abertos e histórico recente de sugestões para orientar os agentes pesquisadores."""

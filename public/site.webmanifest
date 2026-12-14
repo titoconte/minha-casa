@@ -1,0 +1,58 @@
+{
+  "id": "/",
+  "name": "Minha Casa — Planos & Jardim",
+  "short_name": "Minha Casa",
+  "description": "Guias interativos de reformas, decoração e jardinagem pet-safe em Florianópolis com acesso offline.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1f4b38",
+  "background_color": "#f6f4ee",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plano Completo da Horta, Frutíferas & Jardim Ind",
+      "short_name": "Plano Completo da Horta,",
+      "description": "Guia instalável (PWA) calibrado para Florianópolis: 53 espécies mapeadas (16 já em casa, incluindo Couve, Peixinho-da-ho",
+      "url": "/planos/plano-horta-temperos-floripa.html",
+      "icons": [
+        {
+          "src": "/web-app-manifest-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

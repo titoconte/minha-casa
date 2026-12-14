@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1f4b38" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Minha Casa" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Minha Casa — Horta, Frutíferas &amp; Jardim Indoor (Floripa Pet-Safe)</title>
   <style>
     :root {
@@ -855,6 +864,58 @@
 
     .phase2-details summary::-webkit-details-marker { display: none; }
     .phase2-details[open] summary { margin-bottom: 10px; }
+
+    /* PWA Install Bar & Em-Casa Chips */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pwa-install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f6f4ee;
+      color: var(--primary);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .pwa-install-btn:active { transform: scale(0.97); }
+    .pwa-install-btn.hidden { display: none; }
+
+    .portal-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .herb-chip.inhome-chip {
+      background: #e7f6ec;
+      border-color: #9ad2b0;
+      color: #14532d;
+    }
+
+    .herb-chip.sos-chip {
+      background: #fff5e0;
+      border-color: #ebc272;
+      color: #8c5600;
+    }
   </style>
 </head>
 <body>
@@ -863,16 +924,21 @@
       <div class="badge-row">
         <span class="hero-badge">📍 Florianópolis / SC</span>
         <span class="hero-badge">🐾 Pet-Safe (Cães)</span>
-        <span class="hero-badge">🏡 5 Zonas (Externa + Indoor)</span>
+        <span class="hero-badge">🏡 16 Plantas em Casa</span>
         <span class="hero-badge">🕙 Avisos Sábado 10h</span>
       </div>
       <h1>Plano Completo da Horta, Frutíferas &amp; Jardim Indoor</h1>
-      <p>Guia interativo calibrado para Florianópolis: 20 espécies externas (incluindo Mirtilo, Amora, 7 Ervas, Pimenteira, Citronela e Calêndula), 15 flores fáceis + 6 pendentes indoor, poda/sazonalidade, diário de transplante e lojas físicas da Ilha.</p>
+      <p>Guia instalável (PWA) calibrado para Florianópolis: 53 espécies mapeadas (16 já em casa, incluindo Couve, Peixinho-da-horta, Ora-pro-nóbis, Manjericão, Orégano, Boldo, Pimenta Biquinho, Abacaxi, Campânula e Maranta-cinza), poda/sazonalidade, diário e lojas físicas da Ilha.</p>
+
+      <div class="hero-actions">
+        <button type="button" id="pwa-install-btn" class="pwa-install-btn" onclick="triggerPwaInstall()">📲 Instalar App no Celular</button>
+        <a class="portal-back-link" href="/">← Início Minha Casa</a>
+      </div>
 
       <div class="kpi-strip">
         <div class="kpi">
-          <strong>42</strong>
-          <span>Horta + Frutas + Indoor</span>
+          <strong>53</strong>
+          <span>16 em Casa + Catálogo</span>
         </div>
         <div class="kpi">
           <strong>5 Zonas</strong>
@@ -912,6 +978,32 @@
             <span>Checklist Sáb</span>
             <small>Rotina Quintal</small>
           </button>
+        </div>
+
+        <div class="card" style="border-left:5px solid var(--safe-fg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>🏡 Já em Casa Agora (16 Plantas Ativas · 14/12)</h3>
+            <span class="tag tag-safe">Atualizado pós-Junkes</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Toque direto em qualquer planta que você já tem em casa para ver solo, adubação pet-safe e alertas ativos.</p>
+          <div class="herb-chips">
+            <button class="herb-chip sos-chip" onclick="openHerb('maranta-cinza')">🩺 Maranta-cinza (SOS Cochonilha)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('ora-pro-nobis')">🌿 Ora-pro-nóbis</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('couve')">🥬 Couve</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('peixinho-da-horta')">🐟 Peixinho-da-horta</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('manjericao')">🌿 Manjericão</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('alecrim')">🌲 Alecrim</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('tomilho')">🌱 Tomilho</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('oregano')">🌿 Orégano (Elevado)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('boldo')">🍃 Boldo (Elevado)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('pimenta-biquinho')">🌶️ Pimenta Biquinho (Elevada)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('capim-cidreira')">🌾 Capim-limão (Elevado)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('mirtilo')">🫐 Mirtilo (~1m)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('amora')">🍇 Pé de Amora (~1m)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('abacaxi')">🍍 Abacaxi</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('campanula')">🔔 Campânula</button>
+            <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-phalaenopsis')">🌸 Orquídeas</button>
+          </div>
         </div>
 
         <h2 class="section-title">🗺️ Distribuição Completa (Externa + Dentro de Casa)</h2>
@@ -969,16 +1061,21 @@
             <h3>3. Sol Pleno — Acesso Livre &amp; Frutíferas (100% Pet-Safe)</h3>
             <span class="tag tag-safe">🟢 Seguro p/ Cães • 5h–6h+ sol</span>
           </div>
-          <p>Espécies de sol forte 100% seguras para os cães — incluindo o <strong>Mirtilo (~1m, solo ácido)</strong> e o <strong>Pé de Amora (~1m)</strong> que já estão em casa aguardando transplante, além da <strong>Calêndula</strong> em consórcio com Alecrim e Tomilho.</p>
+          <p>Espécies de sol forte 100% seguras para os cães — incluindo as que <strong>já estão em casa</strong>: <strong>Couve</strong>, <strong>Peixinho-da-horta</strong> (sem molhar folhas!), <strong>Ora-pro-nóbis</strong> (limpar matinhos + adubar), <strong>Manjericão</strong>, <strong>Alecrim</strong>, <strong>Tomilho</strong>, <strong>Mirtilo (~1m, solo ácido)</strong>, <strong>Pé de Amora (~1m)</strong> e <strong>Abacaxi</strong>.</p>
           <div class="herb-chips">
-            <button class="herb-chip" onclick="openHerb('alecrim')">🌲 Alecrim</button>
-            <button class="herb-chip" onclick="openHerb('tomilho')">🌱 Tomilho (repelente suave)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('couve')">🥬 Couve (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('peixinho-da-horta')">🐟 Peixinho-da-horta (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('ora-pro-nobis')">🌿 Ora-pro-nóbis (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('manjericao')">🌿 Manjericão (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('alecrim')">🌲 Alecrim (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('tomilho')">🌱 Tomilho (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('mirtilo')">🫐 Mirtilo (~1m · Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('amora')">🍇 Pé de Amora (~1m · Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('abacaxi')">🍍 Abacaxi (Em Casa)</button>
             <button class="herb-chip" onclick="openHerb('calendula')">🌼 Calêndula</button>
             <button class="herb-chip" onclick="openHerb('erva-doce')">🌾 Erva-doce (solo)</button>
             <button class="herb-chip" onclick="openHerb('quiabo')">🫛 Quiabo</button>
             <button class="herb-chip" onclick="openHerb('alface')">🥬 Alface (base do quiabo)</button>
-            <button class="herb-chip" onclick="openHerb('mirtilo')">🫐 Mirtilo (~1m · Transplante)</button>
-            <button class="herb-chip" onclick="openHerb('amora')">🍇 Pé de Amora (~1m · Transplante)</button>
           </div>
         </div>
 
@@ -987,27 +1084,31 @@
             <h3>4. Sol Pleno — Suspenso, Elevado &amp; Protegido</h3>
             <span class="tag tag-danger">🪴 Elevado / Pratinho largo • 6h+ sol</span>
           </div>
-          <p>Os cães não mexem nos vasos, apenas no chão: por isso <strong>Tomate-cereja</strong> vai suspenso (1,70m+), <strong>Pimenteira</strong> fica elevada com <strong>pratinho largo embaixo</strong> (segura frutos que caírem), e a <strong>Citronela</strong> vai em vaso grande exclusivo elevado perto da varanda para espantar mosquitos.</p>
+          <p>Os cães não mexem nos vasos, apenas no chão: por isso <strong>Orégano</strong> (na jardineira elevada com Alecrim + Tomilho), <strong>Boldo</strong> (vaso exclusivo elevado), <strong>Pimenta Biquinho</strong> (com pratinho largo), <strong>Capim-limão</strong>, <strong>Tomate-cereja</strong> (1,70m+) e <strong>Citronela</strong> ficam no alto fora do alcance.</p>
           <div class="herb-chips">
+            <button class="herb-chip danger-chip" onclick="openHerb('oregano')">🌿 Orégano (Em Casa · Elevado)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('boldo')">🍃 Boldo (Em Casa · Elevado)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('pimenta-biquinho')">🌶️ Pimenta Biquinho (Em Casa)</button>
+            <button class="herb-chip danger-chip" onclick="openHerb('capim-cidreira')">🌾 Capim-limão (Em Casa)</button>
             <button class="herb-chip danger-chip" onclick="openHerb('tomate-cereja')">🍒 Tomate-cereja (Suspenso)</button>
             <button class="herb-chip danger-chip" onclick="openHerb('pimenteira')">🌶️ Pimenteira (c/ pratinho)</button>
             <button class="herb-chip danger-chip" onclick="openHerb('citronela')">🌾 Citronela (Vaso 25–30L)</button>
             <button class="herb-chip" onclick="openHerb('pimentao')">🫑 Pimentão Verm./Amar.</button>
             <button class="herb-chip" onclick="openHerb('louro')">🍃 Louro</button>
-            <button class="herb-chip danger-chip" onclick="openHerb('capim-cidreira')">🌾 Capim-cidreira</button>
           </div>
         </div>
 
         <div class="card zone-card indoor">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <h3>5. Cultivos Dentro de Casa (Indoor · Casa Muito Iluminada)</h3>
-            <span class="tag tag-indoor">🏡 15 Flores + 6 Pendentes Pet-Safe</span>
+            <span class="tag tag-indoor">🏡 16 Flores + Maranta + 6 Pendentes Pet-Safe</span>
           </div>
-          <p>Casa muito iluminada + umidade de Floripa = combinação perfeita para <strong>flores fáceis em vasos</strong> (cachepôs neutros de cerâmica ou cimento queimado para destacar as cores), <strong>pendentes seguras</strong> e bancada de temperos/microverdes.</p>
+          <p>Casa muito iluminada + umidade de Floripa = cenário ótimo para as que <strong>já estão em casa</strong> (<strong>Orquídeas</strong>, <strong>Campânula</strong> em canto interno claro/ventilado e <strong>Maranta-cinza / Ctenanthe</strong> em tratamento SOS contra cochonilha), além do catálogo de flores e pendentes pet-safe.</p>
 
-          <div class="check-group-title" style="margin-top:10px;">🌸 11 Flores de Mesa, Aparador &amp; Janela (100% Pet-Safe)</div>
+          <div class="check-group-title" style="margin-top:10px;">🌸 Flores de Mesa, Aparador &amp; Janela (100% Pet-Safe)</div>
           <div class="herb-chips">
-            <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-phalaenopsis')">🌸 Orquídea Phalaenopsis</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('orquidea-phalaenopsis')">🌸 Orquídea Phalaenopsis (Em Casa)</button>
+            <button class="herb-chip inhome-chip" onclick="openHerb('campanula')">🔔 Campânula / Flor-de-Sino (Em Casa)</button>
             <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-oncidium')">🌼 Orquídea Oncidium</button>
             <button class="herb-chip indoor-chip" onclick="openHerb('orquidea-dendrobium')">🌺 Orquídea Dendrobium</button>
             <button class="herb-chip indoor-chip" onclick="openHerb('violeta-africana')">💜 Violeta-Africana</button>
@@ -1020,8 +1121,9 @@
             <button class="herb-chip indoor-chip" onclick="openHerb('beijo-turco')">🌸 Beijo-Turco</button>
           </div>
 
-          <div class="check-group-title" style="margin-top:12px;">🪴 4 Flores Pendentes + 6 Pendentes Folhosas (Pet-Safe) + Alerta Jiboia</div>
+          <div class="check-group-title" style="margin-top:12px;">🪴 Folhagens, Flores Pendentes &amp; Pendentes (Pet-Safe) + Alerta Jiboia</div>
           <div class="herb-chips">
+            <button class="herb-chip sos-chip" onclick="openHerb('maranta-cinza')">🩺 Maranta-cinza / Ctenanthe (Em Casa · SOS)</button>
             <button class="herb-chip indoor-chip" onclick="openHerb('flor-de-maio')">🌺 Flor-de-Maio</button>
             <button class="herb-chip indoor-chip" onclick="openHerb('flor-de-cera')">⭐ Flor-de-Cera (Hoya)</button>
             <button class="herb-chip indoor-chip" onclick="openHerb('planta-batom')">💄 Planta-Batom</button>
@@ -1053,7 +1155,25 @@
         <div class="check-group-title">✅ Combinações que dão super certo</div>
 
         <div class="card combo-card">
-          <div class="combo-pair">🌲 Alecrim + 🌱 Tomilho + 🌼 Calêndula</div>
+          <div class="combo-pair">🌲 Alecrim + 🌱 Tomilho + 🌿 Orégano (Jardineira Mediterrânea Elevada · Em Casa)</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-danger">🔴 Manter no ALTO (Orégano irrita cães)</span>
+            <span class="tag tag-accent">☀️ Sol Pleno • Jardineira ≥ 20–25cm prof.</span>
+          </div>
+          <p><strong>Receita pronta:</strong> 2–3 cm argila expandida + manta bidim + <strong>70–80% Carolina Soil + 20–30% perlita/areia grossa lavada</strong> + 1–2 colheres de sopa de <strong>Bokashi pet-safe</strong> por litro misturado bem no meio da terra (nunca por cima). Alecrim no centro/ponta e Tomilho + Orégano pendendo nas laterais (20–25 cm entre mudas).</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🥬 Couve + 🌿 Manjericão (Parceiros de Canteiro/Rega · Em Casa)</div>
+          <div class="herb-meta" style="margin-bottom:8px;">
+            <span class="tag tag-safe">🟢 100% Pet-Safe</span>
+            <span class="tag tag-accent">☀️ Sol da Manhã / Pleno • Rega Regular</span>
+          </div>
+          <p>Ambos gostam de terra mais rica e úmida (bem diferente de Alecrim/Tomilho/Orégano). Plantar o <strong>Manjericão</strong> ao lado ou perto da <strong>Couve</strong> ajuda a espantar pragas naturalmente!</p>
+        </div>
+
+        <div class="card combo-card">
+          <div class="combo-pair">🌲 Alecrim + 🌱 Tomilho + 🌼 Calêndula (Se ficar no chão livre)</div>
           <div class="herb-meta" style="margin-bottom:8px;">
             <span class="tag tag-safe">🟢 100% Pet-Safe</span>
             <span class="tag tag-accent">☀️ Sol Pleno • Vaso/Jardineira 20–25L</span>
@@ -1115,7 +1235,12 @@
         </div>
 
         <div class="card combo-card avoid">
-          <div class="combo-pair">🍒 Tomate-cereja Pendente, 🌶️ Pimenteira, 🌿 7 Ervas, 🫚 Gengibre, 🍃 Louro &amp; 🌾 Capim-cidreira</div>
+          <div class="combo-pair">🌿 Manjericão, 🍃 Boldo, 🐟 Peixinho-da-horta, 🌿 Ora-pro-nóbis &amp; 🍍 Abacaxi — Melhor separados!</div>
+          <p><strong>Manjericão</strong> pede muito mais água que Alecrim/Tomilho/Orégano (se juntar, um murcha ou o outro apodrece). <strong>Boldo</strong> cresce rápido e sufoca vizinhos (vaso exclusivo elevado 25–30 cm). <strong>Peixinho-da-horta</strong> alastra em touceira e precisa de cuia larga 25–30 cm sem molhar as folhas. <strong>Ora-pro-nóbis</strong> e <strong>Abacaxi</strong> pedem espaço próprio ao sol.</p>
+        </div>
+
+        <div class="card combo-card avoid">
+          <div class="combo-pair">🍒 Tomate-cereja Pendente, 🌶️ Pimenteira / Biquinho, 🌿 7 Ervas, 🫚 Gengibre, 🍃 Louro &amp; 🌾 Capim-limão</div>
           <p>Cada um tem porte, peso suspenso, toxicidade ou raiz própria — funcionam muito melhor em vasos dedicados.</p>
         </div>
       </div>
@@ -1123,19 +1248,19 @@
 
     <!-- TAB 2: GUIA COMPLETO DE PLANTAS -->
     <section id="tab-temperos" class="tab-panel">
-      <h2 class="section-title">🌿 Guia das 42 Plantas (Externa + Indoor)</h2>
+      <h2 class="section-title">🌿 Guia das 53 Plantas (16 em Casa + Catálogo)</h2>
       <p class="section-sub">Cada ficha mostra o selo de poda para este mês e permite registrar <strong>Já podei</strong>, <strong>Já adubei</strong> ou <strong>Transplantei</strong>.</p>
 
-      <input type="search" id="plant-search" class="search-input" placeholder="🔎 Buscar planta (ex: mirtilo, orquídea, jiboia, citronela)..." oninput="renderHerbs(currentFilter)" />
+      <input type="search" id="plant-search" class="search-input" placeholder="🔎 Buscar planta (ex: maranta, couve, peixinho, boldo, campânula, mirtilo)..." oninput="renderHerbs(currentFilter)" />
 
       <div class="filters" id="herb-filters">
-        <button class="filter-btn active" data-filter="all">Todas (42)</button>
-        <button class="filter-btn" data-filter="em-casa">🏡 Em Casa (2)</button>
-        <button class="filter-btn" data-filter="tempero">🌿 Temperos (13)</button>
-        <button class="filter-btn" data-filter="hortalica">🍒 Hortaliças (4)</button>
-        <button class="filter-btn" data-filter="frutifera">🫐 Frutíferas (2)</button>
-        <button class="filter-btn" data-filter="flor-indoor">🌸 Flores Indoor (15)</button>
-        <button class="filter-btn" data-filter="pendente-indoor">🪴 Pendentes (7)</button>
+        <button class="filter-btn active" data-filter="all">Todas (53)</button>
+        <button class="filter-btn" data-filter="em-casa">🏡 Em Casa (16)</button>
+        <button class="filter-btn" data-filter="tempero">🌿 Temperos (19)</button>
+        <button class="filter-btn" data-filter="hortalica">🍒 Hortaliças (7)</button>
+        <button class="filter-btn" data-filter="frutifera">🫐 Frutíferas (3)</button>
+        <button class="filter-btn" data-filter="flor-indoor">🌸 Flores Indoor (16)</button>
+        <button class="filter-btn" data-filter="pendente-indoor">🪴 Folhagens/Pendentes (8)</button>
         <button class="filter-btn" data-filter="sol">☀️ Sol Pleno</button>
         <button class="filter-btn" data-filter="indoor">🏡 Indoor</button>
         <button class="filter-btn" data-filter="alerta-pet">⚠️ Atenção Pet</button>
@@ -1222,11 +1347,13 @@
         <p class="section-sub">Acompanhe datas de transplante (Mirtilo ~1m e Amora ~1m), última poda, adubação e floração/frutificação.</p>
 
         <div class="card">
-          <h3>🫐🍇 Ficha de Transplante Prioritário (Plantas já em Casa)</h3>
+          <h3>🫐🍇🌿 Ações Prioritárias (Plantas Já em Casa)</h3>
           <ul class="clean">
-            <li><strong>🫐 Mirtilo (~1 m):</strong> melhor manter em <strong>vaso grande 45–60L</strong> em Floripa para controlar a acidez (<strong>pH 4,5–5,2</strong>). Mistura: <strong>60% Turfa de Sphagnum / Carolina Soil + 30% Casca de Pínus moída + 10% Perlita</strong>.</li>
-            <li><strong>🍇 Pé de Amora (~1 m):</strong> pode ir <strong>direto para o chão</strong> (vira arvoreta carregada) ou para <strong>vaso 50–70L</strong> com drenagem reforçada (argila expandida + manta bidim) + terra vegetal + húmus de minhoca.</li>
-            <li><strong>💡 Calor de Floripa:</strong> faça o transplante sempre no <strong>fim da tarde</strong> mantendo o torrão inteiro e mantenha o solo úmido (sem encharcar) na primeira semana.</li>
+            <li><strong>🩺 Maranta-cinza / Ctenanthe (SOS Ativo 14/12 — Cochonilha-farinhenta):</strong> isolar vaso, passar <strong>álcool 70% no cotonete</strong> nos pontinhos brancos + lavar suavemente com <strong>água e detergente neutro (Ypê)</strong>, aplicar <strong>Forth Defende Óleo de Neem</strong> 1x/semana por 3 semanas (sempre no fim da tarde, cães afastados até secar) e trocar terra barrenta por mistura aerada (Carolina Soil + casca de pínus fina).</li>
+            <li><strong>🌿 Ora-pro-nóbis (Recuperação de Nitrogênio):</strong> arrancar todos os matinhos do vaso e enriquecer o solo com <strong>Carolina Soil + Húmus de Minhoca + 1–2 colheres de Bokashi pet-safe</strong> (ou transplantar para vaso 30–40L / muro com espinhos limpos nos primeiros 80 cm).</li>
+            <li><strong>🫐 Mirtilo (~1 m):</strong> vaso grande <strong>45–60L</strong> com solo ácido (<strong>pH 4,5–5,2</strong>): <strong>60% Turfa de Sphagnum / Carolina Soil + 30% Casca de Pínus moída + 10% Perlita</strong>.</li>
+            <li><strong>🍇 Pé de Amora (~1 m):</strong> <strong>direto no chão</strong> ou <strong>vaso 50–70L</strong> com drenagem reforçada (argila expandida + manta bidim) + terra vegetal + húmus de minhoca.</li>
+            <li><strong>💡 Calor de Floripa:</strong> faça transplantes e aplicações de Óleo de Neem sempre no <strong>fim da tarde</strong> (nunca no sol forte).</li>
           </ul>
         </div>
 
@@ -1336,10 +1463,10 @@
         <h3>🐾 Regra Real da Casa &amp; Semáforo Pet-Safe</h3>
         <p style="font-size:13px;color:var(--muted);"><em>Seus cães não mexem nos vasos, apenas no que está no chão — mas continuamos protegendo contra qualquer folha ou fruto que cair!</em></p>
         <ul class="clean">
-          <li><strong>🟢 100% Seguros (acesso livre externa + indoor):</strong> Alecrim, Tomilho, Calêndula, Gengibre, Erva-doce, Salsinha, Alface, Quiabo, <strong>Mirtilo</strong>, <strong>Pé de Amora</strong>, todas as <strong>15 Flores Indoor</strong> e as <strong>6 Pendentes Pet-Safe</strong> (incluindo Peperômia-Scandens).</li>
-          <li><strong>🟡 Atenção moderada (elevados / pratinho):</strong> Hortelã (evitar poejo), Louro, Pimentão, <strong>Pimenteira</strong> (pratinho largo para fruto não cair) e <strong>Citronela</strong> (vaso alto 25–30L).</li>
-          <li><strong>🔴 Tóxicos (obrigatório alto 1,60m–1,80m+ e recolher folhas caídas):</strong> Cebolinha, Alho-poró, <strong>Vaso de 7 Ervas</strong> (arruda/comigo-ninguém-pode), Capim-cidreira, Tomate-cereja (folhas/verdes) e <strong>Jiboia</strong> (oxalato de cálcio — preferir Peperômia-Scandens ou manter &gt;1,80m).</li>
-          <li><strong>🚫 Evitar comprar como "flor fácil de interior":</strong> Lírio-da-paz, Antúrio, Kalanchoe (Flor-da-fortuna) e Begônia — todos são tóxicos para cães.</li>
+          <li><strong>🟢 100% Seguros (acesso livre externa + indoor):</strong> <strong>Couve</strong>, <strong>Peixinho-da-horta</strong>, <strong>Ora-pro-nóbis</strong> *(atenção aos espinhos)*, <strong>Manjericão</strong>, <strong>Alecrim</strong>, <strong>Tomilho</strong>, Calêndula, Gengibre, Erva-doce, Salsinha, Alface, Quiabo, <strong>Mirtilo</strong>, <strong>Pé de Amora</strong>, <strong>Abacaxi</strong> *(pontas serrilhadas)*, <strong>Campânula</strong>, <strong>Maranta-cinza</strong>, todas as demais <strong>15 Flores Indoor</strong> e as <strong>6 Pendentes Pet-Safe</strong> (incluindo Peperômia-Scandens).</li>
+          <li><strong>🟡 Atenção moderada (elevados / pratinho):</strong> <strong>Orégano</strong> (óleos irritam — jardineira no alto c/ Alecrim + Tomilho), <strong>Pimenta Biquinho</strong> &amp; <strong>Pimenteira</strong> (pratinho largo para fruto não cair), Hortelã (evitar poejo), Louro, Pimentão e <strong>Citronela</strong> (vaso alto 25–30L).</li>
+          <li><strong>🔴 Tóxicos / Irritantes (obrigatório alto 1,60m–1,80m+ e recolher folhas caídas):</strong> <strong>Boldo</strong> (forscolina/óleos), <strong>Capim-limão / Capim-cidreira</strong> (tóxico ASPCA + folhas cortantes), Cebolinha, Alho-poró, <strong>Vaso de 7 Ervas</strong> (arruda/comigo-ninguém-pode), Tomate-cereja (folhas/verdes) e <strong>Jiboia</strong> (oxalato de cálcio — preferir Peperômia-Scandens ou manter &gt;1,80m).</li>
+          <li><strong>🚫 Evitar comprar como "flor fácil de interior":</strong> Lírio-da-paz, Antúrio, Kalanchoe (Flor-da-fortuna), Azaleia, Lírios e Begônia — todos são tóxicos para cães.</li>
         </ul>
       </div>
 
@@ -1402,7 +1529,7 @@
   <div class="toast" id="toast">Salvo!</div>
 
   <script>
-    // Catálogo completo: 13 temperos/aromáticas + 4 hortaliças + 2 frutíferas + 15 flores indoor + 7 pendentes (6 pet-safe + Jiboia c/ alerta) + 1 microverdes = 42 entradas
+    // Catálogo completo: 19 temperos/aromáticas + 7 hortaliças/PANCs + 3 frutíferas + 16 flores indoor + 8 folhagens/pendentes = 53 entradas (16 Em Casa)
     const PLANTS = [
       // --- HORTA EXTERNA: TEMPEROS & AROMÁTICAS ---
       {
@@ -1472,26 +1599,70 @@
         tip: 'Ama o calor úmido de Floripa; colheita em 7–9 meses.'
       },
       {
-        id: 'alecrim', category: 'tempero', emoji: '🌲', name: 'Alecrim',
-        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (acesso livre)',
+        id: 'alecrim', category: 'tempero', inHome: true, emoji: '🌲', name: 'Alecrim (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 / Jardineira Mediterrânea Elevada (c/ Tomilho + Orégano)',
         light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
-        pot: 'Vaso 20–25L (c/ Tomilho + Calêndula)', water: 'Baixa (secar entre regas)',
+        pot: 'Jardineira ≥20–25cm prof. (c/ Tomilho + Orégano no alto) ou Vaso 20–25L', water: 'Baixa (secar entre regas)',
         pet: 'safe', petLabel: '🟢 Pet-Safe',
         pruneMonths: [9,10,11,3,4], pruneRule: 'Podar pontas jovens sem cortar madeira muito velha.',
-        companions: '✅ Trio perfeito com Tomilho e Calêndula no mesmo vaso drenado.',
-        avoid: '🚫 Nunca juntar com Salsinha, Alface ou Hortelã.',
-        tip: 'Misture 15% de areia grossa no substrato para não encharcar nas chuvas de Floripa.'
+        companions: '✅ Vai super bem com Tomilho + Orégano (jardineira elevada) ou Calêndula (chão).',
+        avoid: '🚫 Nunca juntar com Manjericão, Salsinha, Alface ou Hortelã (sede oposta!).',
+        tip: '70–80% Carolina Soil + 20–30% perlita/areia grossa lavada + 1–2 colheres de Bokashi pet-safe por litro no meio da terra.'
       },
       {
-        id: 'tomilho', category: 'tempero', emoji: '🌱', name: 'Tomilho',
-        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (acesso livre)',
+        id: 'tomilho', category: 'tempero', inHome: true, emoji: '🌱', name: 'Tomilho (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 / Jardineira Mediterrânea Elevada (c/ Alecrim + Orégano)',
         light: 'sol', lightLabel: 'Sol pleno (4–6h+)',
-        pot: 'Vaso 20–25L (c/ Alecrim + Calêndula) ou 5–8L solo', water: 'Baixa (bem drenado)',
+        pot: 'Jardineira ≥20–25cm prof. (pendendo na lateral) ou vaso 5–8L solo', water: 'Baixa (bem drenado)',
         pet: 'safe', petLabel: '🟢 Pet-Safe',
         pruneMonths: [9,10,11,3,4], pruneRule: 'Podar 1/3 após floração para renovar brotos aromáticos.',
-        companions: '✅ Excelente com Alecrim e Calêndula — traz ação repelente suave contra mosquitos e formigas.',
-        avoid: '🚫 Nunca juntar com plantas de rega pesada.',
+        companions: '✅ Par perfeito com Alecrim + Orégano na jardineira elevada (ou Calêndula no chão).',
+        avoid: '🚫 Nunca juntar com Manjericão ou plantas de rega pesada.',
         tip: 'Resistente ao vento de Floripa e ajuda naturalmente na barreira aromática pet-safe perto de portas/varanda.'
+      },
+      {
+        id: 'manjericao', category: 'tempero', inHome: true, emoji: '🌿', name: 'Manjericão (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (vaso individual ou perto da Couve)',
+        light: 'sol', lightLabel: 'Sol pleno (4–6h/dia)',
+        pot: 'Vaso individual 20–25 cm com argila expandida + bidim', water: 'Alta (terra sempre levemente úmida)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,12,1,2,3], pruneRule: 'Beliscar e cortar TODA florzinha na ponta assim que aparecer (senão o pé seca rápido).',
+        companions: '✅ Excelente vizinho da Couve (mesma sede e ajuda a espantar pragas naturalmente).',
+        avoid: '🚫 NÃO juntar com Alecrim, Tomilho ou Orégano — eles gostam de solo seco e têm sedes opostas.',
+        tip: 'No verão de Floripa pede água quase todo dia (sempre na terra). Adubar com Húmus ou Forth Bokashi pet-safe a cada 30–45 dias.'
+      },
+      {
+        id: 'oregano', category: 'tempero', inHome: true, emoji: '🌿', name: 'Orégano (Em Casa · Elevado)',
+        zone: 'parede', zoneLabel: 'Zona 4 — Jardineira Mediterrânea Elevada (c/ Alecrim + Tomilho)',
+        light: 'sol', lightLabel: 'Sol pleno (4–6h/dia)',
+        pot: 'Jardineira elevada ≥20–25cm prof. ou cuia suspensa 15–20 cm (inox 304)', water: 'Baixa (só quando o solo secar ao dedo)',
+        pet: 'warn', petLabel: '🟡 Elevado (óleos irritam cães)',
+        pruneMonths: [9,10,11,2,3,4], pruneRule: 'Podar pontas regularmente para pender bonito pela borda do vaso.',
+        companions: '✅ Trio mediterrâneo perfeito com Alecrim e Tomilho (mesma luz e pouca água) — mantendo a jardineira no ALTO pelos cães.',
+        avoid: '🚫 Não deixar no alcance dos cães; não misturar com Manjericão ou Couve.',
+        tip: 'Use 70–80% Carolina Soil + 20–30% perlita/areia grossa + Bokashi pet-safe misturado no meio da terra (nunca solto por cima).'
+      },
+      {
+        id: 'boldo', category: 'tempero', inHome: true, emoji: '🍃', name: 'Boldo (Em Casa · Elevado)',
+        zone: 'parede', zoneLabel: 'Zona 4 — Sol pleno em muro/bancada alta ou suporte Inox 304',
+        light: 'sol', lightLabel: 'Sol pleno (4h+) ou meia-sombra bem clara',
+        pot: 'Vaso exclusivo 25–30 cm de boca com drenagem reforçada', water: 'Moderada (evitar encharcar)',
+        pet: 'danger', petLabel: '🔴 Elevado (forscolina/óleos irritam cães)',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Poda de contenção para renovar folhas e evitar galhos tombando.',
+        companions: '🚫 Vaso 100% exclusivo — cresce rápido e sufoca Alecrim e Tomilho.',
+        avoid: '🚫 Nunca deixar no chão ou vaso baixo (pode causar vômito/diarreia em cães); recolher folhas caídas.',
+        tip: 'Em Floripa apodrece fácil se encharcar: use Carolina Soil + areia grossa + argila expandida e suporte Inox 304 contra maresia.'
+      },
+      {
+        id: 'pimenta-biquinho', category: 'tempero', inHome: true, emoji: '🌶️', name: 'Pimenta Biquinho (Em Casa · Elevada)',
+        zone: 'parede', zoneLabel: 'Zona 4 — Sol pleno elevada/mureta c/ pratinho largo',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso 10–15L elevado + pratinho largo anti-queda', water: 'Regular (sem encharcar)',
+        pet: 'warn', petLabel: '🟡 Elevada (folhas/frutos irritam cães)',
+        pruneMonths: [7,8,9], pruneRule: 'Poda leve de renovação no fim do inverno selando cortes com canela em pó.',
+        companions: '✅ Fica ótima no bloco de sol pleno elevado perto de Pimentão e Pimenteira.',
+        avoid: '🚫 Mesmo sem arder, folhas e frutos de pimenteira podem irritar o estômago dos cães — manter elevada com pratinho largo.',
+        tip: 'Produz super bem no calor de Floripa com Carolina Soil + Húmus/Bokashi pet-safe e boa drenagem.'
       },
       {
         id: 'calendula', category: 'tempero', emoji: '🌼', name: 'Calêndula',
@@ -1549,18 +1720,51 @@
         tip: 'Fica linda como arvoreta de vaso e fornece folhas frescas o ano todo.'
       },
       {
-        id: 'capim-cidreira', category: 'tempero', emoji: '🌾', name: 'Capim-cidreira',
-        zone: 'chao', zoneLabel: 'Zona 4 — Sol pleno elevado/protegido',
-        light: 'sol', lightLabel: 'Sol pleno (6h+)',
-        pot: 'Vaso grande 30–40L (SOZINHO)', water: 'Regular',
-        pet: 'danger', petLabel: '🔴 Tóxico p/ cães (atrai mordida)',
-        pruneMonths: [9,10,11,2,3], pruneRule: 'Cortar touceira 15 cm acima da base na primavera/verão.',
-        companions: '🚫 Vaso exclusivo.',
-        avoid: '🚫 Nunca deixar no chão acessível aos cães.',
-        tip: 'Deixar em mureta alta ou área protegida.'
+        id: 'capim-cidreira', category: 'tempero', inHome: true, emoji: '🌾', name: 'Capim-limão / Capim-cidreira (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 4 — Sol pleno elevado/protegido (fora do alcance dos cães)',
+        light: 'sol', lightLabel: 'Sol pleno (4–6h+)',
+        pot: 'Vaso firme 25–35L (35–40cm alt., SOZINHO contra vento sul)', water: 'Regular (2–3x/sem no verão; segurar na chuva)',
+        pet: 'danger', petLabel: '🔴 Tóxico ASPCA + folhas cortantes',
+        pruneMonths: [9,10,11,2,3], pruneRule: 'Cortar folhas externas 10–15 cm acima da base e limpar folhas secas de baixo para ventilar.',
+        companions: '🚫 Vaso exclusivo (touceira vigorosa de raiz funda).',
+        avoid: '🚫 Nunca deixar no alcance dos cães (atrai mordida como capim; para chá no chão use Melissa/Erva-cidreira verdadeira).',
+        tip: 'Mistura: Carolina Soil + Terra Vegetal + Húmus + 1–2 colheres de Bokashi pet-safe/mês na borda do vaso (zero mamona).'
       },
 
-      // --- HORTALIÇAS ---
+      // --- HORTALIÇAS & PANCs ---
+      {
+        id: 'couve', category: 'hortalica', inHome: true, emoji: '🥬', name: 'Couve (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol da manhã / Sol pleno (acesso livre)',
+        light: 'sol', lightLabel: 'Sol da manhã / 4–6h de sol',
+        pot: 'Vaso fundo 15–20L (30–35cm alt.) ou direto no canteiro', water: 'Alta (quase todo dia no verão, sem encharcar)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [1,2,3,4,5,6,7,8,9,10,11,12], pruneRule: 'Colher sempre as folhas de baixo/externas e retirar folhas amareladas.',
+        companions: '✅ Planta parceira do Manjericão (mesma rega e o manjericão ajuda a espantar pragas).',
+        avoid: '🚫 Não plantar na jardineira seca de Alecrim/Tomilho/Orégano; evitar cães comerem o pé inteiro (gases).',
+        tip: 'Mistura rica: Terra Vegetal + Húmus + 20–30% Carolina Soil + Bokashi pet-safe. Se surgir lagarta/pulgão, Óleo de Neem no fim da tarde.'
+      },
+      {
+        id: 'peixinho-da-horta', category: 'hortalica', inHome: true, emoji: '🐟', name: 'Peixinho-da-horta (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno bem ventilado (ideal sob beiral leve)',
+        light: 'sol', lightLabel: 'Sol pleno (4–6h/dia) + boa ventilação',
+        pot: 'Cuia ou bacia larga 25–30 cm de boca (barro/cerâmica ajuda a respirar)', water: 'Moderada — SOMENTE NA TERRA',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,12,1,2,3,4], pruneRule: 'Colher folhas maiores externas e retirar imediatamente qualquer folha melada/seca.',
+        companions: '🚫 Vaso separado largo — alastra em touceira pros lados e sufoca vizinhas.',
+        avoid: '🚫 NUNCA molhar as folhas aveludadas por cima (mela e apodrece rápido na umidade de Floripa!).',
+        tip: 'Carolina Soil + Húmus ou Bokashi pet-safe + argila expandida no fundo. Deixar a superfície secar levemente entre regas.'
+      },
+      {
+        id: 'ora-pro-nobis', category: 'hortalica', inHome: true, emoji: '🌿', name: 'Ora-pro-nóbis (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno (muro/treliça ou vaso grande 30–40L)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+)',
+        pot: 'Vaso 30–40L (40% terra + 40% Carolina + 20% húmus) ou cova 40×40cm no chão', water: 'Moderada (solo drenado)',
+        pet: 'safe', petLabel: '🟢 Pet-Safe (atenção aos espinhos)',
+        pruneMonths: [8,9,10,3,4], pruneRule: 'Manter primeiros ~80 cm de caule sem galhos laterais (segurança cães) e recolher ramos podados.',
+        companions: '🚫 Espaço próprio para condução em muro, estacas ou treliça.',
+        avoid: '🚫 Arranque TODOS os matinhos da superfície do vaso antes de adubar (senão o mato rouba o nitrogênio).',
+        tip: 'Ação ativa: folhas amarelo-limão = falta de nitrogênio! Limpe o mato e reforce com Carolina Soil + Húmus + 1–2 colheres de Bokashi pet-safe a cada 30 dias.'
+      },
       {
         id: 'tomate-cereja', category: 'hortalica', emoji: '🍒', name: 'Tomate-cereja Pendente',
         zone: 'parede', zoneLabel: 'Zona 4 — Vaso Suspenso 1,70m+ (Sol Pleno)',
@@ -1630,9 +1834,21 @@
         tip: 'Super rústica em Floripa! Transplante no fim da tarde com terra vegetal + húmus de minhoca + Forth Frutas.'
       },
 
-      // --- ZONA 5 INDOOR: 15 FLORES FÁCEIS PARA VASOS (100% PET-SAFE) ---
       {
-        id: 'orquidea-phalaenopsis', category: 'flor-indoor', emoji: '🌸', name: 'Orquídea Phalaenopsis',
+        id: 'abacaxi', category: 'frutifera', inHome: true, emoji: '🍍', name: 'Abacaxi (Em Casa)',
+        zone: 'chao', zoneLabel: 'Zona 3 — Sol pleno lá fora (direto na terra ou vaso 25–35L)',
+        light: 'sol', lightLabel: 'Sol pleno (5–6h+ direto)',
+        pot: 'Direto na terra drenada OU vaso 25–35L (30–35cm boca) c/ furos largos', water: 'Moderada (sem encharcar raiz)',
+        pet: 'safe', petLabel: '🟢 Pet-Safe (pontas serrilhadas)',
+        pruneMonths: [9,10,11], pruneRule: 'Retirar apenas folhas secas da base; nunca cobrir ou machucar o miolo central.',
+        companions: '🚫 Espaço próprio fora da rota de corrida dos cães (bordas pontudas podem machucar o focinho).',
+        avoid: '🚫 Não cultivar dentro de casa (fica fraco/estiolado) e não deixar empoçar água na chuva.',
+        tip: 'Já está adaptado na terra! Se transplantar, use substrato leve (Carolina Soil/Biomix) + 30% perlita ou areia grossa + húmus/bokashi pet-safe.'
+      },
+
+      // --- ZONA 5 INDOOR: FLORES FÁCEIS PARA VASOS (100% PET-SAFE) ---
+      {
+        id: 'orquidea-phalaenopsis', category: 'flor-indoor', inHome: true, emoji: '🌸', name: 'Orquídea Phalaenopsis (Em Casa)',
         zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Mesa / Aparador iluminado)',
         light: 'indoor', lightLabel: 'Luz indireta forte (sem sol direto)',
         pot: 'Pote 12/15 + cachepô cerâmica fosca/cimento', water: '1x/semana (quando raízes ficarem prateadas)',
@@ -1641,6 +1857,17 @@
         companions: '✅ Fica linda em trio de cachepôs neutros.',
         avoid: '🚫 Nunca deixar água acumulada no cachepô.',
         tip: 'Campeã de praticidade em Floripa: ama a umidade natural do ar e a florada dura meses.'
+      },
+      {
+        id: 'campanula', category: 'flor-indoor', inHome: true, emoji: '🔔', name: 'Campânula / Flor-de-Sino (Em Casa)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Canto interno com bastante luz natural e ventilação)',
+        light: 'indoor', lightLabel: 'Muita luz indireta (protegida do sol forte da tarde)',
+        pot: 'Pote 14–15 cm bem drenado + cachepô neutro', water: 'Regular (substrato levemente úmido, zero água no pratinho)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,12,1,2,3], pruneRule: 'Retirar flores murchas regularmente para prolongar novas floradas.',
+        companions: '✅ Combina com Violetas e Orquídeas em cantos bem claros e arejados.',
+        avoid: '🚫 Evitar vento direto de ar-condicionado e excesso de água (pega fungo na raiz no verão de Floripa).',
+        tip: 'Substrato leve (Carolina Soil/Forth Floreira) + adubação leve com Húmus ou Forth Flores (zero mamona).'
       },
       {
         id: 'orquidea-oncidium', category: 'flor-indoor', emoji: '🌼', name: 'Orquídea Oncidium (Chuva-de-Ouro)',
@@ -1797,7 +2024,18 @@
         tip: 'Folhas brilhantes e florzinhas laranja super charmosas.'
       },
 
-      // --- ZONA 5 INDOOR: PENDENTES (6 PET-SAFE + JIBOIA COM ALERTA) + MICROVERDES ---
+      // --- ZONA 5 INDOOR: FOLHAGENS & PENDENTES (MARANTA + 6 PET-SAFE + JIBOIA COM ALERTA) + MICROVERDES ---
+      {
+        id: 'maranta-cinza', category: 'pendente-indoor', inHome: true, emoji: '🩺', name: 'Maranta-cinza / Ctenanthe (Em Casa · SOS)',
+        zone: 'indoor', zoneLabel: 'Zona 5 — Indoor / Meia-sombra clara (ISOLAR até acabar cochonilha)',
+        light: 'indoor', lightLabel: 'Luz indireta filtrada (sem sol direto)',
+        pot: 'Vaso bem furado + drenagem (argila expandida) + substrato aerado', water: 'Moderada (solo levemente úmido sem molhar o miolo à noite)',
+        pet: 'safe', petLabel: '🟢 100% Pet-Safe',
+        pruneMonths: [9,10,11,3,4], pruneRule: 'Remover bainhas/películas secas na base dos caules (escondem cochonilha) e folhas muito danificadas.',
+        companions: '⚠️ Manter ISOLADA de orquídeas e horta durante o tratamento de 3 semanas contra cochonilha.',
+        avoid: '🚫 Terra barrenta/compactada e água parada no miolo dos talos favorecem fungos e cochonilha em Floripa.',
+        tip: 'SOS 14/12 (Cochonilha-farinhenta): 1) Cotonete c/ álcool 70% nos pontinhos brancos + junção folha/caule; 2) Lavar folhas com água + detergente neutro (1 col. sopa Ypê/L) e enxaguar; 3) Borrifar Forth Defende Óleo de Neem 1x/sem por 3 semanas no FIM DA TARDE (cães longe até secar); 4) Replantar em Carolina Soil/Forth Folhagens + casca de pínus fina.'
+      },
       {
         id: 'peperomia-scandens', category: 'pendente-indoor', emoji: '🌿', name: 'Peperômia-Scandens (Gêmea Segura da Jiboia)',
         zone: 'indoor', zoneLabel: 'Zona 5 — Indoor (Prateleira / Estante)',
@@ -1937,18 +2175,21 @@
     ];
 
     const DEFAULT_SUPPLIES = [
-      { id: 'sup-carolina', name: 'Substrato leve (Carolina Soil / Biomix)', note: 'Base aerada anti-fungo', status: 'low' },
+      { id: 'sup-carolina', name: 'Substrato leve (Carolina Soil)', note: 'Comprado (Junkes 12/12) — base aerada anti-fungo', status: 'ok' },
       { id: 'sup-turfa', name: 'Turfa de Sphagnum (solo ácido Mirtilo)', note: 'Manter pH 4,5–5,2', status: 'low' },
-      { id: 'sup-pinus', name: 'Casca de Pínus moída', note: 'Cobertura e acidez do Mirtilo', status: 'low' },
+      { id: 'sup-pinus', name: 'Casca de Pínus moída/fina', note: 'Cobertura Mirtilo + aeração Maranta', status: 'low' },
       { id: 'sup-argila', name: 'Argila expandida + Manta Bidim', note: 'Drenagem contra chuvas de Floripa', status: 'low' },
-      { id: 'sup-perlita', name: 'Perlita expandida / Areia grossa', note: 'Aeração para Alecrim, Tomilho e Indoor', status: 'low' },
+      { id: 'sup-perlita', name: 'Perlita expandida / Areia grossa', note: 'Aeração Jardineira Mediterrânea, Abacaxi e Indoor', status: 'low' },
       { id: 'sup-humus', name: 'Húmus de Minhoca (100% Pet-Safe)', note: 'Adubação base (zero mamona)', status: 'low' },
-      { id: 'sup-bokashi', name: 'Forth Bokashi / Forth Frutas / Forth Flores', note: 'Manutenção quinzenal/mensal pet-safe', status: 'low' },
+      { id: 'sup-bokashi', name: 'Forth Bokashi / Adubo Pet-Safe (sem mamona)', note: 'Comprado (Junkes 12/12) — manutenção mensal pet-safe', status: 'ok' },
       { id: 'sup-canela', name: 'Canela em pó (cicatrizante de poda)', note: 'Selar cortes grossos (100% pet-safe)', status: 'ok' },
-      { id: 'sup-neem', name: 'Óleo de Neem / Sabão de Potássio', note: 'SOS Planta contra pulgão e cochonilha', status: 'low' }
+      { id: 'sup-neem', name: 'Forth Defende Óleo de Neem / Sabão Inseticida', note: 'SOS ativo contra cochonilha (Maranta) e lagartas (Couve)', status: 'low' }
     ];
 
     const DEFAULT_DIARY = [
+      { date: '14/12/2026', plantId: 'maranta-cinza', plantName: '🩺 Maranta-cinza / Ctenanthe (Em Casa · SOS)', action: '📸 Observação / SOS', note: 'Diagnosticada com cochonilha-farinhenta: isolar vaso, limpar com álcool 70% + detergente neutro (Ypê), borrifar Óleo de Neem 1x/sem (3 semanas, fim de tarde) e trocar substrato barrento.' },
+      { date: '13/12/2026', plantId: 'ora-pro-nobis', plantName: '🌿 Ora-pro-nóbis (Em Casa)', action: '🌱 Adubação', note: 'Limpar matinhos do vaso e enriquecer solo com Carolina Soil + Húmus de Minhoca + Bokashi pet-safe para reverter folhas amarelo-limão.' },
+      { date: '13/12/2026', plantId: 'oregano', plantName: '🌿 Jardineira Mediterrânea (Alecrim + Tomilho + Orégano)', action: '🪴 Transplante planejado', note: 'Mistura 70–80% Carolina Soil + 20–30% perlita/areia + Bokashi no meio da terra; manter jardineira no ALTO por causa do Orégano (cães).' },
       { date: '12/12/2026', plantId: 'mirtilo', plantName: '🫐 Mirtilo (~1m · Em Casa)', action: '🪴 Transplante planejado', note: 'Muda com ~1m aguardando transplante para vaso 45–60L com solo ácido (60% Turfa/Carolina + 30% Casca de Pínus + 10% Perlita).' },
       { date: '12/12/2026', plantId: 'amora', plantName: '🍇 Pé de Amora (~1m · Em Casa)', action: '🪴 Transplante planejado', note: 'Muda com ~1m aguardando transplante para vaso 50–70L (com drenagem) ou direto no chão do quintal.' }
     ];
@@ -2117,6 +2358,7 @@
               <div class="herb-title-wrap">
                 <span class="herb-name">${h.emoji} ${h.name}</span>
                 <div class="herb-meta">
+                  ${h.inHome ? '<span class="tag tag-accent">🏡 Em Casa</span>' : ''}
                   <span class="tag ${petClass}">${h.petLabel}</span>
                   <span class="tag ${h.zone === 'indoor' ? 'tag-indoor' : 'tag-neutral'}">${catLabels[h.category] || '🌿 Planta'}</span>
                   <span class="tag ${pruneBadge.cls}">${pruneBadge.label}</span>
@@ -2495,22 +2737,80 @@
       document.getElementById('progress-fill').style.width = `${Math.round((done / total) * 100)}%`;
     }
 
-    /** Copia um resumo pronto para WhatsApp com as 5 zonas, frutíferas, indoor e lojas locais. */
+    /** Copia um resumo pronto para WhatsApp com as 16 plantas em casa, 5 zonas e lojas locais. */
     function copySummary() {
       const text = [
         '🌿 *Minha Casa — Horta, Frutíferas & Jardim Indoor (Floripa Pet-Safe)*',
         '',
-        '🗺️ *5 Zonas:*',
-        '1. Parede Meia-Sombra (1,45m–1,75m): Salsinha+Alface, Hortelã (solo), Cebolinha+Alho-poró (1,75m), Vaso de 7 Ervas (1,60m+)',
-        '2. Chão Meia-Sombra: Gengibre (solo)',
-        '3. Sol Pleno Livre (100% Pet-Safe): Alecrim+Tomilho+Calêndula, Erva-doce, Quiabo+Alface, 🫐 Mirtilo (~1m solo ácido pH 4,5–5,2) e 🍇 Pé de Amora (~1m)',
-        '4. Sol Pleno Suspenso/Elevado: Tomate-cereja Suspenso, Pimenteira (pratinho largo), Citronela (vaso 25–30L perto da varanda), Pimentão, Louro e Capim-cidreira',
-        '5. Dentro de Casa (Casa muito iluminada): 15 Flores Fáceis Pet-Safe + 6 Pendentes Pet-Safe (Peperômia-Scandens no lugar da Jiboia)',
+        '🏡 *16 Plantas Já em Casa (14/12):*',
+        '• Horta/PANCs (Pet-Safe): Couve, Peixinho-da-horta (não molhar folhas!), Ora-pro-nóbis',
+        '• Temperos/Chás: Alecrim + Tomilho + Orégano (jardineira elevada), Manjericão (separado), Boldo (elevado), Pimenta Biquinho (pratinho), Capim-limão (elevado)',
+        '• Frutíferas: 🫐 Mirtilo (~1m solo ácido pH 4,5–5,2), 🍇 Pé de Amora (~1m), 🍍 Abacaxi',
+        '• Indoor: 🌸 Orquídeas, 🔔 Campânula, 🩺 Maranta-cinza/Ctenanthe (tratamento SOS cochonilha)',
         '',
         '🏺 *Lojas Físicas Floripa:* Primavera Garden, Verde e Cia, Cassol, Junkes, Leroy, Cobasi + ceramistas do Sul da Ilha e Lagoa.',
         '🕙 *Avisos automáticos:* Sábado às 10h no @cuidador_casa_bot (clima Floripa, poda e adubação pet-safe — ZERO torta de mamona).'
       ].join('\n');
       copyText(text, 'Resumo copiado para colar no WhatsApp!');
+    }
+
+    /** Gerencia o prompt nativo de instalação PWA (Android/Desktop) e instruções para iOS Safari. */
+    let deferredInstallPrompt = null;
+
+    /** Detecta se o app já está rodando instalado em modo standalone. */
+    function isRunningStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    /** Atualiza a visibilidade do botão de instalação PWA conforme o ambiente do navegador. */
+    function updatePwaInstallButton() {
+      const btn = document.getElementById('pwa-install-btn');
+      if (!btn) return;
+      if (isRunningStandalone()) {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      updatePwaInstallButton();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updatePwaInstallButton();
+      showToast('🎉 Minha Casa instalado na tela inicial!');
+    });
+
+    /** Dispara o diálogo nativo de instalação PWA ou orienta o usuário no Safari iOS/Desktop. */
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('📲 Instalando Minha Casa...');
+        }
+        return;
+      }
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      if (isIos) {
+        showToast('iPhone/iPad: toque em Compartilhar ⬆️ → "Adicionar à Tela de Início"');
+      } else {
+        showToast('No menu do navegador (⋮), toque em "Instalar aplicativo" ou "Adicionar à tela inicial"');
+      }
+    }
+
+    /** Registra o Service Worker para funcionamento offline e elegibilidade PWA. */
+    function registerPwaServiceWorker() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        });
+      }
     }
 
     /** Helper seguro de cópia para área de transferência. */
@@ -2543,6 +2843,8 @@
     renderDiary();
     renderSupplies();
     renderShopping();
+    updatePwaInstallButton();
+    registerPwaServiceWorker();
   </script>
 </body>
 </html>

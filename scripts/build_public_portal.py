@@ -4,12 +4,32 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import shutil
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Tuple
+
+# Versão do cache offline do Service Worker (incrementar ao mudar estratégia de cache)
+PWA_CACHE_VERSION = "minha-casa-pwa-v1"
+PWA_APP_NAME = "Minha Casa — Planos & Jardim"
+PWA_SHORT_NAME = "Minha Casa"
+PWA_THEME_COLOR = "#1f4b38"
+PWA_BG_COLOR = "#f6f4ee"
+
+# Lista explícita dos arquivos estáticos de PWA/favicon permitidos na raiz de public/
+ALLOWED_PUBLIC_PWA_FILES: Tuple[str, ...] = (
+    "favicon.ico",
+    "favicon.svg",
+    "favicon-96x96.png",
+    "apple-touch-icon.png",
+    "web-app-manifest-192x192.png",
+    "web-app-manifest-512x512.png",
+    "site.webmanifest",
+    "sw.js",
+)
 
 # Padrões sensíveis bloqueados para evitar exposição acidental de credenciais ou CPFs na Vercel
 SENSITIVE_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
@@ -88,6 +108,150 @@ def extract_plan_metadata(html_path: Path, content: str) -> PlanMetadata:
     )
 
 
+def render_webmanifest(plans: List[PlanMetadata]) -> str:
+    """Gera o conteúdo JSON do `site.webmanifest` para instalação PWA no Android, iOS e Desktop."""
+    shortcuts: List[Dict[str, Any]] = []
+    for plan in plans[:4]:
+        shortcuts.append(
+            {
+                "name": plan.title[:48],
+                "short_name": plan.title[:24],
+                "description": plan.description[:120],
+                "url": f"/planos/{plan.filename}",
+                "icons": [
+                    {
+                        "src": "/web-app-manifest-192x192.png",
+                        "sizes": "192x192",
+                        "type": "image/png",
+                    }
+                ],
+            }
+        )
+
+    manifest: Dict[str, Any] = {
+        "id": "/",
+        "name": PWA_APP_NAME,
+        "short_name": PWA_SHORT_NAME,
+        "description": "Guias interativos de reformas, decoração e jardinagem pet-safe em Florianópolis com acesso offline.",
+        "lang": "pt-BR",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "theme_color": PWA_THEME_COLOR,
+        "background_color": PWA_BG_COLOR,
+        "categories": ["lifestyle", "utilities"],
+        "icons": [
+            {
+                "src": "/web-app-manifest-192x192.png",
+                "sizes": "192x192",
+                "type": "image/png",
+                "purpose": "any",
+            },
+            {
+                "src": "/web-app-manifest-192x192.png",
+                "sizes": "192x192",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
+            {
+                "src": "/web-app-manifest-512x512.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "any",
+            },
+            {
+                "src": "/web-app-manifest-512x512.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
+        ],
+        "shortcuts": shortcuts,
+    }
+    return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+
+def render_service_worker(plans: List[PlanMetadata]) -> str:
+    """Gera o Service Worker (`public/sw.js`) garantindo cache offline dos planos e ícones do app."""
+    precache_urls: List[str] = [
+        "/",
+        "/index.html",
+        "/site.webmanifest",
+        "/favicon.svg",
+        "/favicon-96x96.png",
+        "/apple-touch-icon.png",
+        "/web-app-manifest-192x192.png",
+        "/web-app-manifest-512x512.png",
+    ]
+    for plan in plans:
+        precache_urls.append(f"/planos/{plan.filename}")
+
+    precache_json = json.dumps(precache_urls, ensure_ascii=False, indent=2)
+    return f"""/* Service Worker do Web App Minha Casa — cache offline determinístico para consulta no quintal. */
+
+const CACHE_NAME = "{PWA_CACHE_VERSION}";
+const PRECACHE_URLS = {precache_json};
+
+/** Pré-carrega shell do portal, planos HTML e ícones durante a instalação do Service Worker. */
+self.addEventListener("install", (event) => {{
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+  );
+}});
+
+/** Limpa caches de versões anteriores e assume imediatamente as abas abertas. */
+self.addEventListener("activate", (event) => {{
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+    ).then(() => self.clients.claim())
+  );
+}});
+
+/** Usa network-first com fallback em cache para HTML/páginas e stale-while-revalidate para ativos locais. */
+self.addEventListener("fetch", (event) => {{
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) {{
+    return;
+  }}
+
+  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/") {{
+    event.respondWith(
+      fetch(req)
+        .then((response) => {{
+          if (response && response.ok) {{
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }}
+          return response;
+        }})
+        .catch(() => caches.match(req).then((cached) => cached || caches.match("/index.html")))
+    );
+    return;
+  }}
+
+  event.respondWith(
+    caches.match(req).then((cached) => {{
+      const networkFetch = fetch(req)
+        .then((response) => {{
+          if (response && response.ok) {{
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }}
+          return response;
+        }})
+        .catch(() => cached);
+      return cached || networkFetch;
+    }})
+  );
+}});
+"""
+
+
 def render_index_html(plans: List[PlanMetadata]) -> str:
     """Renderiza a página inicial estática (`public/index.html`) listando todos os planos disponíveis."""
     cards_html: List[str] = []
@@ -127,6 +291,15 @@ def render_index_html(plans: List[PlanMetadata]) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="{PWA_THEME_COLOR}" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="{PWA_SHORT_NAME}" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Minha Casa — Portal de Planos Interativos</title>
   <style>
     :root {{
@@ -320,6 +493,38 @@ def render_index_html(plans: List[PlanMetadata]) -> str:
       font-size: 12.5px;
       color: var(--muted);
     }}
+
+    .install-row {{
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }}
+
+    .install-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: #f6f4ee;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }}
+
+    .install-btn.hidden {{
+      display: none;
+    }}
+
+    .install-hint {{
+      font-size: 12px;
+      opacity: 0.88;
+    }}
   </style>
 </head>
 <body>
@@ -329,9 +534,14 @@ def render_index_html(plans: List[PlanMetadata]) -> str:
         <span class="hero-badge">🏠 Minha Casa</span>
         <span class="hero-badge">📍 Florianópolis / SC</span>
         <span class="hero-badge">🐾 Pet-Safe (Cães)</span>
+        <span class="hero-badge">📲 App Instalável (PWA)</span>
       </div>
       <h1>Portal de Planos Interativos</h1>
-      <p>Guias práticos de reformas, decoração e jardinagem otimizados para consulta rápida no celular.</p>
+      <p>Guias práticos de reformas, decoração e jardinagem otimizados para consulta rápida no celular — inclusive offline no quintal.</p>
+      <div class="install-row">
+        <button type="button" id="pwa-install-btn" class="install-btn" onclick="triggerInstall()">📲 Instalar App no Celular</button>
+        <span class="install-hint" id="pwa-install-hint"></span>
+      </div>
     </div>
   </header>
 
@@ -346,8 +556,62 @@ def render_index_html(plans: List[PlanMetadata]) -> str:
   </main>
 
   <footer>
-    Apenas planos interativos estáticos são publicados neste portal. Fotos reais da casa, banco SQLite e o bot Telegram permanecem exclusivamente locais.
+    Apenas planos interativos estáticos e ícones PWA são publicados neste portal. Fotos reais da casa, banco SQLite e o bot Telegram permanecem exclusivamente locais.
   </footer>
+
+  <script>
+    let deferredPrompt = null;
+
+    /** Verifica se o portal já está em execução como aplicativo instalado (standalone). */
+    function isStandalone() {{
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }}
+
+    /** Atualiza a exibição do botão de instalação PWA. */
+    function syncInstallButton() {{
+      const btn = document.getElementById("pwa-install-btn");
+      if (!btn) return;
+      btn.classList.toggle("hidden", isStandalone());
+    }}
+
+    window.addEventListener("beforeinstallprompt", (event) => {{
+      event.preventDefault();
+      deferredPrompt = event;
+      syncInstallButton();
+    }});
+
+    window.addEventListener("appinstalled", () => {{
+      deferredPrompt = null;
+      syncInstallButton();
+      const hint = document.getElementById("pwa-install-hint");
+      if (hint) hint.textContent = "✅ Aplicativo instalado na tela inicial!";
+    }});
+
+    /** Aciona o prompt nativo de instalação ou exibe a instrução para iOS Safari/navegador. */
+    async function triggerInstall() {{
+      const hint = document.getElementById("pwa-install-hint");
+      if (deferredPrompt) {{
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }}
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      if (hint) {{
+        hint.textContent = isIos
+          ? "No iPhone/iPad: toque em Compartilhar ⬆️ → Adicionar à Tela de Início."
+          : "No menu do navegador (⋮), escolha Instalar aplicativo ou Adicionar à tela inicial.";
+      }}
+    }}
+
+    /** Registra o Service Worker para suporte offline e instalação PWA. */
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {{
+      window.addEventListener("load", () => {{
+        navigator.serviceWorker.register("/sw.js", {{ scope: "/" }}).catch(() => {{}});
+      }});
+    }}
+    syncInstallButton();
+  </script>
 </body>
 </html>
 """
@@ -419,19 +683,22 @@ def build_public_portal(
                     existing.unlink()
                     result["removed"].append(str(existing))
 
-    # Gera ou valida o index.html da raiz pública
-    rendered_index = render_index_html(valid_plans)
-    index_path = public_dir / "index.html"
-    index_differs = files_differ_normalized(rendered_index, index_path)
-    if index_differs:
-        if check_only:
-            result["out_of_sync"].append(str(index_path))
+    # Gera ou valida index.html, site.webmanifest e sw.js na raiz pública
+    generated_root_files = [
+        (public_dir / "index.html", render_index_html(valid_plans)),
+        (public_dir / "site.webmanifest", render_webmanifest(valid_plans)),
+        (public_dir / "sw.js", render_service_worker(valid_plans)),
+    ]
+    for target_path, rendered_content in generated_root_files:
+        if files_differ_normalized(rendered_content, target_path):
+            if check_only:
+                result["out_of_sync"].append(str(target_path))
+            else:
+                public_dir.mkdir(parents=True, exist_ok=True)
+                target_path.write_text(rendered_content, encoding="utf-8", newline="\n")
+                result["copied"].append(str(target_path))
         else:
-            public_dir.mkdir(parents=True, exist_ok=True)
-            index_path.write_text(rendered_index, encoding="utf-8", newline="\n")
-            result["copied"].append(str(index_path))
-    else:
-        result["in_sync"].append(str(index_path))
+            result["in_sync"].append(str(target_path))
 
     return result
 

@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1f4b38" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Minha Casa" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Minha Casa — Portal de Planos Interativos</title>
   <style>
     :root {
@@ -197,6 +206,38 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+
+    .install-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: #f6f4ee;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .install-btn.hidden {
+      display: none;
+    }
+
+    .install-hint {
+      font-size: 12px;
+      opacity: 0.88;
+    }
   </style>
 </head>
 <body>
@@ -206,9 +247,14 @@
         <span class="hero-badge">🏠 Minha Casa</span>
         <span class="hero-badge">📍 Florianópolis / SC</span>
         <span class="hero-badge">🐾 Pet-Safe (Cães)</span>
+        <span class="hero-badge">📲 App Instalável (PWA)</span>
       </div>
       <h1>Portal de Planos Interativos</h1>
-      <p>Guias práticos de reformas, decoração e jardinagem otimizados para consulta rápida no celular.</p>
+      <p>Guias práticos de reformas, decoração e jardinagem otimizados para consulta rápida no celular — inclusive offline no quintal.</p>
+      <div class="install-row">
+        <button type="button" id="pwa-install-btn" class="install-btn" onclick="triggerInstall()">📲 Instalar App no Celular</button>
+        <span class="install-hint" id="pwa-install-hint"></span>
+      </div>
     </div>
   </header>
 
@@ -223,14 +269,68 @@
             <h2>Plano Completo da Horta, Frutíferas &amp; Jardim Indoor</h2>
             <span class="arrow" aria-hidden="true">→</span>
           </div>
-          <p>Guia interativo calibrado para Florianópolis: 20 espécies externas (incluindo Mirtilo, Amora, 7 Ervas, Pimenteira, Citronela e Calêndula), 15 flores fáceis + 6 pendentes indoor, poda/sazonalidade, diário de transplante e lojas físicas da Ilha.</p>
-          <div class="tag-row"><span class="tag">📍 Florianópolis / SC</span><span class="tag">🐾 Pet-Safe (Cães)</span><span class="tag">🏡 5 Zonas (Externa + Indoor)</span><span class="tag">🕙 Avisos Sábado 10h</span></div>
+          <p>Guia instalável (PWA) calibrado para Florianópolis: 53 espécies mapeadas (16 já em casa, incluindo Couve, Peixinho-da-horta, Ora-pro-nóbis, Manjericão, Orégano, Boldo, Pimenta Biquinho, Abacaxi, Campânula e Maranta-cinza), poda/sazonalidade, diário e lojas físicas da Ilha.</p>
+          <div class="tag-row"><span class="tag">📍 Florianópolis / SC</span><span class="tag">🐾 Pet-Safe (Cães)</span><span class="tag">🏡 16 Plantas em Casa</span><span class="tag">🕙 Avisos Sábado 10h</span></div>
         </a>
     </div>
   </main>
 
   <footer>
-    Apenas planos interativos estáticos são publicados neste portal. Fotos reais da casa, banco SQLite e o bot Telegram permanecem exclusivamente locais.
+    Apenas planos interativos estáticos e ícones PWA são publicados neste portal. Fotos reais da casa, banco SQLite e o bot Telegram permanecem exclusivamente locais.
   </footer>
+
+  <script>
+    let deferredPrompt = null;
+
+    /** Verifica se o portal já está em execução como aplicativo instalado (standalone). */
+    function isStandalone() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    /** Atualiza a exibição do botão de instalação PWA. */
+    function syncInstallButton() {
+      const btn = document.getElementById("pwa-install-btn");
+      if (!btn) return;
+      btn.classList.toggle("hidden", isStandalone());
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      syncInstallButton();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      syncInstallButton();
+      const hint = document.getElementById("pwa-install-hint");
+      if (hint) hint.textContent = "✅ Aplicativo instalado na tela inicial!";
+    });
+
+    /** Aciona o prompt nativo de instalação ou exibe a instrução para iOS Safari/navegador. */
+    async function triggerInstall() {
+      const hint = document.getElementById("pwa-install-hint");
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      if (hint) {
+        hint.textContent = isIos
+          ? "No iPhone/iPad: toque em Compartilhar ⬆️ → Adicionar à Tela de Início."
+          : "No menu do navegador (⋮), escolha Instalar aplicativo ou Adicionar à tela inicial.";
+      }
+    }
+
+    /** Registra o Service Worker para suporte offline e instalação PWA. */
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      });
+    }
+    syncInstallButton();
+  </script>
 </body>
 </html>

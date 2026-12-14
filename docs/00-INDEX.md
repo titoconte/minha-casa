@@ -2,7 +2,7 @@
 title: "00-INDEX — Minha Casa (Reformas, Decoração & Jardinagem)"
 vault: "Minha-Casa"
 category: "index"
-updated: "2026-12-12"
+updated: "2026-12-14"
 tags:
   - index
   - minha-casa
@@ -31,6 +31,7 @@ tags:
 - [[08-Orcamento-e-Compras|08 — Orçamento Consolidado & Lista de Compras]]
 
 ## 2. Planos do PO (`04-Planos-PO/`)
+- [[04-Planos-PO/2026-12-14-plano-po-novas-plantas-pwa-favicon|Plano PO — Novas Plantas em Casa (16 Ativas), Web App Instalável (PWA) & Favicon (14/12/2026)]]
 - [[04-Planos-PO/2026-12-12-plano-po-modulo-jardinagem-floripa-otimizacoes|Plano PO — Módulo de Jardinagem: Calendário 12 Meses (Floripa), Trava Pet-Safe, 1º Sábado Mensal & Checklist Quintal (12/12/2026)]]
 - [[04-Planos-PO/2026-12-12-plano-po-jardim-indoor-poda-avisos|Plano PO — Expansão Horta, Cultivo Indoor, Frutíferas, Poda/Sazonalidade & Avisos Sábado 10h (12/12/2026)]]
 - [[04-Planos-PO/2026-12-11-plano-po-portal-vercel-estatico|Plano PO — Portal Estático na Vercel para Planos Interativos (11/12/2026)]]

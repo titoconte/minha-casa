@@ -1,10 +1,19 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "projeto": {
     "nome": "Minha Casa",
     "cidade_clima": "Florianópolis/SC (Subtropical úmido / influência litorânea)",
     "obsidian_vault": "C:\\Users\\titoc\\OneDrive\\Documentos\\obsidian\\Minha-Casa",
     "portal_vercel_url": "https://minha-casa-git-main-titoconte-5652s-projects.vercel.app/",
+    "pwa_instalavel": true,
+    "favicon_assets": [
+      "favicon.svg",
+      "favicon.ico",
+      "favicon-96x96.png",
+      "apple-touch-icon.png",
+      "web-app-manifest-192x192.png",
+      "web-app-manifest-512x512.png"
+    ],
     "pilares": [
       "pequenas-reformas",
       "decoracao",
@@ -17,7 +26,7 @@
       "MinhaCasa-UX-UI-Auditor (Quarta 13:35)",
       "MinhaCasa-Telegram-Bot-AutoStart (AtLogOn)"
     ],
-    "atualizado_em": "2026-12-12"
+    "atualizado_em": "2026-12-14"
   },
   "perfil_imovel": {
     "tipo": "Casa própria",
@@ -38,7 +47,10 @@
       "Priorizar ferragens inox 304, tintas antimofo e materiais resistentes à umidade/maresia de Florianópolis",
       "Priorizar lojas físicas de Florianópolis e ceramistas locais do Sul da Ilha e Lagoa"
     ],
-    "ferramentas_disponiveis": []
+    "ferramentas_disponiveis": [
+      "Substrato Carolina Soil",
+      "Bokashi Pet-Safe"
+    ]
   },
   "ambientes": [
     {
@@ -70,7 +82,7 @@
     {
       "id": "sprint-01-jardim-quintal-varanda",
       "ambiente_id": "jardim-quintal-varanda",
-      "titulo": "Sprint 01 — Horta Completa, Frutíferas (Mirtilo/Amora) & Flores Indoor (Pet-Safe Floripa)",
+      "titulo": "Sprint 01 — Horta Completa, Frutíferas (Mirtilo/Amora/Abacaxi) & Flores Indoor (Pet-Safe Floripa)",
       "orcamento_faixa_brl": "1500-5000",
       "status": "plano-ativo-no-portal"
     }
@@ -82,21 +94,30 @@
     { "id": "alho-poro", "nome": "Alho-poró", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": false, "alerta_pet": "toxico-allium-altura-170cm", "poda_meses_ideais": [4, 5, 6, 7, 8, 9], "status": "planejada" },
     { "id": "sete-ervas", "nome": "Vaso de 7 Ervas", "categoria": "tempero", "zona": "zona-1-parede", "pet_safe": false, "alerta_pet": "toxico-altura-160cm-recolher-folhas", "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
     { "id": "gengibre", "nome": "Gengibre", "categoria": "tempero", "zona": "zona-2-chao-sombra", "pet_safe": true, "poda_meses_ideais": [6, 7, 8], "status": "planejada" },
-    { "id": "alecrim", "nome": "Alecrim", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
-    { "id": "tomilho", "nome": "Tomilho", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "alecrim", "nome": "Alecrim", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "em-casa" },
+    { "id": "tomilho", "nome": "Tomilho", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "em-casa" },
+    { "id": "manjericao", "nome": "Manjericão (Ocimum basilicum)", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno (4-6h)", "solo": "Levemente úmido e drenado (vaso individual 20-25cm, separado de alecrim/tomilho/orégano)", "poda_meses_ideais": [9, 10, 11, 12, 1, 2, 3], "status": "em-casa" },
+    { "id": "oregano", "nome": "Orégano (Origanum vulgare)", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "elevado-oleos-essenciais-irritam", "sol": "Sol pleno (4-6h)", "solo": "70-80% Carolina Soil + 20-30% perlita/areia + Bokashi pet-safe na jardineira elevada com Alecrim e Tomilho", "poda_meses_ideais": [9, 10, 11, 2, 3, 4], "status": "em-casa" },
+    { "id": "boldo", "nome": "Boldo (Plectranthus barbatus / neochilus)", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "elevado-forscolina-oleos-irritam-caes", "sol": "Sol pleno (4h+)", "solo": "Vaso exclusivo 25-30cm elevado com drenagem reforçada (Carolina Soil + areia grossa)", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "em-casa" },
+    { "id": "pimenta-biquinho", "nome": "Pimenta Biquinho (Capsicum chinense)", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "elevada-com-pratinho-largo-folhas-frutos-irritam", "sol": "Sol pleno (5-6h+)", "solo": "Vaso elevado 10-15L com pratinho largo e drenagem anti-chuva", "poda_meses_ideais": [7, 8, 9], "status": "em-casa" },
     { "id": "calendula", "nome": "Calêndula", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
     { "id": "erva-doce", "nome": "Erva-doce (Funcho)", "categoria": "tempero", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [8, 9, 10], "status": "planejada" },
+    { "id": "couve", "nome": "Couve (Brassica oleracea)", "categoria": "hortalica", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno / Sol da manhã (4-6h)", "solo": "Vaso fundo 15-20L (30-35cm) ou canteiro com Terra Vegetal + Húmus + 20-30% Carolina Soil + Bokashi pet-safe", "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "em-casa" },
+    { "id": "peixinho-da-horta", "nome": "Peixinho-da-horta (Stachys byzantina)", "categoria": "hortalica", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno ventilado (4-6h, ideal sob beiral leve)", "solo": "Cuia/bacia larga 25-30cm com Carolina Soil + húmus/bokashi pet-safe; NUNCA molhar folhas aveludadas", "poda_meses_ideais": [9, 10, 11, 12, 1, 2, 3, 4], "status": "em-casa" },
+    { "id": "ora-pro-nobis", "nome": "Ora-pro-nóbis (Pereskia aculeata)", "categoria": "hortalica", "zona": "zona-3-sol-livre", "pet_safe": true, "alerta_fisico": "possui-espinhos-limpar-80cm-base-e-recolher-ramos", "sol": "Sol pleno (5-6h+)", "solo": "Limpar matinhos do vaso + enriquecer com Carolina Soil + Húmus de Minhoca + Bokashi pet-safe (vaso 30-40L ou muro)", "poda_meses_ideais": [8, 9, 10, 3, 4], "status": "em-casa" },
     { "id": "quiabo", "nome": "Quiabo", "categoria": "hortalica", "zona": "zona-3-sol-livre", "pet_safe": true, "poda_meses_ideais": [11, 12, 1, 2, 3], "status": "planejada" },
     { "id": "alface", "nome": "Alface (Crespa / Lisa)", "categoria": "hortalica", "zona": "zona-1-parede", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
     { "id": "mirtilo", "nome": "Mirtilo (Vaccinium ~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno (5-6h+)", "solo": "Ácido pH 4,5-5,2 (60% Turfa Sphagnum/Carolina Soil + 30% Casca de Pínus + 10% Perlita)", "solo_acido_ph": "4.5-5.2", "adubacao_pet_safe": "Forth Frutas ou Forth Bokashi sem mamona (a cada 45-60 dias; zero calcário e zero torta de mamona)", "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
     { "id": "amora", "nome": "Pé de Amora (~1m)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "sol": "Sol pleno (5-6h+)", "solo": "Bem drenado (terra vegetal + húmus de minhoca + argila expandida e manta bidim no vaso 50-70L ou direto no chão)", "adubacao_pet_safe": "Húmus de Minhoca + Forth Frutas / Bokashi sem mamona (a cada 30-45 dias na primavera/verão; pausar no inverno)", "poda_meses_ideais": [7, 8], "status": "em-casa-aguardando-transplante" },
+    { "id": "abacaxi", "nome": "Abacaxi (Ananas comosus)", "categoria": "frutifera", "zona": "zona-3-sol-livre", "pet_safe": true, "alerta_fisico": "folhas-pontudas-fora-da-rota-de-corrida", "sol": "Sol pleno (5-6h+)", "solo": "Bem drenado (terra/Carolina Soil + 30% perlita/areia grossa, sem cobrir o miolo central; vaso 25-35L ou direto na terra)", "adubacao_pet_safe": "Húmus de Minhoca ou Bokashi pet-safe (zero torta de mamona)", "poda_meses_ideais": [9, 10, 11], "status": "em-casa" },
     { "id": "tomate-cereja", "nome": "Tomate-cereja Pendente", "categoria": "hortalica", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "suspenso-170cm", "poda_meses_ideais": [9, 10, 11, 12, 1, 2], "status": "planejada" },
     { "id": "pimentao", "nome": "Pimentão (Vermelho & Amarelo)", "categoria": "hortalica", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "folhas-irritam", "poda_meses_ideais": [9, 10, 11, 12, 1, 2], "status": "planejada" },
     { "id": "pimenteira", "nome": "Pimenteira", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "elevada-com-pratinho-largo", "poda_meses_ideais": [7, 8, 9], "status": "planejada" },
     { "id": "citronela", "nome": "Citronela", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "vaso-exclusivo-alto-varanda", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
     { "id": "louro", "nome": "Louro", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "folhas-rigidas-proteger", "poda_meses_ideais": [8, 9], "status": "planejada" },
-    { "id": "capim-cidreira", "nome": "Capim-cidreira", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "toxico-atrai-mordida", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
-    { "id": "orquidea-phalaenopsis", "nome": "Orquídea Phalaenopsis", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
+    { "id": "capim-cidreira", "nome": "Capim-limão / Capim-cidreira (Cymbopogon citratus)", "categoria": "tempero", "zona": "zona-4-sol-protegido", "pet_safe": false, "alerta_pet": "toxico-aspca-folhas-cortantes-manter-elevado", "sol": "Sol pleno (4-6h+)", "solo": "Vaso firme 25-35L com Carolina Soil + terra vegetal + húmus + Bokashi pet-safe", "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "em-casa" },
+    { "id": "orquidea-phalaenopsis", "nome": "Orquídea Phalaenopsis", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "em-casa" },
+    { "id": "campanula", "nome": "Campânula / Flor-de-Sino (Campanula sp.)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "sol": "Canto interno com bastante luz natural e ventilação (sem sol forte da tarde)", "solo": "Leve e drenável (Carolina Soil/Forth Floreira) sempre levemente úmido sem água no pratinho", "poda_meses_ideais": [9, 10, 11, 12, 1, 2, 3], "status": "em-casa" },
     { "id": "orquidea-oncidium", "nome": "Orquídea Oncidium (Chuva-de-Ouro)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11], "status": "planejada" },
     { "id": "orquidea-dendrobium", "nome": "Orquídea Dendrobium", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11], "status": "planejada" },
     { "id": "violeta-africana", "nome": "Violeta-Africana (Saintpaulia)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "status": "planejada" },
@@ -111,6 +132,7 @@
     { "id": "flor-de-cera", "nome": "Flor-de-Cera (Hoya carnosa)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10], "status": "planejada" },
     { "id": "planta-batom", "nome": "Planta-Batom (Aeschynanthus radicans)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 3], "status": "planejada" },
     { "id": "planta-peixinho", "nome": "Planta-Peixinho (Nematanthus)", "categoria": "flor-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 3], "status": "planejada" },
+    { "id": "maranta-cinza", "nome": "Maranta-cinza / Ctenanthe (Ctenanthe setosa)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "sol": "Luz indireta filtrada / meia-sombra clara (sem sol direto)", "solo": "Aerado e leve (Carolina Soil/Forth Folhagens + casca de pínus fina + drenagem; evitar terra barrenta)", "sos_ativo": "Cochonilha-farinhenta (14/12): isolar vaso, limpar com álcool 70% + água e detergente neutro (Ypê) e aplicar Forth Defende Óleo de Neem 1x/sem por 3 semanas no fim da tarde.", "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "em-casa-em-tratamento" },
     { "id": "peperomia-scandens", "nome": "Peperômia-Scandens (Gêmea segura da Jiboia)", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 2, 3], "status": "planejada" },
     { "id": "clorofito", "nome": "Clorofito / Gravatinha", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [9, 10, 11, 3, 4], "status": "planejada" },
     { "id": "samambaia-americana", "nome": "Samambaia-Americana", "categoria": "pendente-indoor", "zona": "zona-5-indoor", "pet_safe": true, "poda_meses_ideais": [8, 9, 10], "status": "planejada" },

@@ -174,14 +174,55 @@ class TestJardimEAvisos(unittest.TestCase):
             "Calendário 12 Meses",
             "Extras Opcionais — Fase 2",
             "hasBlockedPetSafeTerm",
-            "Em Casa (2)",
+            "Em Casa (16)",
+            "Couve",
+            "Peixinho-da-horta",
+            "Ora-pro-nóbis",
+            "Manjericão",
+            "Orégano",
+            "Boldo",
+            "Pimenta Biquinho",
+            "Abacaxi",
+            "Campânula",
+            "Maranta-cinza",
+            "cochonilha-farinhenta",
+            "site.webmanifest",
+            "/sw.js",
+            "favicon.svg",
+            "triggerPwaInstall",
         ):
             self.assertIn(expected, html_text, f"Item ausente no HTML interativo: {expected}")
 
         state = json.loads((REPO_ROOT / "data" / "casa_estado.json").read_text(encoding="utf-8"))
         plant_map = {p["id"]: p for p in state.get("catalogo_plantas", [])}
-        for required_id in ("sete-ervas", "calendula", "pimenteira", "citronela", "mirtilo", "amora", "orquidea-phalaenopsis", "peperomia-scandens", "jiboia"):
+        for required_id in (
+            "sete-ervas",
+            "calendula",
+            "pimenteira",
+            "citronela",
+            "mirtilo",
+            "amora",
+            "orquidea-phalaenopsis",
+            "peperomia-scandens",
+            "jiboia",
+            "couve",
+            "peixinho-da-horta",
+            "ora-pro-nobis",
+            "manjericao",
+            "oregano",
+            "boldo",
+            "pimenta-biquinho",
+            "abacaxi",
+            "campanula",
+            "maranta-cinza",
+        ):
             self.assertIn(required_id, plant_map)
+        self.assertNotIn("melancia", plant_map)
+        self.assertEqual(plant_map["maranta-cinza"]["status"], "em-casa-em-tratamento")
+        self.assertTrue(plant_map["peixinho-da-horta"]["pet_safe"])
+        self.assertFalse(plant_map["boldo"]["pet_safe"])
+        self.assertFalse(plant_map["oregano"]["pet_safe"])
+        self.assertFalse(plant_map["pimenta-biquinho"]["pet_safe"])
         self.assertIn("adubacao_pet_safe", plant_map["mirtilo"])
         self.assertIn("adubacao_pet_safe", plant_map["amora"])
         self.assertIn("solo", plant_map["mirtilo"])
